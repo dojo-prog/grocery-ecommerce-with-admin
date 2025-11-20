@@ -53,3 +53,17 @@ export const getTopSellers = async (req, res) => {
     console.error("getTopSellers controller error:", error);
   }
 };
+
+export const getTopRated = async (req, res) => {
+  try {
+    const products = await Product.aggregate([
+      { $sort: { rating: -1 } },
+      { $limit: 3 },
+    ]);
+
+    res.status(200).json({ success: true, products });
+  } catch (error) {
+    res.status(500).json({ message: "Server Error" });
+    console.error("getTopRated controller error:", error);
+  }
+};
