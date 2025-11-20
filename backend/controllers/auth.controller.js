@@ -1,4 +1,6 @@
 import User from "../models/user.model.js";
+import jwt from "jsonwebtoken";
+import redis from "../lib/redis.js";
 
 export const signup = async (req, res) => {
   const { fname, lname, email, password, cPassword } = req.body;
@@ -18,20 +20,62 @@ export const signup = async (req, res) => {
       return res.status(400).json({ message: "Email already used" });
     }
 
-    await User.create({
+    const newUser = await User.create({
       fname,
       lname,
       email,
       password,
     });
 
+    const { accessToken, refreshToken } = await generateAuthTokens(newUser._id);
+    await saveRefreshToRedis(newUser._id, refreshToken);
+    saveTokensToCookies(res, accessToken, refreshToken);
+
     res.status(200).json({
       success: true,
       message: "signup successful",
-      user: { fname, lname, email },
+      user: { id: newUser._id, fname, lname, email },
     });
   } catch (error) {
     res.status(500).json({ message: "Server Error" });
     console.error("signup controller error:", error);
   }
+};
+
+// Helpers
+const generateAuthTokens = async (userId) => {
+  const accessToken = jwt.sign({ userId }, process.env.ACCESS_TOKEN_SECRET, {
+    expiresIn: "15m",
+  });
+
+  const refreshToken = jwt.sign({ userId }, process.env.REFRESH_TOKEN_SECRET, {
+    expiresIn: "3d",
+  });
+
+  return { accessToken, refreshToken };
+};
+
+const saveRefreshToRedis = async (userId, refreshToken) => {
+  await redis.set(
+    `auth:refreshToken:${userId}`,
+    refreshToken,
+    "EX",
+    3 * 24 * 60 * 60
+  );
+};
+
+const saveTokensToCookies = async (res, accessToken, refreshToken) => {
+  res.cookie("accessToken", accessToken, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "strict",
+    maxAge: 15 * 60 * 1000,
+  });
+
+  res.cookie("refershToken", refreshToken, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "strict",
+    maxAge: 3 * 24 * 60 * 60 * 1000,
+  });
 };
