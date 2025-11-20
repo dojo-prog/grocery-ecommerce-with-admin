@@ -1,8 +1,14 @@
 import Product from "../models/product.model.js";
 
-export const getAllProducts = async (req, res) => {
+export const getProducts = async (req, res) => {
+  const { categoryId } = req.query;
+
+  const query = {};
+
+  if (categoryId) query.categoryId = categoryId;
+
   try {
-    const products = await Product.find({});
+    const products = await Product.find(query);
 
     res.status(200).json({ success: true, products });
   } catch (error) {
