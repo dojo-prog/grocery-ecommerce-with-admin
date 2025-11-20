@@ -17,6 +17,18 @@ export const getProducts = async (req, res) => {
   }
 };
 
+export const getProduct = async (req, res) => {
+  const { id } = req.param;
+  if (!id) return res.status(400).json({ message: "No product ID provided" });
+
+  try {
+    const product = await Product.findById(id);
+    if (!product) return res.status(404).json({ message: "Product not found" });
+
+    res.status(200).json({ success: true, product });
+  } catch (error) {}
+};
+
 export const getFeatured = async (req, res) => {
   try {
     const products = await Product.find({ isFeatured: true });
