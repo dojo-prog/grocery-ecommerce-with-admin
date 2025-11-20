@@ -34,12 +34,35 @@ export const signup = async (req, res) => {
     res.status(200).json({
       success: true,
       message: "signup successful",
-      user: { id: newUser._id, fname, lname, email },
+      user: { id: newUser._id, fname, lname, email, role: "customer" },
     });
   } catch (error) {
     res.status(500).json({ message: "Server Error" });
     console.error("signup controller error:", error);
   }
+};
+
+export const logout = async (req, res) => {
+  try {
+    const { refreshToken } = req.cookies;
+    if (!refreshToken) {
+      clearAuthCookies(res);
+      return res.status(200).json({ message: "User already logged out" });
+    }
+
+    try {
+      const decoded = jwt.verify(
+        refreshToken,
+        process.env.REFRESH_TOKEN_SECRET
+      );
+      await redis.del(`auth:refreshToken:${decoded.userId}`);
+    } catch (error) {
+      console.warn("Invalid or expired refresh token during logout");
+    }
+
+    clearAuthCookies(res);
+    res.status(200).json({ message: "Logout successful" });
+  } catch (error) {}
 };
 
 // Helpers
@@ -72,9 +95,24 @@ const saveTokensToCookies = async (res, accessToken, refreshToken) => {
     maxAge: 15 * 60 * 1000,
   });
 
-  res.cookie("refershToken", refreshToken, {
+  res.cookie("refreshToken", refreshToken, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
+    sameSite: "strict",
+    maxAge: 3 * 24 * 60 * 60 * 1000,
+  });
+};
+
+const clearAuthCookies = async (res) => {
+  res.clearCookie("accessToken", {
+    httpOnly: true,
+    secure: process.NODE_ENV === "production",
+    sameSite: "strict",
+    maxAge: 15 * 60 * 60 * 1000,
+  });
+  res.clearCookie("refreshToken", {
+    httpOnly: true,
+    secure: process.NODE_ENV === "production",
     sameSite: "strict",
     maxAge: 3 * 24 * 60 * 60 * 1000,
   });
