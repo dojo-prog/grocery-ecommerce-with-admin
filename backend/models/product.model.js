@@ -1,0 +1,51 @@
+import mongoose from "mongoose";
+
+const ProductSchema = new mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: true,
+    },
+    description: {
+      type: String,
+      required: true,
+    },
+    imageUrl: {
+      type: String,
+      required: true,
+    },
+    imagePublicId: {
+      type: String,
+      required: true,
+    },
+    category: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Category",
+    },
+    price: {
+      type: Number,
+      required: true,
+      min: 0,
+    },
+    stockLevel: {
+      type: Number,
+      required: true,
+      min: 0,
+    },
+    isFeatured: {
+      type: Boolean,
+      default: false,
+    },
+    isOffered: {
+      type: Boolean,
+      default: true,
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
+
+const Product = mongoose.model("Product", ProductSchema);
+
+export default Product;
