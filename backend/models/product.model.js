@@ -27,6 +27,12 @@ const ProductSchema = new mongoose.Schema(
       required: true,
       min: 0,
     },
+    rating: {
+      type: Number,
+      min: 0,
+      max: 5,
+      default: 0,
+    },
     stockLevel: {
       type: Number,
       required: true,
