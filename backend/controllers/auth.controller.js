@@ -27,9 +27,7 @@ export const signup = async (req, res) => {
       password,
     });
 
-    const { accessToken, refreshToken } = await generateAuthTokens(newUser._id);
-    await saveRefreshToRedis(newUser._id, refreshToken);
-    saveTokensToCookies(res, accessToken, refreshToken);
+    await handleTokens(res, newUser._id);
 
     res.status(200).json({
       success: true,
@@ -63,6 +61,36 @@ export const logout = async (req, res) => {
     clearAuthCookies(res);
     res.status(200).json({ message: "Logout successful" });
   } catch (error) {}
+};
+
+export const login = async (req, res) => {
+  const { email, password } = req.body;
+
+  if (!email || !password)
+    return res.status(400).json({ message: "Incomplete credentials provided" });
+
+  try {
+    const user = await User.findOne({ email });
+    if (!user || !user.comparePassword(password))
+      return res.status(400).json({ message: "Invalid email or password" });
+
+    await handleTokens(res, user._id);
+
+    res.status(200).json({
+      success: true,
+      message: "Login successful",
+      user: {
+        id: user._id,
+        fname: user.fname,
+        lname: user.lname,
+        email,
+        role: user.role,
+      },
+    });
+  } catch (error) {
+    res.status(500).json({ message: "Server Error" });
+    console.error("login controller error:", error);
+  }
 };
 
 // Helpers
@@ -116,4 +144,14 @@ const clearAuthCookies = async (res) => {
     sameSite: "strict",
     maxAge: 3 * 24 * 60 * 60 * 1000,
   });
+};
+
+const handleTokens = async (res, userId) => {
+  try {
+    const { accessToken, refreshToken } = await generateAuthTokens(userId);
+    await saveRefreshToRedis(userId, refreshToken);
+    saveTokensToCookies(res, accessToken, refreshToken);
+  } catch (error) {
+    throw error;
+  }
 };
