@@ -1,5 +1,5 @@
 import User from "../models/user.model.js";
-import jwt from "jsonwebtoken";
+import jwt, { decode } from "jsonwebtoken";
 import redis from "../lib/redis.js";
 
 export const signup = async (req, res) => {
@@ -90,6 +90,70 @@ export const login = async (req, res) => {
   } catch (error) {
     res.status(500).json({ message: "Server Error" });
     console.error("login controller error:", error);
+  }
+};
+
+export const getUser = async (req, res) => {
+  try {
+    const user = req.user;
+    if (!user)
+      return res.status(401).json({ message: "Unauthorized - User not found" });
+
+    res.status(200).json({
+      success: true,
+      user: {
+        id: user._id,
+        fname: user.fname,
+        lname: user.lname,
+        email: user.email,
+        role: user.role,
+      },
+    });
+  } catch (error) {}
+};
+
+export const refreshAccessToken = async (req, res) => {
+  const { refreshToken } = req.cookies;
+  if (!refreshToken)
+    return res
+      .status(401)
+      .json({ message: "Unauthorized - Invalid or missing refresh token" });
+
+  try {
+    let decoded;
+    try {
+      decoded = jwt.verify(refreshToken, process.env.REFRESH_TOKEN_SECRET);
+    } catch (error) {
+      return res.status(400).json({ message: "Invalid refresh token" });
+    }
+
+    const redisRefreshToken = await redis.get(
+      `auth:refreshToken:${decoded.userId}`
+    );
+
+    if (refreshToken !== redisRefreshToken)
+      return res.status(400).json({ message: "Invalid refresh token" });
+
+    const accessToken = jwt.sign(
+      { userId: decoded.userId },
+      process.env.ACCESS_TOKEN_SECRET,
+      {
+        expiresIn: "15m",
+      }
+    );
+    res.cookie("accessToken", accessToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "strict",
+      maxAge: 15 * 60 * 1000,
+    });
+
+    res
+      .status(200)
+      .json({ success: true, message: "Successful access token refresh" });
+  } catch (error) {
+    res.status(500).json({ message: "Server Error" });
+    console.error("refreshAccessToken error:", error);
   }
 };
 
