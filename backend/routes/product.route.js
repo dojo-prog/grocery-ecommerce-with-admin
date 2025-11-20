@@ -3,6 +3,7 @@ import {
   getFeatured,
   getProduct,
   getProducts,
+  getTopSellers,
 } from "../controllers/product.controller";
 
 const router = express.Router();
@@ -10,5 +11,6 @@ const router = express.Router();
 router.get("/", getProducts);
 router.get("/:id", getProduct);
 router.get("/featured", getFeatured);
+router.get("/top-sellers", getTopSellers);
 
 export default router;
