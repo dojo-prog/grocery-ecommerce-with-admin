@@ -3,6 +3,7 @@ import {
   getFeatured,
   getProduct,
   getProducts,
+  getRecentlyAdded,
   getTopRated,
   getTopSellers,
 } from "../controllers/product.controller";
@@ -14,5 +15,6 @@ router.get("/:id", getProduct);
 router.get("/featured", getFeatured);
 router.get("/top-sellers", getTopSellers);
 router.get("/top-rated", getTopRated);
+router.get("/recently-added", getRecentlyAdded);
 
 export default router;
