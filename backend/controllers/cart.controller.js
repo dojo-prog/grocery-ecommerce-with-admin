@@ -141,3 +141,19 @@ export const updateQuantity = async (req, res) => {
     console.error("updateQuantity controller error:", error);
   }
 };
+
+export const clearCart = async (req, res) => {
+  const user = req.user;
+
+  try {
+    user.cartItems = [];
+    await user.save();
+
+    res
+      .status(200)
+      .json({ success: true, message: "Cart cleared", cartItems: [] });
+  } catch (error) {
+    res.status(500).json({ message: "Server Error" });
+    console.error("clearCart controller error:", error);
+  }
+};
