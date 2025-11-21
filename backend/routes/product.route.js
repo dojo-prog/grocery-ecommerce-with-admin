@@ -11,6 +11,7 @@ import {
   getTrending,
   modifyProduct,
   toggleIsFeatured,
+  toggleIsOffered,
 } from "../controllers/product.controller.js";
 import { protectRoute, adminRoute } from "../middlewares/auth.middleware.js";
 
@@ -27,5 +28,6 @@ router.post("/", protectRoute, adminRoute, createProduct);
 router.put("/:id", protectRoute, adminRoute, modifyProduct);
 router.delete("/:id", protectRoute, adminRoute, deleteProduct);
 router.patch("/:id", protectRoute, adminRoute, toggleIsFeatured);
+router.patch("/:id", protectRoute, adminRoute, toggleIsOffered);
 
 export default router;

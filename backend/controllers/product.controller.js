@@ -250,3 +250,31 @@ export const toggleIsFeatured = async (req, res) => {
     console.error("toggleFeatured controller error:", error);
   }
 };
+
+export const toggleIsOffered = async (req, res) => {
+  const { id } = req.params;
+  if (!id) return res.status(400).json({ message: "No product ID provided" });
+
+  try {
+    const product = await Product.findByIdAndUpdate(
+      id,
+      { isOffered: !isOffered },
+      { new: true }
+    );
+    if (!product)
+      return res
+        .status(404)
+        .json({ message: "No product found with the provided ID" });
+
+    res.status(200).json({
+      success: true,
+      message: `Product (${id}) set to ${
+        product.isOffered ? "offered" : "not offered"
+      }`,
+      product,
+    });
+  } catch (error) {
+    res.status(500).json({ message: "Server Error" });
+    console.error("toggleIsOffered controller error:", error);
+  }
+};
