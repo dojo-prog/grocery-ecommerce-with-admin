@@ -94,3 +94,50 @@ export const removeFromCart = async (req, res) => {
     console.error("removeFromCart controller error:", error);
   }
 };
+
+export const updateQuantity = async (req, res) => {
+  const user = req.user;
+  const { id } = req.params;
+  const { quantity } = req.body;
+
+  if (!id) return res.status(400).json({ message: "No product ID provided" });
+  if (quantity === undefined || quantity === null)
+    return res.status(400).json({ message: "No new quantity provided" });
+
+  const newQuantity = Number(quantity);
+  if (newQuantity < 0 || isNaN(newQuantity))
+    return res.status(400).json({ message: "Invalid new quantity provided" });
+
+  try {
+    const cartItem = user.cartItems.find(
+      (ci) => ci.productId.toString() === id
+    );
+    if (!cartItem)
+      return res.status(404).json({ message: "Cart item not found" });
+
+    const product = await Product.findById(id).select("stockLevel");
+    if (!product) return res.status(404).json({ message: "Product not found" });
+
+    if (newQuantity > product.stockLevel)
+      return res.status(400).json({ message: "Cannot exceed product stock" });
+
+    if (newQuantity === 0) {
+      user.cartItems = user.cartItems.filter(
+        (ci) => ci.productId.toString() !== id
+      );
+    } else {
+      cartItem.quantity = newQuantity;
+    }
+
+    await user.save();
+
+    res.status(200).json({
+      success: true,
+      message: "Updated cart item's quantity",
+      cartItem: newQuantity === 0 ? null : cartItem,
+    });
+  } catch (error) {
+    res.status(500).json({ message: "Server Error" });
+    console.error("updateQuantity controller error:", error);
+  }
+};
