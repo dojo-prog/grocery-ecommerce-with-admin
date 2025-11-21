@@ -1,5 +1,6 @@
 import Product from "../models/product.model.js";
 import Order from "../models/order.model.js";
+import cloudinary from "../lib/cloudinary.js";
 
 export const getProducts = async (req, res) => {
   const { categoryId } = req.query;
@@ -120,5 +121,40 @@ export const getRecentlyAdded = async (req, res) => {
   } catch (error) {
     res.status(500).json({ message: "Server Error" });
     console.error("getRecentlyAdded controller error:", error);
+  }
+};
+
+export const createProduct = async (req, res) => {
+  const { name, description, image, categoryId, price, stockLevel } = req.body;
+  if (!name || !description || !image || !categoryId || !price || !stockLevel) {
+    return res.status(400).json({ message: "Incomplete fields passed" });
+  }
+
+  try {
+    const cloudinaryResponse = await cloudinary.uploader.upload(image, {
+      folder: "/products",
+    });
+
+    const imageUrl = cloudinaryResponse.secure_url;
+    const imagePublicId = cloudinaryResponse.public_id;
+
+    const product = await Product.create({
+      name,
+      description,
+      imageUrl,
+      imagePublicId,
+      categoryId,
+      price,
+      stockLevel,
+    });
+
+    res.status(200).json({
+      success: true,
+      message: `Product (${name}) created successfully`,
+      product,
+    });
+  } catch (error) {
+    res.status(500).json({ message: "Server Error" });
+    console.error("createProduct controller error:", error);
   }
 };

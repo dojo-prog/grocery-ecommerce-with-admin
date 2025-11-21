@@ -1,5 +1,6 @@
 import express from "express";
 import {
+  createProduct,
   getFeatured,
   getProduct,
   getProducts,
@@ -7,7 +8,8 @@ import {
   getTopRated,
   getTopSellers,
   getTrending,
-} from "../controllers/product.controller";
+} from "../controllers/product.controller.js";
+import { protectRoute, adminRoute } from "../middlewares/auth.middleware.js";
 
 const router = express.Router();
 
@@ -18,5 +20,6 @@ router.get("/top-sellers", getTopSellers);
 router.get("/top-rated", getTopRated);
 router.get("/trending", getTrending);
 router.get("/recently-added", getRecentlyAdded);
+router.post("/", protectRoute, adminRoute, createProduct);
 
 export default router;
