@@ -46,7 +46,7 @@ export const modifyCategory = async (req, res) => {
   const { id } = req.params;
   const { modified, original } = req.body;
 
-  if (!id) return res.status(400).json({ message: "No product ID provided" });
+  if (!id) return res.status(400).json({ message: "No category ID provided" });
   if (!modified || !original)
     return res.status(400).json({ message: "Incomplete fields passed" });
 
@@ -86,5 +86,22 @@ export const modifyCategory = async (req, res) => {
   } catch (error) {
     res.status(500).json({ message: "Server Error" });
     console.error("modifyCategory controller error:", error);
+  }
+};
+
+export const deleteCategory = async (req, res) => {
+  const { id } = req.params;
+  if (!id) return res.status(400).json({ message: "No category ID provided" });
+
+  try {
+    const category = await Category.findByIdAndDelete(id);
+    await cloudinary.uploader.destroy(category.imagePublicId);
+
+    res
+      .status(200)
+      .json({ success: true, message: `Category (${id}) deleted` });
+  } catch (error) {
+    res.status(500).json({ message: "Server Error" });
+    console.error("deleteCategory controller error:", error);
   }
 };
