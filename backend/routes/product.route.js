@@ -8,6 +8,7 @@ import {
   getTopRated,
   getTopSellers,
   getTrending,
+  modifyProduct,
 } from "../controllers/product.controller.js";
 import { protectRoute, adminRoute } from "../middlewares/auth.middleware.js";
 
@@ -21,5 +22,6 @@ router.get("/top-rated", getTopRated);
 router.get("/trending", getTrending);
 router.get("/recently-added", getRecentlyAdded);
 router.post("/", protectRoute, adminRoute, createProduct);
+router.put("/:id", protectRoute, adminRoute, modifyProduct);
 
 export default router;

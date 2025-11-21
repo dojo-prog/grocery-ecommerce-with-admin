@@ -132,7 +132,7 @@ export const createProduct = async (req, res) => {
 
   try {
     const cloudinaryResponse = await cloudinary.uploader.upload(image, {
-      folder: "/products",
+      folder: "grocery-website/products",
     });
 
     const imageUrl = cloudinaryResponse.secure_url;
@@ -148,7 +148,7 @@ export const createProduct = async (req, res) => {
       stockLevel,
     });
 
-    res.status(200).json({
+    res.status(201).json({
       success: true,
       message: `Product (${name}) created successfully`,
       product,
@@ -156,5 +156,49 @@ export const createProduct = async (req, res) => {
   } catch (error) {
     res.status(500).json({ message: "Server Error" });
     console.error("createProduct controller error:", error);
+  }
+};
+
+export const modifyProduct = async (req, res) => {
+  const { modified, original } = req.body;
+  const { id } = req.params;
+
+  if (!modified || !original)
+    return res.status(400).json({ message: "Incomplete field passed" });
+
+  if (!id) return res.status.json({ message: "Product ID not provided" });
+
+  const changes = {};
+
+  for (const key of Object.keys(original)) {
+    if (original[key] !== modified[key]) {
+      changes.key = modified[key];
+    }
+  }
+
+  try {
+    if (modified.image && modified.image !== original.imageUrl) {
+      const cloudinaryResponse = await cloudinary.uploader.upload(
+        modified.image,
+        { folder: "grocery-website/products" }
+      );
+
+      changes.imageUrl = cloudinaryResponse.secure_url;
+      changes.imagePublicId = cloudinaryResponse.public_id;
+
+      await cloudinary.uploader.destroy(original.imagePublicId);
+    }
+
+    if (Object.keys(changes) === 0)
+      return res.status(400).json({ message: "No changes has been made" });
+
+    const product = await Product.findByIdAndUpdate(id, changes, { new: true });
+
+    res
+      .status(201)
+      .json({ success: true, message: `Product (${id}) updated`, product });
+  } catch (error) {
+    res.status(500).json({ message: "Server Error" });
+    console.error("modifyProduct controller error:", error);
   }
 };
