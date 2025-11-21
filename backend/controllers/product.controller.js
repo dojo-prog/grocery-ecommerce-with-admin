@@ -222,3 +222,31 @@ export const deleteProduct = async (req, res) => {
     console.error("deleteProduct controller error:", error);
   }
 };
+
+export const toggleIsFeatured = async (req, res) => {
+  const { id } = req.params;
+  if (!id) return res.status(400).json({ message: "No product ID provided" });
+
+  try {
+    const product = await Product.findByIdAndUpdate(
+      id,
+      { isFeatured: !isFeatured },
+      { new: true }
+    );
+    if (!product)
+      return res
+        .status(404)
+        .json({ message: "No product found with the provided ID" });
+
+    res.status(200).json({
+      success: true,
+      message: `Product (${id}) set to ${
+        product.isFeatured ? "featured" : "not featured"
+      }`,
+      product,
+    });
+  } catch (error) {
+    res.status(500).json({ message: "Server Error" });
+    console.error("toggleFeatured controller error:", error);
+  }
+};

@@ -10,6 +10,7 @@ import {
   getTopSellers,
   getTrending,
   modifyProduct,
+  toggleIsFeatured,
 } from "../controllers/product.controller.js";
 import { protectRoute, adminRoute } from "../middlewares/auth.middleware.js";
 
@@ -25,5 +26,6 @@ router.get("/recently-added", getRecentlyAdded);
 router.post("/", protectRoute, adminRoute, createProduct);
 router.put("/:id", protectRoute, adminRoute, modifyProduct);
 router.delete("/:id", protectRoute, adminRoute, deleteProduct);
+router.patch("/:id", protectRoute, adminRoute, toggleIsFeatured);
 
 export default router;
