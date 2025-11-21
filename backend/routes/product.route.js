@@ -1,6 +1,7 @@
 import express from "express";
 import {
   createProduct,
+  deleteProduct,
   getFeatured,
   getProduct,
   getProducts,
@@ -23,5 +24,6 @@ router.get("/trending", getTrending);
 router.get("/recently-added", getRecentlyAdded);
 router.post("/", protectRoute, adminRoute, createProduct);
 router.put("/:id", protectRoute, adminRoute, modifyProduct);
+router.delete("/:id", protectRoute, adminRoute, deleteProduct);
 
 export default router;

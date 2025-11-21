@@ -202,3 +202,23 @@ export const modifyProduct = async (req, res) => {
     console.error("modifyProduct controller error:", error);
   }
 };
+
+export const deleteProduct = async (req, res) => {
+  const { id } = req.params;
+  if (!id) return res.status(400).json({ message: "No product ID provided" });
+
+  try {
+    const product = await Product.findByIdAndDelete(id);
+    if (!product)
+      return res
+        .status(404)
+        .json({ message: "No product found with the provided ID" });
+
+    await cloudinary.uploader.destroy(product.imagePublicId);
+
+    res.status(200).json({ message: `Product (${id}) deleted` });
+  } catch (error) {
+    res.status(500).json({ message: "Server Error" });
+    console.error("deleteProduct controller error:", error);
+  }
+};
