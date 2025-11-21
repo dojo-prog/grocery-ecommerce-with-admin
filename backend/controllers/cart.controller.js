@@ -34,3 +34,34 @@ export const getUserCartItems = async (req, res) => {
     console.error("getUserCartItems controller error:", error);
   }
 };
+
+export const addToCart = async (req, res) => {
+  const user = req.user;
+  const { id } = req.params;
+  if (!id) return res.status(400).json({ message: "No product ID provided" });
+
+  try {
+    const product = await Product.findById(id);
+    if (!product) return res.status(404).json({ message: "Product not found" });
+
+    const cartItem = user.cartItems.find(
+      (ci) => ci.productId.toString() === id
+    );
+
+    if (cartItem) {
+      cartItem.quantity += 1;
+    } else {
+      cartItem = { productId: id, quantity: 1 };
+      user.cartItems.push(cartItem);
+    }
+
+    await user.save();
+
+    res
+      .status(200)
+      .json({ success: true, message: "Product added to cart", cartItem });
+  } catch (error) {
+    res.status(500).json({ message: "Server Error" });
+    console.error("addToCart controller error:", error);
+  }
+};
