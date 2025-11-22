@@ -8,6 +8,7 @@ import categoryRouter from "./routes/category.route.js";
 import couponRouter from "./routes/coupon.route.js";
 import cartRouter from "./routes/cart.route.js";
 import paymentRoute from "./routes/payment.route.js";
+import analyticRoute from "./routes/analytic.route.js";
 
 dotenv.config();
 
@@ -24,6 +25,7 @@ app.use("/api/category", categoryRouter);
 app.use("/api/coupon", couponRouter);
 app.use("/api/cart", cartRouter);
 app.use("/api/payment", paymentRoute);
+app.use("/api/analytic", analyticRoute);
 
 app.listen(PORT, () => {
   console.log(`Server running on :${PORT}`);
