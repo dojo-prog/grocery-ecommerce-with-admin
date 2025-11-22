@@ -6,7 +6,7 @@ const CategorySchema = new mongoose.Schema(
       type: String,
       required: true,
     },
-    description: {
+    title: {
       type: String,
       required: true,
     },

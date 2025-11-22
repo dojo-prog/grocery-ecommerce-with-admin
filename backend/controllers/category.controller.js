@@ -13,8 +13,8 @@ export const getCategories = async (req, res) => {
 };
 
 export const createCategory = async (req, res) => {
-  const { name, description, color, image } = req.body;
-  if (!name || !description || !color || !image)
+  const { name, title, color, image } = req.body;
+  if (!name || !title || !color || !image)
     return res.status(400).json({ message: "Incomplete fields passed" });
 
   try {
@@ -27,7 +27,7 @@ export const createCategory = async (req, res) => {
 
     const category = await Category.create({
       name,
-      description,
+      title,
       color,
       imageUrl,
       imagePublicId,
