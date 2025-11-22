@@ -1,5 +1,6 @@
 import stripe from "../lib/stripe";
 import Coupon from "../models/coupon.model.js";
+import Order from "../models/order.model.js";
 
 export const createCheckoutSession = async (req, res) => {
   const user = req.user;
@@ -62,9 +63,8 @@ export const createCheckoutSession = async (req, res) => {
         couponCode: couponCode ?? "",
         items: JSON.stringify(
           cartItems.map((ci) => ({
-            id: ci.productId,
+            productId: ci.productId,
             name: ci.name,
-            description: ci.description,
             imageUrl: ci.imageUrl,
             price: ci.price,
             quantity: ci.quantity,
@@ -87,7 +87,45 @@ export const createCheckoutSession = async (req, res) => {
   }
 };
 
-const checkoutSuccess = async (req, res) => {};
+export const checkoutSuccess = async (req, res) => {
+  const { sessionId } = req.body;
+  const user = req.user;
+
+  try {
+    const session = await stripe.checkout.sessions.retrieve(sessionId);
+
+    if (!session)
+      return res
+        .status(404)
+        .json({ message: "Session not found with the provided ID" });
+
+    if (session.payment_status !== "paid")
+      return res.status(400).json({ message: "Checkout session is unpaid" });
+
+    if (session.metadata.couponCode) {
+      await Coupon.findOneAndUpdate(
+        {
+          code: session.metadata.couponCode,
+          userId: session.metadata.userId,
+        },
+        { isActive: false }
+      );
+    }
+
+    const items = JSON.parse(session.metadata.items);
+    const newOrder = await Order.create({
+      userId: user.id,
+      products: items,
+      totalAmount: session.amount_total,
+      stripeSessionId: sessionId,
+    });
+
+    res.status(200).json({ success: true, order: newOrder });
+  } catch (error) {
+    res.status(500).json({ message: "Server Error" });
+    console.error("checkoutSuccess controller error:", error);
+  }
+};
 
 // Helpers
 const createStripeCoupon = async (discountPercentage) => {
