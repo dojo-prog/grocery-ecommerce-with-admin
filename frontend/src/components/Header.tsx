@@ -1,0 +1,103 @@
+import {
+  ChevronDownIcon,
+  LogOutIcon,
+  PackageIcon,
+  SearchIcon,
+  UserIcon,
+} from "lucide-react";
+import { Link } from "react-router-dom";
+import { navItems } from "../constants";
+import ProfileItem from "./ProfileItems";
+import { useState } from "react";
+
+const Header = () => {
+  const [showProfileItems, setShowProfileItems] = useState<boolean>(false);
+
+  return (
+    <nav className="h-16 w-screen px-6 md:px-16 lg:px-20 shadow-sm">
+      <div className="h-full max-w-7xl mx-auto flex items-center justify-between bg-white z-50">
+        <Link to={"/"} className="mr-10">
+          <h2 className="text-2xl font-bold text-primary">LOGO</h2>
+        </Link>
+
+        <div className="flex items-center space-x-8">
+          {/* Search Bar */}
+          <div className="w-full hidden lg:flex items-center h-9 bg-gray-100">
+            <select
+              name="category"
+              id="category"
+              className="h-full px-1 text-sm focus:outline-none mr-2"
+            >
+              <option value={""}>All Categories</option>
+            </select>
+
+            <div className="w-1px h-[30%] border-l border-gray-400"></div>
+
+            <input
+              type="text"
+              placeholder="Search for items"
+              className="w-60 flex-1 h-full px-2 text-sm text-gray-800 focus:outline-none"
+            />
+            <button className="w-12 h-full bg-primary text-white flex items-center justify-center hover:bg-primary-dull transition-colors duration-150 cursor-pointer">
+              <SearchIcon size={22} />
+            </button>
+          </div>
+
+          {/* Nav Items */}
+          {navItems.map((ni) => (
+            <Link
+              key={ni.title}
+              to={ni.path}
+              className="flex items-center space-x-1 group"
+            >
+              <div className="relative">
+                <div className="text-gray-500 group-hover:text-black">
+                  <ni.icon size={26} />
+                </div>
+                <div className="absolute -top-1 -right-1 bg-primary w-4.5 h-4.5 border-2 border-white rounded-full flex items-center justify-center">
+                  <p className="text-[10px] text-white font-semibold">0</p>
+                </div>
+              </div>
+              <p className="hidden sm:block text-xs text-gray-500 group-hover:text-black whitespace-nowrap">
+                {ni.title}
+              </p>
+            </Link>
+          ))}
+
+          {/* Profile */}
+          <div
+            className="relative flex items-center space-x-1.5 cursor-pointer"
+            onClick={() => setShowProfileItems(!showProfileItems)}
+          >
+            <div className="h-9 aspect-square rounded-full bg-primary flex items-center justify-center text-white">
+              <UserIcon size={22} />
+            </div>
+            <p className="hidden sm:block text-sm font-medium text-gray-500 whitespace-nowrap select-none ">
+              Donald Dumaluan
+            </p>
+            <ChevronDownIcon size={16} />
+
+            <div
+              className={`${
+                !showProfileItems && "hidden"
+              } absolute top-full right-3 w-40 bg-white border border-gray-300 rounded-lg mt-2 z-100`}
+            >
+              <ProfileItem
+                title="Logout"
+                Icon={LogOutIcon}
+                onClick={() => {}}
+              />
+              <ProfileItem
+                title="My Orders"
+                Icon={PackageIcon}
+                onClick={() => {}}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
+};
+
+export default Header;
