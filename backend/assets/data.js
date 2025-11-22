@@ -47,7 +47,7 @@ export const products = [
   // Vegetables
   {
     name: "Potato 500g",
-    category: "68e8fbfc4a7c9315f85ad302",
+    categoryId: "6921ba4ea999340620f508e8",
     price: 45,
     image: "assets/images/products/potato_image_1.png",
     description:
@@ -57,7 +57,7 @@ export const products = [
   },
   {
     name: "Tomato 1 kg",
-    category: "68e8fbfc4a7c9315f85ad302",
+    categoryId: "6921ba4ea999340620f508e8",
     price: 80,
     image: "assets/images/products/tomato_image.png",
     description:
@@ -67,7 +67,7 @@ export const products = [
   },
   {
     name: "Carrot 500g",
-    category: "68e8fbfc4a7c9315f85ad302",
+    categoryId: "6921ba4ea999340620f508e8",
     price: 55,
     image: "assets/images/products/carrot_image.png",
     description:
@@ -77,7 +77,7 @@ export const products = [
   },
   {
     name: "Spinach 500g",
-    category: "68e8fbfc4a7c9315f85ad302",
+    categoryId: "6921ba4ea999340620f508e8",
     price: 35,
     image: "assets/images/products/spinach_image_1.png",
     description: "Rich in iron, high in vitamins, perfect for soups and salads",
@@ -86,7 +86,7 @@ export const products = [
   },
   {
     name: "Onion 500g",
-    category: "68e8fbfc4a7c9315f85ad302",
+    categoryId: "6921ba4ea999340620f508e8",
     price: 60,
     image: "assets/images/products/onion_image_1.png",
     description: "Fresh and pungent, perfect for cooking, a kitchen staple",
@@ -97,7 +97,7 @@ export const products = [
   // Fruits
   {
     name: "Apple 1 kg",
-    category: "68e8fbfe4a7c9315f85ad304",
+    categoryId: "6921ba50a999340620f508ea",
     price: 180,
     image: "assets/images/products/apple_image.png",
     description:
@@ -107,7 +107,7 @@ export const products = [
   },
   {
     name: "Orange 1 kg",
-    category: "68e8fbfe4a7c9315f85ad304",
+    categoryId: "6921ba50a999340620f508ea",
     price: 120,
     image: "assets/images/products/orange_image.png",
     description:
@@ -117,7 +117,7 @@ export const products = [
   },
   {
     name: "Banana 1 kg",
-    category: "68e8fbfe4a7c9315f85ad304",
+    categoryId: "6921ba50a999340620f508ea",
     price: 65,
     image: "assets/images/products/banana_image_1.png",
     description:
@@ -127,7 +127,7 @@ export const products = [
   },
   {
     name: "Mango 1 kg",
-    category: "68e8fbfe4a7c9315f85ad304",
+    categoryId: "6921ba50a999340620f508ea",
     price: 150,
     image: "assets/images/products/mango_image_1.png",
     description:
@@ -137,7 +137,7 @@ export const products = [
   },
   {
     name: "Grapes 500g",
-    category: "68e8fbfe4a7c9315f85ad304",
+    categoryId: "6921ba50a999340620f508ea",
     price: 140,
     image: "assets/images/products/grapes_image_1.png",
     description:
@@ -149,7 +149,7 @@ export const products = [
   // Dairy
   {
     name: "Amul Milk 1L",
-    category: "68e8fc024a7c9315f85ad30a",
+    categoryId: "6921ba53a999340620f508f0",
     price: 90,
     image: "assets/images/products/amul_milk_image.png",
     description:
@@ -159,7 +159,7 @@ export const products = [
   },
   {
     name: "Paneer 200g",
-    category: "68e8fc024a7c9315f85ad30a",
+    categoryId: "6921ba53a999340620f508f0",
     price: 120,
     image: "assets/images/products/paneer_image_2.png",
     description:
@@ -169,7 +169,7 @@ export const products = [
   },
   {
     name: "Eggs 12 pcs",
-    category: "68e8fc024a7c9315f85ad30a",
+    categoryId: "6921ba53a999340620f508f0",
     price: 95,
     image: "assets/images/products/eggs_image.png",
     description: "Farm fresh, rich in protein, ideal for breakfast and baking",
@@ -178,7 +178,7 @@ export const products = [
   },
   {
     name: "Cheese 200g",
-    category: "68e8fc024a7c9315f85ad30a",
+    categoryId: "6921ba53a999340620f508f0",
     price: 180,
     image: "assets/images/products/cheese_image.png",
     description:
@@ -190,7 +190,7 @@ export const products = [
   // Drinks
   {
     name: "Coca-Cola 1.5L",
-    category: "68e8fbff4a7c9315f85ad306",
+    categoryId: "6921ba50a999340620f508ec",
     price: 95,
     image: "assets/images/products/coca_cola_image.png",
     description:
@@ -200,7 +200,7 @@ export const products = [
   },
   {
     name: "Pepsi 1.5L",
-    category: "68e8fbff4a7c9315f85ad306",
+    categoryId: "6921ba50a999340620f508ec",
     price: 90,
     image: "assets/images/products/pepsi_image.png",
     description:
@@ -210,7 +210,7 @@ export const products = [
   },
   {
     name: "Sprite 1.5L",
-    category: "68e8fbff4a7c9315f85ad306",
+    categoryId: "6921ba50a999340620f508ec",
     price: 92,
     image: "assets/images/products/sprite_image_1.png",
     description:
@@ -220,7 +220,7 @@ export const products = [
   },
   {
     name: "Fanta 1.5L",
-    category: "68e8fbff4a7c9315f85ad306",
+    categoryId: "6921ba50a999340620f508ec",
     price: 88,
     image: "assets/images/products/fanta_image_1.png",
     description:
@@ -230,7 +230,7 @@ export const products = [
   },
   {
     name: "7 Up 1.5L",
-    category: "68e8fbff4a7c9315f85ad306",
+    categoryId: "6921ba50a999340620f508ec",
     price: 90,
     image: "assets/images/products/seven_up_image_1.png",
     description:
@@ -242,7 +242,7 @@ export const products = [
   // Grains
   {
     name: "Basmati Rice 5kg",
-    category: "68e8fc044a7c9315f85ad30e",
+    categoryId: "6921ba56a999340620f508f4",
     price: 650,
     image: "assets/images/products/basmati_rice_image.png",
     description:
@@ -252,7 +252,7 @@ export const products = [
   },
   {
     name: "Wheat Flour 5kg",
-    category: "68e8fc044a7c9315f85ad30e",
+    categoryId: "6921ba56a999340620f508f4",
     price: 290,
     image: "assets/images/products/wheat_flour_image.png",
     description:
@@ -262,7 +262,7 @@ export const products = [
   },
   {
     name: "Organic Quinoa 500g",
-    category: "68e8fc044a7c9315f85ad30e",
+    categoryId: "6921ba56a999340620f508f4",
     price: 250,
     image: "assets/images/products/quinoa_image.png",
     description:
@@ -272,7 +272,7 @@ export const products = [
   },
   {
     name: "Brown Rice 1kg",
-    category: "68e8fc044a7c9315f85ad30e",
+    categoryId: "6921ba56a999340620f508f4",
     price: 110,
     image: "assets/images/products/brown_rice_image.png",
     description:
@@ -282,7 +282,7 @@ export const products = [
   },
   {
     name: "Barley 1kg",
-    category: "68e8fc044a7c9315f85ad30e",
+    categoryId: "6921ba56a999340620f508f4",
     price: 130,
     image: "assets/images/products/barley_image.png",
     description:
@@ -294,7 +294,7 @@ export const products = [
   // Bakery
   {
     name: "Brown Bread 400g",
-    category: "68e8fc034a7c9315f85ad30c",
+    categoryId: "6921ba54a999340620f508f2",
     price: 65,
     image: "assets/images/products/brown_bread_image.png",
     description:
@@ -304,7 +304,7 @@ export const products = [
   },
   {
     name: "Butter Croissant 100g",
-    category: "68e8fc034a7c9315f85ad30c",
+    categoryId: "6921ba54a999340620f508f2",
     price: 55,
     image: "assets/images/products/butter_croissant_image.png",
     description:
@@ -314,7 +314,7 @@ export const products = [
   },
   {
     name: "Chocolate Cake 500g",
-    category: "68e8fc034a7c9315f85ad30c",
+    categoryId: "6921ba54a999340620f508f2",
     price: 380,
     image: "assets/images/products/chocolate_cake_image.png",
     description:
@@ -324,7 +324,7 @@ export const products = [
   },
   {
     name: "Whole Bread 400g",
-    category: "68e8fc034a7c9315f85ad30c",
+    categoryId: "6921ba54a999340620f508f2",
     price: 55,
     image: "assets/images/products/brown_bread_image.png",
     description:
@@ -334,7 +334,7 @@ export const products = [
   },
   {
     name: "Vanilla Muffins 6 pcs",
-    category: "68e8fc034a7c9315f85ad30c",
+    categoryId: "6921ba54a999340620f508f2",
     price: 120,
     image: "assets/images/products/vanilla_muffins_image.png",
     description:
@@ -346,7 +346,7 @@ export const products = [
   // Instant
   {
     name: "Maggi Noodles 280g",
-    category: "68e8fc004a7c9315f85ad308",
+    categoryId: "6921ba52a999340620f508ee",
     price: 30,
     image: "assets/images/products/maggi_image.png",
     description:
@@ -356,7 +356,7 @@ export const products = [
   },
   {
     name: "Top Ramen 270g",
-    category: "68e8fc004a7c9315f85ad308",
+    categoryId: "6921ba52a999340620f508ee",
     price: 28,
     image: "assets/images/products/top_ramen_image.png",
     description:
@@ -366,7 +366,7 @@ export const products = [
   },
   {
     name: "Knorr Cup Soup 70g",
-    category: "68e8fc004a7c9315f85ad308",
+    categoryId: "6921ba52a999340620f508ee",
     price: 35,
     image: "assets/images/products/knorr_soup_image.png",
     description:
@@ -376,7 +376,7 @@ export const products = [
   },
   {
     name: "Yippee Noodles 260g",
-    category: "68e8fc004a7c9315f85ad308",
+    categoryId: "6921ba52a999340620f508ee",
     price: 32,
     image: "assets/images/products/yippee_image.png",
     description:
@@ -386,7 +386,7 @@ export const products = [
   },
   {
     name: "Oats Noodles 72g",
-    category: "68e8fc004a7c9315f85ad308",
+    categoryId: "6921ba52a999340620f508ee",
     price: 40,
     image: "assets/images/products/maggi_oats_image.png",
     description:
