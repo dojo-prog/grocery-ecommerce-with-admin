@@ -1,5 +1,11 @@
+import BannerSection from "../components/home/BannerSection.tsx";
+
 const HomePage = () => {
-  return <div>HomePage</div>;
+  return (
+    <div className="w-full">
+      <BannerSection />
+    </div>
+  );
 };
 
 export default HomePage;
