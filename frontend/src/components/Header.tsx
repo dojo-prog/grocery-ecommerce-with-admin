@@ -14,7 +14,7 @@ const Header = () => {
   const [showProfileItems, setShowProfileItems] = useState<boolean>(false);
 
   return (
-    <nav className="h-16 w-screen px-6 md:px-16 lg:px-20 shadow-sm">
+    <nav className="h-16 w-screen px-6 md:px-16 lg:px-20 border-b border-gray-300">
       <div className="h-full max-w-7xl mx-auto flex items-center justify-between bg-white z-50">
         <Link to={"/"} className="mr-10">
           <h2 className="text-2xl font-bold text-primary">LOGO</h2>
