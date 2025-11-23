@@ -35,12 +35,12 @@ export const valuePropositions = [
   {
     icon: ShieldCheckIcon,
     title: "Hygienic Handling",
-    description: "Items packed with strict hygiene for your peace of mind.",
+    description: "Items guaranteed to be packed with strict hygiene.",
   },
   {
     icon: HeadsetIcon,
     title: "24/7 Customer Support",
-    description: "Need help? Our friendly support team is a message away.",
+    description: "Need help? We're a message away.",
   },
 ];
 
