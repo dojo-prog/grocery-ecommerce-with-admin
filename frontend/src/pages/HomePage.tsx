@@ -1,6 +1,7 @@
 import BannerSection from "../components/home/BannerSection.tsx";
 import CategoriesSection from "../components/home/CategoriesSection.tsx";
 import FeaturedSection from "../components/home/FeaturedSection.tsx";
+import ProductShowcaseSection from "../components/home/ProductShowcaseSection.tsx";
 
 const HomePage = () => {
   return (
@@ -8,6 +9,7 @@ const HomePage = () => {
       <BannerSection />
       <CategoriesSection />
       <FeaturedSection />
+      <ProductShowcaseSection />
     </div>
   );
 };
