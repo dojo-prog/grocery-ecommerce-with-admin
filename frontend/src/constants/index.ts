@@ -1,9 +1,13 @@
 import {
+  ClockCheckIcon,
   FlameIcon,
   HeadsetIcon,
   HeartIcon,
   HouseIcon,
+  MailIcon,
+  MapPinHouseIcon,
   MegaphoneIcon,
+  PhoneIcon,
   ShieldCheckIcon,
   ShoppingCartIcon,
   TagsIcon,
@@ -41,6 +45,49 @@ export const valuePropositions = [
     icon: HeadsetIcon,
     title: "24/7 Customer Support",
     description: "Need help? We're a message away.",
+  },
+];
+
+export const footerMainValues = [
+  { key: "Address", value: "1234 Malapit Lang To St.", icon: MapPinHouseIcon },
+  { key: "Call Us", value: "5421-8888", icon: PhoneIcon },
+  { key: "Email", value: "dojo@email.com", icon: MailIcon },
+  {
+    key: "Work hours",
+    value: "6:00 - 20:00, Monday - Saturday",
+    icon: ClockCheckIcon,
+  },
+];
+
+export const footerLinks = [
+  {
+    title: "Quick Links",
+    links: [
+      { text: "Home", url: "#" },
+      { text: "Best Sellers", url: "#" },
+      { text: "Offers & Deals", url: "#" },
+      { text: "Contact Us", url: "#" },
+      { text: "FAQs", url: "#" },
+    ],
+  },
+  {
+    title: "Need help?",
+    links: [
+      { text: "Delivery Information", url: "#" },
+      { text: "Return & Refund Policy", url: "#" },
+      { text: "Payment Methods", url: "#" },
+      { text: "Track your Order", url: "#" },
+      { text: "Contact Us", url: "#" },
+    ],
+  },
+  {
+    title: "Follow Us",
+    links: [
+      { text: "Instagram", url: "#" },
+      { text: "Twitter", url: "#" },
+      { text: "Facebook", url: "#" },
+      { text: "YouTube", url: "#" },
+    ],
   },
 ];
 
