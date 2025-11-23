@@ -6,7 +6,7 @@ import ValuePropositionsSection from "../components/home/ValuePropositionsSectio
 
 const HomePage = () => {
   return (
-    <div className="w-full space-y-16 mb-30">
+    <div className="w-full space-y-16">
       <BannerSection />
       <CategoriesSection />
       <FeaturedSection />
