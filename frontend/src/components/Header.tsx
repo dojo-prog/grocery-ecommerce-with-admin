@@ -9,9 +9,12 @@ import { Link } from "react-router-dom";
 import { navItems } from "../constants";
 import ProfileItem from "./ProfileItems";
 import { useState } from "react";
+import AuthModal from "./AuthModal";
 
 const Header = () => {
   const [showProfileItems, setShowProfileItems] = useState<boolean>(false);
+  const [authModalVisible, setAuthModalVisible] = useState<boolean>(false);
+  const user = false;
 
   return (
     <nav className="h-16 w-screen px-6 md:px-16 lg:px-20 border-b border-gray-300">
@@ -65,37 +68,50 @@ const Header = () => {
           ))}
 
           {/* Profile */}
-          <div
-            className="relative flex items-center space-x-1.5 cursor-pointer"
-            onClick={() => setShowProfileItems(!showProfileItems)}
-          >
-            <div className="h-9 aspect-square rounded-full bg-primary flex items-center justify-center text-white">
-              <UserIcon size={22} />
-            </div>
-            <p className="hidden sm:block text-sm font-medium text-gray-500 whitespace-nowrap select-none ">
-              Donald Dumaluan
-            </p>
-            <ChevronDownIcon size={16} />
-
+          {user ? (
             <div
-              className={`${
-                !showProfileItems && "hidden"
-              } absolute top-full right-3 w-40 bg-white border border-gray-300 rounded-lg mt-2 z-100`}
+              className="relative flex items-center space-x-1.5 cursor-pointer"
+              onClick={() => setShowProfileItems(!showProfileItems)}
             >
-              <ProfileItem
-                title="Logout"
-                Icon={LogOutIcon}
-                onClick={() => {}}
-              />
-              <ProfileItem
-                title="My Orders"
-                Icon={PackageIcon}
-                onClick={() => {}}
-              />
+              <div className="h-9 aspect-square rounded-full bg-primary flex items-center justify-center text-white">
+                <UserIcon size={22} />
+              </div>
+              <p className="hidden sm:block text-sm font-medium text-gray-500 whitespace-nowrap select-none ">
+                Donald Dumaluan
+              </p>
+              <ChevronDownIcon size={16} />
+
+              <div
+                className={`${
+                  !showProfileItems && "hidden"
+                } absolute top-full right-3 w-40 bg-white border border-gray-300 rounded-lg mt-2 z-100`}
+              >
+                <ProfileItem
+                  title="Logout"
+                  Icon={LogOutIcon}
+                  onClick={() => {}}
+                />
+                <ProfileItem
+                  title="My Orders"
+                  Icon={PackageIcon}
+                  onClick={() => {}}
+                />
+              </div>
             </div>
-          </div>
+          ) : (
+            <button
+              className="w-full bg-primary px-6 py-1.5 text-white rounded-sm transition-colors duration-150 hover:bg-primary-dull cursor-pointer"
+              onClick={() => setAuthModalVisible(true)}
+            >
+              Sign In
+            </button>
+          )}
         </div>
       </div>
+
+      {authModalVisible && (
+        <AuthModal onClose={() => setAuthModalVisible(false)} />
+      )}
     </nav>
   );
 };
