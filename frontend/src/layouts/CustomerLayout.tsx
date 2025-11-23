@@ -7,8 +7,10 @@ const CustomerLayout = () => {
     <div>
       <Header />
       <SubHeader />
-      <div className="max-w-7xl px-6 md:px-16 lg:px-20">
-        <Outlet />
+      <div className="px-6 md:px-16 lg:px-20">
+        <div className="max-w-7xl mx-auto">
+          <Outlet />
+        </div>
       </div>
     </div>
   );
