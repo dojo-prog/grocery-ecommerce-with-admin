@@ -4,7 +4,7 @@ import SubHeader from "../components/SubHeader";
 
 const CustomerLayout = () => {
   return (
-    <div>
+    <div className="overflow-x-hidden">
       <Header />
       <SubHeader />
       <div className="px-6 md:px-16 lg:px-20">
