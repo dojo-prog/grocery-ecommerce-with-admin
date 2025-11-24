@@ -3,13 +3,13 @@ import jwt, { decode } from "jsonwebtoken";
 import redis from "../lib/redis.js";
 
 export const signup = async (req, res) => {
-  const { fname, lname, email, password, cPassword } = req.body;
+  const { fname, lname, email, password, cpassword } = req.body;
 
-  if (!fname || !lname || !email || !password) {
+  if (!fname || !lname || !email || !password || !cpassword) {
     return res.status(400).json({ message: "Incomplete credentials provided" });
   }
 
-  if (password !== cPassword) {
+  if (password !== cpassword) {
     return res.status(400).json({ message: "Passwords does not match" });
   }
 
@@ -71,7 +71,7 @@ export const login = async (req, res) => {
 
   try {
     const user = await User.findOne({ email });
-    if (!user || !user.comparePassword(password))
+    if (!user || !(await user.comparePassword(password)))
       return res.status(400).json({ message: "Invalid email or password" });
 
     await handleTokens(res, user._id);
@@ -109,7 +109,10 @@ export const getUser = async (req, res) => {
         role: user.role,
       },
     });
-  } catch (error) {}
+  } catch (error) {
+    res.status(500).json({ message: "Server Error" });
+    console.error("getUser controller error:", error);
+  }
 };
 
 export const refreshAccessToken = async (req, res) => {
@@ -124,7 +127,9 @@ export const refreshAccessToken = async (req, res) => {
     try {
       decoded = jwt.verify(refreshToken, process.env.REFRESH_TOKEN_SECRET);
     } catch (error) {
-      return res.status(400).json({ message: "Invalid refresh token" });
+      return res
+        .status(401)
+        .json({ message: "Unauthorized - Invalid refresh token" });
     }
 
     const redisRefreshToken = await redis.get(
@@ -132,7 +137,9 @@ export const refreshAccessToken = async (req, res) => {
     );
 
     if (refreshToken !== redisRefreshToken)
-      return res.status(400).json({ message: "Invalid refresh token" });
+      return res
+        .status(401)
+        .json({ message: "Unauthorized - Invalid refresh token" });
 
     const accessToken = jwt.sign(
       { userId: decoded.userId },
