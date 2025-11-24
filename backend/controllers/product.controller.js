@@ -20,7 +20,7 @@ export const getProducts = async (req, res) => {
 };
 
 export const getProduct = async (req, res) => {
-  const { id } = req.param;
+  const { id } = req.params;
   if (!id) return res.status(400).json({ message: "No product ID provided" });
 
   try {
