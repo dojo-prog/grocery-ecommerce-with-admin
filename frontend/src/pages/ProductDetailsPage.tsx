@@ -20,11 +20,14 @@ const ProductDetailsPage = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    if (id) fetchProduct(id);
-    if (p) fetchProductsByCategory(p.categoryId);
   }, []);
 
-  const categoryName = categories.find((c) => c._id === p?.categoryId)?.title;
+  useEffect(() => {
+    if (id) fetchProduct(id);
+    if (p) fetchProductsByCategory(p.categoryId);
+  }, [p?.categoryId]);
+
+  const category = categories.find((c) => c._id === p?.categoryId);
 
   return (
     <div className="flex flex-col lg:flex-row mt-4">
@@ -51,9 +54,7 @@ const ProductDetailsPage = () => {
               <div className="space-y-1 my-5 ">
                 <p>
                   Category:{" "}
-                  <span className="text-primary ml-3">
-                    {categoryName || ""}
-                  </span>
+                  <span className="text-primary ml-3">{category?.title}</span>
                 </p>
                 <div className="flex items-center justify-center sm:justify-start space-x-2">
                   <p>
