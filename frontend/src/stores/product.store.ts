@@ -28,6 +28,7 @@ const useProductStore = create<ProductStoreState>((set) => ({
   trending: [],
   recentlyAdded: [],
   categorized: [],
+  product: null,
 
   fetchingProducts: false,
   fetchingFeatured: false,
@@ -36,6 +37,7 @@ const useProductStore = create<ProductStoreState>((set) => ({
   fetchingTrending: false,
   fetchingRecentlyAdded: false,
   fetchingCategorized: false,
+  fetchingProduct: false,
 
   fetchProducts: async () => {
     await fetchAndSet(
@@ -92,6 +94,15 @@ const useProductStore = create<ProductStoreState>((set) => ({
       (data) => set({ categorized: data || [] }),
       "fetchingCategorized"
     );
+  },
+  fetchProduct: async (productId) => {
+    set({ fetchingProduct: true });
+    try {
+      const res = await axios.get(`/products/${productId}`);
+      set({ product: res.data.product });
+    } catch (error) {
+      console.error("fetchProduct action error:", error);
+    }
   },
 }));
 

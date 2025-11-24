@@ -68,7 +68,7 @@ export interface User {
 export interface Product {
   _id: string;
   name: string;
-  descrption: string;
+  description: string;
   imageUrl: string;
   imagePublicId: string;
   categoryId: string;
@@ -108,6 +108,7 @@ export interface ProductStoreState {
   topRated: Product[] | [];
   trending: Product[] | [];
   recentlyAdded: Product[] | [];
+  product: Product | null;
 
   fetchingProducts: boolean;
   fetchingCategorized: boolean;
@@ -116,6 +117,7 @@ export interface ProductStoreState {
   fetchingTopRated: boolean;
   fetchingTrending: boolean;
   fetchingRecentlyAdded: boolean;
+  fetchingProduct: boolean;
 
   fetchProducts: () => Promise<void>;
   fetchFeatured: () => Promise<void>;
@@ -124,4 +126,5 @@ export interface ProductStoreState {
   fetchTrending: () => Promise<void>;
   fetchRecentlyAdded: () => Promise<void>;
   fetchProductsByCategory: (categoryId: string) => Promise<void>;
+  fetchProduct: (productId: string) => Promise<void>;
 }
