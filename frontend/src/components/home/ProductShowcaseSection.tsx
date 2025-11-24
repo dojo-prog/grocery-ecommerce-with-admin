@@ -13,15 +13,16 @@ const ProductShowcaseSection = () => {
         productsState="topRated"
         fetchFunction="fetchTopRated"
       />
-      <CuratedProductList
-        title={"Trending Items"}
-        productsState="trending"
-        fetchFunction="fetchTrending"
-      />
+
       <CuratedProductList
         title={"Recently Added"}
         productsState="recentlyAdded"
         fetchFunction="fetchRecentlyAdded"
+      />
+      <CuratedProductList
+        title={"Trending Items"}
+        productsState="trending"
+        fetchFunction="fetchTrending"
       />
     </div>
   );
