@@ -102,6 +102,8 @@ const useProductStore = create<ProductStoreState>((set) => ({
       set({ product: res.data.product });
     } catch (error) {
       console.error("fetchProduct action error:", error);
+    } finally {
+      set({ fetchingProduct: false });
     }
   },
 }));
