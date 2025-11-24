@@ -1,45 +1,6 @@
+import type { Product, ProductStoreState } from "../global";
 import axios from "../lib/axios";
 import { create } from "zustand";
-
-export interface Product {
-  _id: string;
-  name: string;
-  descrption: string;
-  imageUrl: string;
-  imagePublicId: string;
-  categoryId: string;
-  price: number;
-  rating: number;
-  stockLevel: number;
-  isFeatured: boolean;
-  isOffered: boolean;
-  soldCount: number;
-  createdAt?: Date;
-  updatedAt?: Date;
-}
-
-export interface ProductStoreState {
-  products: Product[] | [];
-  featured: Product[] | [];
-  topSellers: Product[] | [];
-  topRated: Product[] | [];
-  trending: Product[] | [];
-  recentlyAdded: Product[] | [];
-
-  fetchingProducts: boolean;
-  fetchingFeatured: boolean;
-  fetchingTopSellers: boolean;
-  fetchingTopRated: boolean;
-  fetchingTrending: boolean;
-  fetchingRecentlyAdded: boolean;
-
-  fetchProducts: () => Promise<void>;
-  fetchFeatured: () => Promise<void>;
-  fetchTopSellers: () => Promise<void>;
-  fetchTopRated: () => Promise<void>;
-  fetchTrending: () => Promise<void>;
-  fetchRecentlyAdded: () => Promise<void>;
-}
 
 const fetchAndSet = async (
   endpoint: string,

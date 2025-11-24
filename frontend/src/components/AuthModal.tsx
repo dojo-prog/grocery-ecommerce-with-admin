@@ -3,10 +3,7 @@ import useForm from "../hooks/useForm";
 import CustomInput from "./CustomInput";
 import { Loader2Icon, XIcon } from "lucide-react";
 import useAuthStore from "../stores/auth.store";
-
-interface AuthModal {
-  onClose: () => void;
-}
+import type { AuthModal } from "../global";
 
 const AuthModal = ({ onClose }: AuthModal) => {
   const { signUp, signIn, loading } = useAuthStore();

@@ -1,23 +1,7 @@
 import { useEffect } from "react";
-import useProductStore, {
-  type Product,
-  type ProductStoreState,
-} from "../../stores/product.store";
+import useProductStore from "../../stores/product.store";
 import ProductCardSmall from "../shared/ProductCardSmall";
-
-interface CuratedProductListType {
-  title: string;
-  productsState: keyof ProductStoreState;
-  fetchFunction: keyof Pick<
-    ProductStoreState,
-    | "fetchProducts"
-    | "fetchFeatured"
-    | "fetchTopSellers"
-    | "fetchTopRated"
-    | "fetchTrending"
-    | "fetchRecentlyAdded"
-  >;
-}
+import type { CuratedProductListType, Product } from "../../global";
 
 const CuratedProductList = ({
   title,

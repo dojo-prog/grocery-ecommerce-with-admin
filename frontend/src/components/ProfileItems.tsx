@@ -1,10 +1,5 @@
-import type { LucideIcon } from "lucide-react";
+import type { ProfileItemProps } from "../global";
 
-interface ProfileItemProps {
-  title: string;
-  Icon: LucideIcon;
-  onClick: () => void;
-}
 const ProfileItem = ({ title, Icon, onClick }: ProfileItemProps) => {
   return (
     <button

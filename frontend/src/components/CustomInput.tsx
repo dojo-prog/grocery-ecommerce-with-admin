@@ -1,18 +1,4 @@
-import type { ChangeEvent } from "react";
-
-interface CustomInputProps {
-  label: string;
-  type?: string;
-  placeholder?: string;
-  id: string;
-  value: string | number;
-  onChange: (e: ChangeEvent<HTMLInputElement>) => void;
-  required?: boolean;
-  disabled?: boolean;
-  hidden?: boolean;
-  labelStyles?: string;
-  inputStyles?: string;
-}
+import type { CustomInputProps } from "../global";
 
 const CustomInput = ({
   label,

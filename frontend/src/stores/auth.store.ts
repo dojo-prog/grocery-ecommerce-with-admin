@@ -1,44 +1,7 @@
-import { toast, type Id } from "react-toastify";
+import { toast } from "react-toastify";
 import { create } from "zustand";
 import axios from "../lib/axios";
-
-interface User {
-  id: string;
-  fname: string;
-  lname: string;
-  email: string;
-  role: string;
-}
-
-interface SignUpInputs {
-  fname: string;
-  lname: string;
-  email: string;
-  password: string;
-  cpassword: string;
-}
-
-interface SignInInputs {
-  email: string;
-  password: string;
-}
-
-interface AuthState {
-  user: null | User;
-  verifyingUser: boolean;
-  loading: boolean;
-  verifyUser: () => Promise<void>;
-  signUp: (
-    formData: SignUpInputs,
-    closeModal: () => void
-  ) => Promise<Id | undefined>;
-  signIn: (
-    formData: SignInInputs,
-    closeModal: () => void
-  ) => Promise<Id | undefined>;
-  logout: () => Promise<void>;
-  refreshAccessToken: () => Promise<void>;
-}
+import type { AuthState } from "../global.d.ts";
 
 const useAuthStore = create<AuthState>((set) => ({
   user: null,
