@@ -25,7 +25,7 @@ const ProductDetailsPage = () => {
   useEffect(() => {
     if (id) fetchProduct(id);
     if (p) fetchProductsByCategory(p.categoryId);
-  }, [p?.categoryId]);
+  }, [id, p?.categoryId]);
 
   const category = categories.find((c) => c._id === p?.categoryId);
 
@@ -113,7 +113,9 @@ const ProductDetailsPage = () => {
                 Currently no products available.
               </p>
             ) : (
-              categorized
+              [...categorized]
+                .filter((c) => c._id !== p?.categoryId)
+                .sort(() => Math.random() - 0.5)
                 .slice(0, 3)
                 .map((p) => <ProductCardSmall key={p._id} product={p} />)
             )}
