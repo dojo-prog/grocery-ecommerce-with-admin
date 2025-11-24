@@ -100,9 +100,6 @@ axios.interceptors.response.use(
     if (!originalRequest) return Promise.reject(error);
 
     const status = error?.response?.status;
-    const isAuthEndpoint = originalRequest.url.includes("/auth");
-
-    if (isAuthEndpoint) return Promise.reject(error);
 
     if ((status === 401 || status === 403) && !originalRequest._retry) {
       originalRequest._retry = true;
