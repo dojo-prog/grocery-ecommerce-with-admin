@@ -5,6 +5,7 @@ import {
   getFeatured,
   getProduct,
   getProducts,
+  getProductsByCategory,
   getRecentlyAdded,
   getTopRated,
   getTopSellers,
@@ -30,5 +31,7 @@ router.put("/:id", protectRoute, adminRoute, modifyProduct);
 router.delete("/:id", protectRoute, adminRoute, deleteProduct);
 router.patch("/:id", protectRoute, adminRoute, toggleIsFeatured);
 router.patch("/:id", protectRoute, adminRoute, toggleIsOffered);
+
+router.get("/category/:id", getProductsByCategory);
 
 export default router;

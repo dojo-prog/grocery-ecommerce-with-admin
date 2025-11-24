@@ -31,6 +31,20 @@ export const getProduct = async (req, res) => {
   } catch (error) {}
 };
 
+export const getProductsByCategory = async (req, res) => {
+  const { id } = req.params;
+  if (!id) return res.status(400).json({ message: "No category ID provided" });
+
+  try {
+    const products = await Product.find({ categoryId: id });
+
+    res.status(200).json({ success: true, products });
+  } catch (error) {
+    res.status(500).json({ message: "Server Error" });
+    console.error("getProductsByCategory controller error:", error);
+  }
+};
+
 export const getFeatured = async (req, res) => {
   try {
     const products = await Product.find({ isFeatured: true });
