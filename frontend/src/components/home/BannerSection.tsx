@@ -14,9 +14,9 @@ const BannerSection = () => {
         className="md:hidden w-full rounded-lg"
       />
 
-      <div className="absolute inset-0 flex items-center justify-start pl-20">
-        <div className="max-w-[50%] space-y-6">
-          <h2 className="text-5xl md:text-4xl lg:text-5.5xl xl:text-7xl font-semibold">
+      <div className="absolute inset-0 flex flex-col items-center justify-end md:flex-row md:items-center md:justify-start px-10 pb-10 sm:pb-40 md:px-0 md:pb-0 md:pl-20">
+        <div className="w-full md:max-w-[50%] text-center md:text-start space-y-6">
+          <h2 className="text-5xl sm:text-7xl md:text-4xl lg:text-5.5xl xl:text-7xl font-semibold">
             Fresh Picks. Fast Delivery. Fair Prices.
           </h2>
           <p className="text-gray-500">
