@@ -27,12 +27,12 @@ const ProductDetailsPage = () => {
   const categoryName = categories.find((c) => c._id === p?.categoryId)?.title;
 
   return (
-    <div className="flex mt-4">
+    <div className="flex flex-col lg:flex-row mt-4">
       {/* Left Section */}
       <div className="flex-1">
-        <div className="flex">
-          <div className="w-[40%] px-6">
-            <div className="w-full bg-gray-100 rounded-xl">
+        <div className="flex flex-col-reverse sm:flex-row">
+          <div className="flex-1 sm:px-6">
+            <div className="w-full bg-gray-100 rounded-xl flex-none">
               <img
                 src={p?.imageUrl}
                 alt={p?.name}
@@ -41,21 +41,21 @@ const ProductDetailsPage = () => {
             </div>
           </div>
 
-          <div className="flex-1 flex flex-col">
+          <div className="w-full sm:w-[50%] flex flex-col items-center md:items-start text-center sm:text-start mb-4">
             <div className="flex-1">
               <ProductRating rating={p?.rating || 0} />
               <h3 className="text-2xl font-bold my-2">{p?.name}</h3>
               <h2 className="text-5xl font-medium text-primary">
                 {formatMoney(p?.price || 0)}{" "}
               </h2>
-              <div className="space-y-1 my-5">
+              <div className="space-y-1 my-5 ">
                 <p>
                   Category:{" "}
                   <span className="text-primary ml-3">
                     {categoryName || ""}
                   </span>
                 </p>
-                <div className="flex items-center space-x-2">
+                <div className="flex items-center justify-center sm:justify-start space-x-2">
                   <p>
                     Stock:{" "}
                     <span className="text-primary ml-3">
@@ -98,9 +98,9 @@ const ProductDetailsPage = () => {
       </div>
 
       {/* Right Section */}
-      <div className="max-w-70 w-full">
+      <div className="lg:max-w-70 md:w-full flex lg:flex-col flex-row space-x-8 space-y-4 mt-8 lg:mt-0 ">
         {/* Similar Items */}
-        <div className="w-full mb-4">
+        <div className="w-full">
           <div className="relative w-full">
             <h2 className="text-xl text-gray-800 mb-4">Similar Items</h2>
             <div className="absolute -bottom-1 w-20 border border-primary" />
