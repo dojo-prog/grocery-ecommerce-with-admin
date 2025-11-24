@@ -28,7 +28,10 @@ export const getProduct = async (req, res) => {
     if (!product) return res.status(404).json({ message: "Product not found" });
 
     res.status(200).json({ success: true, product });
-  } catch (error) {}
+  } catch (error) {
+    res.status(500).json({ message: "Server Error" });
+    console.error("getProduct controller error:", error);
+  }
 };
 
 export const getProductsByCategory = async (req, res) => {
