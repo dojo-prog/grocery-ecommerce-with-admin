@@ -32,7 +32,7 @@ export interface CustomInputProps {
 }
 
 // Components
-export interface AuthModal {
+export interface AuthModalProps {
   onClose: () => void;
 }
 

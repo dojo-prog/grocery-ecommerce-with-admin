@@ -3,9 +3,9 @@ import useForm from "../hooks/useForm";
 import CustomInput from "./CustomInput";
 import { Loader2Icon, XIcon } from "lucide-react";
 import useAuthStore from "../stores/auth.store";
-import type { AuthModal } from "../global";
+import type { AuthModalProps } from "../global";
 
-const AuthModal = ({ onClose }: AuthModal) => {
+const AuthModal = ({ onClose }: AuthModalProps) => {
   const { signUp, signIn, loading } = useAuthStore();
   const { formData, handleChange, resetForm } = useForm({
     fname: "",
