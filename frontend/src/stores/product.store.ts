@@ -1,7 +1,7 @@
 import axios from "../lib/axios";
 import { create } from "zustand";
 
-interface Product {
+export interface Product {
   _id: string;
   name: string;
   descrption: string;
@@ -18,7 +18,7 @@ interface Product {
   updatedAt?: Date;
 }
 
-interface ProductStoreState {
+export interface ProductStoreState {
   products: Product[] | [];
   featured: Product[] | [];
   topSellers: Product[] | [];
