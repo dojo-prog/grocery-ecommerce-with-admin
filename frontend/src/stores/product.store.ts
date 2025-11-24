@@ -27,6 +27,7 @@ const useProductStore = create<ProductStoreState>((set) => ({
   topRated: [],
   trending: [],
   recentlyAdded: [],
+  categorized: [],
 
   fetchingProducts: false,
   fetchingFeatured: false,
@@ -34,6 +35,7 @@ const useProductStore = create<ProductStoreState>((set) => ({
   fetchingTopRated: false,
   fetchingTrending: false,
   fetchingRecentlyAdded: false,
+  fetchingCategorized: false,
 
   fetchProducts: async () => {
     await fetchAndSet(
@@ -81,6 +83,14 @@ const useProductStore = create<ProductStoreState>((set) => ({
       set,
       (data) => set({ recentlyAdded: data || [] }),
       "fetchingRecentlyAdded"
+    );
+  },
+  fetchProductsByCategory: async (categoryId) => {
+    await fetchAndSet(
+      `/category/${categoryId}`,
+      set,
+      (data) => set({ categorized: data || [] }),
+      "fetchingCategorized"
     );
   },
 }));

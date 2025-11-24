@@ -102,6 +102,7 @@ export interface AuthState {
 
 export interface ProductStoreState {
   products: Product[] | [];
+  categorized: Product[] | [];
   featured: Product[] | [];
   topSellers: Product[] | [];
   topRated: Product[] | [];
@@ -109,6 +110,7 @@ export interface ProductStoreState {
   recentlyAdded: Product[] | [];
 
   fetchingProducts: boolean;
+  fetchingCategorized: boolean;
   fetchingFeatured: boolean;
   fetchingTopSellers: boolean;
   fetchingTopRated: boolean;
@@ -121,4 +123,5 @@ export interface ProductStoreState {
   fetchTopRated: () => Promise<void>;
   fetchTrending: () => Promise<void>;
   fetchRecentlyAdded: () => Promise<void>;
+  fetchProductsByCategory: (categoryId: string) => Promise<void>;
 }
