@@ -1,8 +1,14 @@
 import { StarIcon } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const ProductCardSmall = ({ product: p }: { product: Record<string, any> }) => {
+  const navigate = useNavigate();
+
   return (
-    <div className="w-full flex items-center">
+    <div
+      className="w-full flex items-center border border-gray-100 shadow-sm rounded-lg p-2 transition-transform duration-200 hover:scale-105 cursor-pointer"
+      onClick={() => navigate("/")}
+    >
       <div className="w-max bg-gray-100 rounded-lg mr-3">
         <img
           src={p.imageUrl}

@@ -23,9 +23,11 @@ const CuratedProductList = ({
         <div className="absolute -bottom-1 w-20 border border-primary" />
       </div>
       {/* Product List */}
-      <div className="w-full space-y-3">
+      <div className="w-full space-y-2.5">
         {products.length === 0 ? (
-          <p className="text-sm text-primary">Currently no products found.</p>
+          <p className="text-sm text-primary">
+            Currently no products available.
+          </p>
         ) : (
           products.map((p) => <ProductCardSmall key={p._id} product={p} />)
         )}
