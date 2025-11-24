@@ -10,11 +10,12 @@ import { navItems } from "../constants";
 import ProfileItem from "./ProfileItems";
 import { useState } from "react";
 import AuthModal from "./AuthModal";
+import useAuthStore from "../stores/auth.store";
 
 const Header = () => {
+  const { user, logout } = useAuthStore();
   const [showProfileItems, setShowProfileItems] = useState<boolean>(false);
   const [authModalVisible, setAuthModalVisible] = useState<boolean>(false);
-  const user = false;
 
   return (
     <nav className="h-16 w-screen px-6 md:px-16 lg:px-20 border-b border-gray-300">
@@ -77,7 +78,7 @@ const Header = () => {
                 <UserIcon size={22} />
               </div>
               <p className="hidden sm:block text-sm font-medium text-gray-500 whitespace-nowrap select-none ">
-                Donald Dumaluan
+                {user.fname} {user.lname}
               </p>
               <ChevronDownIcon size={16} />
 
@@ -89,7 +90,7 @@ const Header = () => {
                 <ProfileItem
                   title="Logout"
                   Icon={LogOutIcon}
-                  onClick={() => {}}
+                  onClick={logout}
                 />
                 <ProfileItem
                   title="My Orders"

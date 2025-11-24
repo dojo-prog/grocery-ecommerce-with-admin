@@ -1,13 +1,15 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import useForm from "../hooks/useForm";
 import CustomInput from "./CustomInput";
-import { XIcon } from "lucide-react";
+import { Loader2Icon, XIcon } from "lucide-react";
+import useAuthStore from "../stores/auth.store";
 
 interface AuthModal {
   onClose: () => void;
 }
 
 const AuthModal = ({ onClose }: AuthModal) => {
+  const { signUp, signIn, loading } = useAuthStore();
   const { formData, handleChange, resetForm } = useForm({
     fname: "",
     lname: "",
@@ -15,11 +17,19 @@ const AuthModal = ({ onClose }: AuthModal) => {
     password: "",
     cpassword: "",
   });
+  const { fname, lname, email, password, cpassword } = formData;
   const [authType, setAuthType] = useState<string>("sign-in");
 
   const toggleAuthType = () => {
     if (authType === "sign-in") setAuthType("sign-up");
     if (authType === "sign-up") setAuthType("sign-in");
+  };
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (authType === "sign-in") signIn({ email, password }, onClose);
+    if (authType === "sign-up")
+      signUp({ fname, lname, email, password, cpassword }, onClose);
   };
 
   return (
@@ -41,13 +51,14 @@ const AuthModal = ({ onClose }: AuthModal) => {
           </button>
         </div>
 
-        <form className="space-y-3">
+        <form onSubmit={handleSubmit} className="space-y-3">
           <div className="w-full flex space-x-3">
             <CustomInput
               label="First Name"
               id="fname"
               value={formData.fname}
               onChange={handleChange}
+              disabled={authType === "sign-in"}
               hidden={authType === "sign-in"}
             />
             <CustomInput
@@ -55,6 +66,7 @@ const AuthModal = ({ onClose }: AuthModal) => {
               id="lname"
               value={formData.lname}
               onChange={handleChange}
+              disabled={authType === "sign-in"}
               hidden={authType === "sign-in"}
             />
           </div>
@@ -78,6 +90,7 @@ const AuthModal = ({ onClose }: AuthModal) => {
             id="cpassword"
             value={formData.cpassword}
             onChange={handleChange}
+            disabled={authType === "sign-in"}
             hidden={authType === "sign-in"}
           />
 
@@ -91,8 +104,13 @@ const AuthModal = ({ onClose }: AuthModal) => {
           <button
             type="submit"
             className="w-full py-1.5 bg-primary text-white inline-flex items-center justify-center rounded-sm transition-colors duration-150 hover:bg-primary-dull cursor-pointer"
+            disabled={loading}
           >
-            Sign In
+            {loading ? (
+              <Loader2Icon className="h-full animate-spin" />
+            ) : (
+              <span>Sign {authType === "sign-in" ? "Up" : "In"}</span>
+            )}
           </button>
 
           <p className="text-center text-sm text-gray-800 my-2 select-none">
