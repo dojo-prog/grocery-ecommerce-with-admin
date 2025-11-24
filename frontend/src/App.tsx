@@ -4,9 +4,10 @@ import CustomerLayout from "./layouts/CustomerLayout";
 import HomePage from "./pages/HomePage";
 import useAuthStore from "./stores/auth.store";
 import { useEffect } from "react";
+import ProductsPage from "./pages/ProductsPage";
 
 const App = () => {
-  const { user, verifyUser, verifyingUser } = useAuthStore();
+  const { verifyUser, verifyingUser } = useAuthStore();
 
   useEffect(() => {
     verifyUser();
@@ -19,6 +20,7 @@ const App = () => {
       <Routes>
         <Route path={"/"} element={<CustomerLayout />}>
           <Route index element={<HomePage />} />
+          <Route path="/products" element={<ProductsPage />} />
         </Route>
       </Routes>
 
