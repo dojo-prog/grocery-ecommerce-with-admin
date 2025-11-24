@@ -1,4 +1,3 @@
-import { ShoppingCartIcon, StarIcon } from "lucide-react";
 import useProductStore from "../../stores/product.store";
 import { useEffect } from "react";
 import ProductCard from "../shared/ProductCard";
