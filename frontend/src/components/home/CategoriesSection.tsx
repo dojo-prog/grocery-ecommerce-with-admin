@@ -17,7 +17,7 @@ const CategoriesSection = () => {
       {/* Grid */}
       <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7 gap-5">
         {categories.map((c) => (
-          <Link key={c._id} to={"/"}>
+          <Link key={c._id} to={`/category/${c._id}`}>
             <div
               className="h-max px-2 py-4 rounded-lg"
               style={{ backgroundColor: c.color }}
