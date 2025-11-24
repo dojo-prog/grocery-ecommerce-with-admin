@@ -5,6 +5,7 @@ import HomePage from "./pages/HomePage";
 import useAuthStore from "./stores/auth.store";
 import { useEffect } from "react";
 import ProductsPage from "./pages/ProductsPage";
+import CategoryPage from "./pages/CategoryPage";
 
 const App = () => {
   const { verifyUser, verifyingUser } = useAuthStore();
@@ -21,6 +22,7 @@ const App = () => {
         <Route path={"/"} element={<CustomerLayout />}>
           <Route index element={<HomePage />} />
           <Route path="/products" element={<ProductsPage />} />
+          <Route path="/category/:id" element={<CategoryPage />} />
         </Route>
       </Routes>
 
