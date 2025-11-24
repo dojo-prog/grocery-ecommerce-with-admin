@@ -24,7 +24,7 @@ const SubHeader = () => {
             <Link key={sn.title} to={sn.path}>
               <div
                 className={`flex items-center ${
-                  location.pathname.includes(sn.path)
+                  location.pathname == sn.path
                     ? "text-primary"
                     : "text-gray-500"
                 }`}
