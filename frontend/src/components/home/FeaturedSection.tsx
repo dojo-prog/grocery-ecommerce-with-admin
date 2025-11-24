@@ -1,9 +1,14 @@
 import { ShoppingCartIcon, StarIcon } from "lucide-react";
-import { dummyProducts } from "../../assets/assets";
+import useProductStore from "../../stores/product.store";
+import { useEffect } from "react";
 
 const FeaturedSection = () => {
-  const totalStars = 5;
-  const rating = 3.7;
+  const { featured, fetchFeatured } = useProductStore();
+
+  useEffect(() => {
+    fetchFeatured();
+  }, []);
+
   return (
     <div className="w-full">
       <h2 className="text-3xl font-base text-gray-700 mb-6">
@@ -12,17 +17,17 @@ const FeaturedSection = () => {
 
       {/* Grid */}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-5">
-        {dummyProducts.slice(0, 6).map((p) => (
+        {featured.slice(0, 6).map((p) => (
           <div className="w-full border border-gray-200 rounded-md bg-white p-4 space-y-2">
             <img
-              src={p.image[0]}
+              src={p.imageUrl}
               alt={p.name}
               className="w-full transition-transform duration-150 hover:scale-120 cursor-pointer"
             />
 
             <div>
-              <p className="text-gray-500 text-sm font-thin cursor-pointer">
-                {p.category}
+              <p className="te/xt-gray-500 text-sm font-thin cursor-pointer truncate">
+                {p.categoryId}
               </p>
               <h3 className="text-lg font-medium cursor-pointer">{p.name}</h3>
             </div>
@@ -30,9 +35,10 @@ const FeaturedSection = () => {
             {/* Rating */}
             <div className="flex items-center">
               <div className="flex mr-2">
-                {Array.from({ length: totalStars }).map((_, i) => {
-                  const filled = i + 1 <= rating;
-                  const partial = rating > i && rating < i + 1 ? rating - i : 0;
+                {Array.from({ length: 5 }).map((_, i) => {
+                  const filled = i + 1 <= p.rating;
+                  const partial =
+                    p.rating > i && p.rating < i + 1 ? p.rating - i : 0;
 
                   return (
                     <div key={i} className="relative w-4 h-4">
@@ -58,7 +64,7 @@ const FeaturedSection = () => {
                   );
                 })}
               </div>
-              <p className="text-gray-400 text-sm">{`(${rating})`}</p>
+              <p className="text-gray-400 text-sm">{`(${p.rating})`}</p>
             </div>
 
             <div className="flex items-center justify-between">
