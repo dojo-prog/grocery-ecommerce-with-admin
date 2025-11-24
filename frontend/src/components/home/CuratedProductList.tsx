@@ -1,11 +1,37 @@
-import { dummyProducts } from "../../assets/assets";
+import { useEffect } from "react";
+import useProductStore, {
+  type Product,
+  type ProductStoreState,
+} from "../../stores/product.store";
 import ProductCardSmall from "../shared/ProductCardSmall";
 
 interface CuratedProductListType {
   title: string;
+  productsState: keyof ProductStoreState;
+  fetchFunction: keyof Pick<
+    ProductStoreState,
+    | "fetchProducts"
+    | "fetchFeatured"
+    | "fetchTopSellers"
+    | "fetchTopRated"
+    | "fetchTrending"
+    | "fetchRecentlyAdded"
+  >;
 }
 
-const CuratedProductList = ({ title }: CuratedProductListType) => {
+const CuratedProductList = ({
+  title,
+  productsState,
+  fetchFunction,
+}: CuratedProductListType) => {
+  const productStore = useProductStore();
+  const products = productStore[productsState] as Product[];
+  const fetchProducts = productStore[fetchFunction];
+
+  useEffect(() => {
+    fetchProducts();
+  }, []);
+
   return (
     <div className="w-full">
       <div className="relative w-full">
@@ -14,9 +40,11 @@ const CuratedProductList = ({ title }: CuratedProductListType) => {
       </div>
       {/* Product List */}
       <div className="w-full space-y-3">
-        {dummyProducts.slice(0, 3).map((p) => (
-          <ProductCardSmall key={p._id} product={p} />
-        ))}
+        {products.length === 0 ? (
+          <p className="text-sm text-primary">Currently no products found.</p>
+        ) : (
+          products.map((p) => <ProductCardSmall key={p._id} product={p} />)
+        )}
       </div>
     </div>
   );

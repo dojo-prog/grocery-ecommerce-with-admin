@@ -1,12 +1,11 @@
 import { StarIcon } from "lucide-react";
 
 const ProductCardSmall = ({ product: p }: { product: Record<string, any> }) => {
-  const rating = 4.2;
   return (
     <div className="w-full flex items-center">
       <div className="w-max bg-gray-100 rounded-lg mr-3">
         <img
-          src={p.image[0]}
+          src={p.imageUrl}
           alt={p.name}
           className="w-20 max-full object-contain cursor-pointer"
         />
@@ -18,8 +17,9 @@ const ProductCardSmall = ({ product: p }: { product: Record<string, any> }) => {
         <div className="flex items-center">
           <div className="flex mr-2">
             {Array.from({ length: 5 }).map((_, i) => {
-              const filled = i + 1 <= rating;
-              const partial = rating > i && rating < i + 1 ? rating - i : 0;
+              const filled = i + 1 <= p.rating;
+              const partial =
+                p.rating > i && p.rating < i + 1 ? p.rating - i : 0;
 
               return (
                 <div key={i} className="relative w-4 h-4">
@@ -42,7 +42,7 @@ const ProductCardSmall = ({ product: p }: { product: Record<string, any> }) => {
               );
             })}
           </div>
-          <p className="text-gray-400 text-sm">{`(${rating})`}</p>
+          <p className="text-gray-400 text-sm">{`(${p.rating})`}</p>
         </div>
 
         <div className="flex items-center">
