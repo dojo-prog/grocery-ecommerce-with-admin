@@ -100,7 +100,7 @@ const Header = () => {
             </div>
           ) : (
             <button
-              className="w-full bg-primary px-6 py-1.5 text-white rounded-sm transition-colors duration-150 hover:bg-primary-dull cursor-pointer"
+              className="w-full bg-primary px-6 py-1.5 text-white whitespace-nowrap rounded-sm transition-colors duration-150 hover:bg-primary-dull cursor-pointer"
               onClick={() => setAuthModalVisible(true)}
             >
               Sign In
