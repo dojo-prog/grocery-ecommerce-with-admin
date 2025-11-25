@@ -2,6 +2,7 @@ import { toast } from "react-toastify";
 import { create } from "zustand";
 import axios from "../lib/axios";
 import type { AuthState } from "../global.d.ts";
+import useCartStore from "./cart.store.ts";
 
 const useAuthStore = create<AuthState>((set) => ({
   user: null,
@@ -74,6 +75,7 @@ const useAuthStore = create<AuthState>((set) => ({
     try {
       const res = await axios.post("/auth/logout");
       set({ user: null });
+      useCartStore.setState({ cartItems: [] });
       toast.success(res.data.message || "Logout successful");
     } catch (error: any) {
       toast.success(
