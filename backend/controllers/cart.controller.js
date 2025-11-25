@@ -44,9 +44,7 @@ export const addToCart = async (req, res) => {
     const product = await Product.findById(id);
     if (!product) return res.status(404).json({ message: "Product not found" });
 
-    const cartItem = user.cartItems.find(
-      (ci) => ci.productId.toString() === id
-    );
+    let cartItem = user.cartItems.find((ci) => ci.productId.toString() === id);
 
     if (cartItem) {
       cartItem.quantity += 1;
@@ -78,17 +76,13 @@ export const removeFromCart = async (req, res) => {
     if (!cartItem)
       return res.status(404).json({ message: "Cart item not found" });
 
-    if (cartItem.quantity - 1 === 0) {
-      user.cartItems = user.cartItems.filter(
-        (ci) => ci.productId.toString() !== id
-      );
-    } else {
-      cartItem.quantity -= 1;
-    }
+    user.cartItems = user.cartItems.filter(
+      (ci) => ci.productId.toString() !== id
+    );
 
     await user.save();
 
-    res.status(200).json({ success: true, cartItem: cartItem || null });
+    res.status(200).json({ success: true, message: "Removed item from cart" });
   } catch (error) {
     res.status(500).json({ message: "Server Error" });
     console.error("removeFromCart controller error:", error);
