@@ -23,7 +23,7 @@ export const validateCoupon = async (req, res) => {
   try {
     const coupon = await Coupon.findOne({
       code: code,
-      userId: user.id,
+      userId: user._id,
       isActive: true,
     });
 
@@ -31,7 +31,7 @@ export const validateCoupon = async (req, res) => {
 
     if (coupon.expirationDate < new Date()) {
       (coupon.isActive = false), await coupon.save();
-      return res.status(404).json({ message: "Invalid coupon: Expired" });
+      return res.status(400).json({ message: "Invalid coupon: Expired" });
     }
 
     res.status(200).json({
