@@ -1,0 +1,176 @@
+import { useState } from "react";
+import useCartStore from "../stores/cart.store";
+import formatMoney from "../utils/formatMoney";
+import { Loader2Icon, TrashIcon } from "lucide-react";
+import CouponSelectionModal from "../components/CouponSelectionModal";
+
+const CartPage = () => {
+  return (
+    <div className="mt-4">
+      <div className="relative mb-6">
+        <h2 className="text-4xl font-semibold">
+          <span className="text-primary">My</span> Shopping Cart
+        </h2>
+        <div className="absolute top-full w-30 border border-primary mt-2" />
+      </div>
+
+      <div className="flex">
+        <CartTable />
+        <OrderSummary />
+      </div>
+    </div>
+  );
+};
+
+const CartTable = () => {
+  const { cartItems, removeFromCart, removing } = useCartStore();
+  const [updating, setUpdating] = useState<string | null>(null);
+  const [quantity, setQuantity] = useState<number>(0);
+
+  return (
+    <div className="flex-1 border border-gray-300 rounded-lg overflow-hidden mr-8">
+      <table className="w-full">
+        <thead className="border-b border-gray-300">
+          <tr>
+            {["product", "price", "subtotal"].map((h) => (
+              <th key={h} className="uppercase text-sm px-6 py-4 text-left">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-gray-300">
+          {cartItems.map((ci) => (
+            <tr className="relative">
+              <td className="px-6 py-4 text-left whitespace-nowrap">
+                <div className="flex items-center">
+                  <div className="w-20 h-20 bg-primary/10 border border-primary rounded-lg mr-6">
+                    <img
+                      src={ci.imageUrl}
+                      alt={ci.name}
+                      className="w-full object-contain"
+                    />
+                  </div>
+                  <div>
+                    <h2 className="font-medium">{ci.name}</h2>
+                    <div className="flex space-x-3">
+                      {updating === ci._id ? (
+                        <input
+                          type="number"
+                          value={quantity == 0 ? "" : quantity}
+                          onChange={(e) => setQuantity(Number(e.target.value))}
+                          className="w-15 border rounded-sm text-center "
+                        />
+                      ) : (
+                        <p>Qty: {ci.quantity}</p>
+                      )}
+                      {updating === ci._id ? (
+                        <>
+                          <button className="text-sm text-primary hover:text-primary-dull cursor-pointer">
+                            Save
+                          </button>
+                          <button
+                            className="text-sm text-primary hover:text-primary-dull cursor-pointer"
+                            onClick={() => setUpdating("")}
+                          >
+                            Cancel
+                          </button>
+                        </>
+                      ) : (
+                        <button
+                          className="text-sm text-primary hover:text-primary-dull cursor-pointer"
+                          onClick={() => {
+                            setQuantity(ci.quantity);
+                            setUpdating(ci._id);
+                          }}
+                        >
+                          Update
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td className="px-6 py-4 text-left whitespace-nowrap">
+                <p>{formatMoney(ci.price)}</p>
+              </td>
+              <td className="px-6 py-4 text-left whitespace-nowrap">
+                <p>{formatMoney(ci.price * ci.quantity)}</p>
+              </td>
+              <div className="absolute top-0 right-0 bottom-0 w-20 flex items-center justify-center">
+                <button
+                  className=" text-red-500 hover:text-red-700 cursor-pointer"
+                  onClick={() => removeFromCart(ci._id)}
+                >
+                  {removing.includes(ci._id) ? (
+                    <Loader2Icon size={20} className="animate-spin" />
+                  ) : (
+                    <TrashIcon size={20} />
+                  )}
+                </button>
+              </div>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+};
+
+const OrderSummary = () => {
+  const { cartItems } = useCartStore();
+  const [couponSelectionOpen, setCouponSelectionOpen] = useState<boolean>(true);
+
+  const subtotal = cartItems.reduce(
+    (sum, ci) => sum + ci.price * ci.quantity,
+    0
+  );
+  const vatValue = subtotal * 0.12;
+  const total = subtotal + vatValue;
+
+  const summaryLineItems = [
+    { key: "subtotal", value: formatMoney(subtotal) },
+    { key: "shipping", value: "Free" },
+    { key: "VAT (12%)", value: `+${formatMoney(vatValue)}` },
+  ];
+
+  return (
+    <div className="w-80">
+      {/* Order Summary */}
+      <div className="w-full h-max px-4 py-6 border border-gray-300 rounded-lg mb-4">
+        <h2 className="text-lg font-medium mb-4">Cart Total</h2>
+        <div className="space-y-4">
+          {summaryLineItems.map((li) => (
+            <div key={li.key} className="flex items-center justify-between">
+              <p className="text-sm text-gray-500 capitalize">{li.key}</p>
+              <p className="text-sm">{li.value}</p>
+            </div>
+          ))}
+          <div className="flex items-center justify-between">
+            <p className=" text-gray-500 capitalize">Total</p>
+            <p>{formatMoney(total)}</p>
+          </div>
+        </div>
+        <button className="w-full h-10 bg-primary text-white font-medium rounded-full transition-colors duration-200 hover:bg-primary-dull mt-6 cursor-pointer">
+          Proceed to Checkout
+        </button>
+      </div>
+      <div className="w-full h-max px-4 py-6 border border-gray-300 rounded-lg">
+        <h2 className="text-lg font-medium mb-2">Coupon</h2>
+        <p className="text-primary">No coupon applied.</p>
+        <button
+          className="w-full h-10 bg-neutral-700 text-white font-medium rounded-full transition-colors duration-200 hover:bg-neutral-800 mt-6 cursor-pointer"
+          onClick={() => setCouponSelectionOpen(true)}
+        >
+          Select Coupon
+        </button>
+      </div>
+
+      {couponSelectionOpen && (
+        <CouponSelectionModal onClose={() => setCouponSelectionOpen(false)} />
+      )}
+    </div>
+  );
+};
+
+export default CartPage;
