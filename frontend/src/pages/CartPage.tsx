@@ -117,7 +117,7 @@ const CartTable = () => {
               <td className="px-6 py-4 text-left whitespace-nowrap">
                 <p>{formatMoney(ci.price * ci.quantity || 0)}</p>
               </td>
-              <div className="absolute top-0 right-0 bottom-0 w-20 flex items-center justify-center">
+              <td className="px-2 py-4 text-left whitespace-nowrap">
                 <button
                   className=" text-red-500 hover:text-red-700 cursor-pointer"
                   onClick={() => removeFromCart(ci._id)}
@@ -128,7 +128,7 @@ const CartTable = () => {
                     <TrashIcon size={20} />
                   )}
                 </button>
-              </div>
+              </td>
             </tr>
           ))}
         </tbody>
