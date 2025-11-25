@@ -3,18 +3,20 @@ import useProductStore from "../stores/product.store";
 import ProductRating from "../components/shared/ProductRating";
 import formatMoney from "../utils/formatMoney";
 import useCategoryStore from "../stores/category.store";
-import { HeartIcon, ShieldIcon, TagsIcon } from "lucide-react";
+import { HeartIcon, Loader2Icon, ShieldIcon, TagsIcon } from "lucide-react";
 import { assets } from "../assets/assets";
 import { useEffect } from "react";
 import ProductCardSmall from "../components/shared/ProductCardSmall";
+import useCartStore from "../stores/cart.store";
 
 const ProductDetailsPage = () => {
   const {
     product: p,
-    fetchProduct,
     categorized,
+    fetchProduct,
     fetchProductsByCategory,
   } = useProductStore();
+  const { addToCart, adding } = useCartStore();
   const { categories } = useCategoryStore();
   const { id } = useParams();
 
@@ -76,8 +78,15 @@ const ProductDetailsPage = () => {
               </p>
             </div>
             <div>
-              <button className="min-w-70 max-w-70 w-full px-5 py-3 bg-primary text-white font-semibold inline-flex items-center justify-center transition-colors duration-200 hover:bg-primary-dull cursor-pointer mb-3">
-                ADD TO CART
+              <button
+                className="min-w-70 max-w-70 w-full h-12 bg-primary text-white font-semibold inline-flex items-center justify-center transition-colors duration-200 hover:bg-primary-dull cursor-pointer mb-3"
+                onClick={() => addToCart(p!._id)}
+              >
+                {adding.includes(p!._id) ? (
+                  <Loader2Icon className="w-full animate-spin" />
+                ) : (
+                  "ADD TO CART"
+                )}
               </button>
               <button className="text-sm text-gray-600 font-medium flex items-center hover:text-black cursor-pointer mb-3">
                 <HeartIcon size={15} className="mr-2" />

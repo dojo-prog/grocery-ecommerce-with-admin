@@ -1,14 +1,16 @@
-import { ShoppingCartIcon } from "lucide-react";
+import { Loader2Icon, ShoppingCartIcon } from "lucide-react";
 import type { Product } from "../../global";
 import useCategoryStore from "../../stores/category.store";
 import { Link } from "react-router-dom";
 import ProductRating from "./ProductRating";
+import useCartStore from "../../stores/cart.store";
 
 export interface ProductCardProps {
   product: Product;
 }
 
 const ProductCard = ({ product: p }: ProductCardProps) => {
+  const { addToCart, adding } = useCartStore();
   const { categories } = useCategoryStore();
   const category = categories.find((c) => c._id === p.categoryId)?.title ?? "";
 
@@ -41,9 +43,20 @@ const ProductCard = ({ product: p }: ProductCardProps) => {
           <p className="text-primary font-medium text-lg">₱{p.price}</p>
         </div>
 
-        <button className="px-4.5 py-2 bg-primary/10 text-primary text-sm inline-flex items-center rounded-sm cursor-pointer">
-          <ShoppingCartIcon size={15} className="mr-1" />
-          Add
+        <button
+          className="w-20 h-10 bg-primary/10 text-primary text-sm flex items-center justify-center rounded-sm cursor-pointer"
+          onClick={() => {
+            addToCart(p._id);
+          }}
+        >
+          {adding.includes(p._id) ? (
+            <Loader2Icon className="h-full animate-spin" />
+          ) : (
+            <>
+              <ShoppingCartIcon size={15} className="mr-1" />
+              Add
+            </>
+          )}
         </button>
       </div>
     </div>
