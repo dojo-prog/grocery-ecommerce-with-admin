@@ -86,6 +86,16 @@ export interface CartItem extends Product {
   quantity: number;
 }
 
+export interface Coupon {
+  userId: string;
+  code: string;
+  discountPercentage: number;
+  expirationDate: Date;
+  isActive: boolean;
+  createdAt?: Date;
+  updatedAt?: Date;
+}
+
 // Stores
 export interface AuthState {
   user: null | User;
@@ -145,4 +155,17 @@ export interface CartStoreState {
   removeFromCart: (id: string) => Promise<Id | void>;
   updateQuantity: (id: string, newQty: number) => Promise<Id | void>;
   clearCart: () => Promise<Id | void>;
+}
+
+export interface CouponStoreState {
+  coupons: Coupon[] | [];
+  fetchingUserCoupons: boolean;
+  validating: string[];
+  selectedCoupon: Coupon | null;
+  fetchUserCoupons: () => Promise<void>;
+  validateCoupon: (
+    coupon: Coupon,
+    closeModal: () => void
+  ) => Promise<Id | void>;
+  removeCoupon: () => Promise<void>;
 }
