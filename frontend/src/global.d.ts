@@ -82,6 +82,10 @@ export interface Product {
   updatedAt?: Date;
 }
 
+export interface CartItem extends Product {
+  quantity: number;
+}
+
 // Stores
 export interface AuthState {
   user: null | User;
@@ -127,4 +131,18 @@ export interface ProductStoreState {
   fetchRecentlyAdded: () => Promise<void>;
   fetchProductsByCategory: (categoryId: string) => Promise<void>;
   fetchProduct: (productId: string) => Promise<void>;
+}
+
+export interface CartStoreState {
+  cartItems: CartItem[] | [];
+  fetchingUserCartItems: boolean;
+  adding: string[];
+  deleting: string[];
+  updatingQty: string[] | [];
+
+  fetchUserCartItems: () => Promise<void>;
+  addToCart: (id: string) => Promise<Id | void>;
+  removeFromCart: (id: string) => Promise<Id | void>;
+  updateQuantity: (id: string, newQty: number) => Promise<Id | void>;
+  clearCart: () => Promise<Id | void>;
 }
