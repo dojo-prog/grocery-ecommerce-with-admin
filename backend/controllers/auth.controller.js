@@ -1,6 +1,7 @@
 import User from "../models/user.model.js";
-import jwt, { decode } from "jsonwebtoken";
+import jwt from "jsonwebtoken";
 import redis from "../lib/redis.js";
+import Coupon from "../models/coupon.model.js";
 
 export const signup = async (req, res) => {
   const { fname, lname, email, password, cpassword } = req.body;
@@ -28,6 +29,13 @@ export const signup = async (req, res) => {
     });
 
     await handleTokens(res, newUser._id);
+
+    await Coupon.create({
+      userId: newUser._id,
+      code: "GIFT" + Math.random().toString(36).substring(2, 8).toUpperCase(),
+      discountPercentage: 10,
+      expirationDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
+    });
 
     res.status(200).json({
       success: true,
