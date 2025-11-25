@@ -14,7 +14,7 @@ const CartPage = () => {
         <div className="absolute top-full w-30 border border-primary mt-2" />
       </div>
 
-      <div className="flex">
+      <div className="flex flex-col lg:flex-row gap-8">
         <CartTable />
         <OrderSummary />
       </div>
@@ -35,7 +35,7 @@ const CartTable = () => {
   };
 
   return (
-    <div className="flex-1 h-max border border-gray-300 rounded-lg overflow-hidden mr-8">
+    <div className="flex-1 h-max border border-gray-300 rounded-lg overflow-hidden">
       <table className="w-full">
         <thead className="border-b border-gray-300">
           <tr>
@@ -51,7 +51,7 @@ const CartTable = () => {
             <tr className="relative">
               <td className="px-6 py-4 text-left whitespace-nowrap">
                 <div className="flex items-center">
-                  <div className="w-20 h-20 bg-primary/10 border border-primary rounded-lg mr-6">
+                  <div className="hidden md:block w-20 h-20 bg-primary/10 border border-primary rounded-lg mr-6">
                     <img
                       src={ci.imageUrl}
                       alt={ci.name}
@@ -156,9 +156,8 @@ const OrderSummary = () => {
   ];
 
   return (
-    <div className="w-80">
-      {/* Order Summary */}
-      <div className="w-full h-max px-4 py-6 border border-gray-300 rounded-lg mb-4">
+    <div className="flex flex-row lg:flex-col gap-4">
+      <div className="w-80 h-max px-4 py-6 border border-gray-300 rounded-lg">
         <h2 className="text-lg font-medium mb-4">Cart Total</h2>
         <div className="space-y-4">
           {summaryLineItems.map((li) => (
@@ -176,7 +175,7 @@ const OrderSummary = () => {
           Proceed to Checkout
         </button>
       </div>
-      <div className="w-full h-max px-4 py-6 border border-gray-300 rounded-lg">
+      <div className="w-80 h-max px-4 py-6 border border-gray-300 rounded-lg">
         <h2 className="text-lg font-medium mb-2">Coupon</h2>
         <p className="text-primary">No coupon applied.</p>
         <button
