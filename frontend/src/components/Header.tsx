@@ -1,19 +1,23 @@
 import {
   ChevronDownIcon,
+  HeartIcon,
   LogOutIcon,
   PackageIcon,
   SearchIcon,
+  ShoppingCartIcon,
   UserIcon,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { navItems } from "../constants";
 import ProfileItem from "./ProfileItems";
 import { useState } from "react";
 import AuthModal from "./AuthModal";
 import useAuthStore from "../stores/auth.store";
+import useCartStore from "../stores/cart.store";
+import HeaderItem from "./HeaderItem";
 
 const Header = () => {
   const { user, logout } = useAuthStore();
+  const { cartItems } = useCartStore();
   const [showProfileItems, setShowProfileItems] = useState<boolean>(false);
   const [authModalVisible, setAuthModalVisible] = useState<boolean>(false);
 
@@ -48,25 +52,20 @@ const Header = () => {
           </div>
 
           {/* Nav Items */}
-          {navItems.map((ni) => (
-            <Link
-              key={ni.title}
-              to={ni.path}
-              className="flex items-center space-x-1 group"
-            >
-              <div className="relative">
-                <div className="text-gray-500 group-hover:text-black">
-                  <ni.icon size={26} />
-                </div>
-                <div className="absolute -top-1 -right-1 bg-primary w-4.5 h-4.5 border-2 border-white rounded-full flex items-center justify-center">
-                  <p className="text-[10px] text-white font-semibold">0</p>
-                </div>
-              </div>
-              <p className="hidden sm:block text-xs text-gray-500 group-hover:text-black whitespace-nowrap">
-                {ni.title}
-              </p>
-            </Link>
-          ))}
+          <HeaderItem
+            title={"Wishlist"}
+            Icon={HeartIcon}
+            path="/wishlist"
+            badgeValue={0}
+            textStyles="text-sm"
+          />
+          <HeaderItem
+            title={"My Cart"}
+            Icon={ShoppingCartIcon}
+            path="/cart"
+            badgeValue={cartItems.length || 0}
+            textStyles="text-sm"
+          />
 
           {/* Profile */}
           {user ? (
