@@ -137,7 +137,7 @@ export interface CartStoreState {
   cartItems: CartItem[] | [];
   fetchingUserCartItems: boolean;
   adding: string[];
-  deleting: string[];
+  removing: string[];
   updatingQty: string[] | [];
 
   fetchUserCartItems: () => Promise<void>;

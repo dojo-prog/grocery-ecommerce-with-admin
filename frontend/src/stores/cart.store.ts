@@ -8,7 +8,7 @@ const useCartStore = create<CartStoreState>((set) => ({
   cartItems: [],
   fetchingUserCartItems: false,
   adding: [],
-  deleting: [],
+  removing: [],
   updatingQty: [],
 
   fetchUserCartItems: async () => {
@@ -41,7 +41,7 @@ const useCartStore = create<CartStoreState>((set) => ({
     }
   },
   removeFromCart: async (id) => {
-    set((state) => ({ deleting: [...state.deleting, id] }));
+    set((state) => ({ removing: [...state.removing, id] }));
     try {
       const res = await axios.delete(`/cart/${id}`);
       set((state) => ({
@@ -55,7 +55,7 @@ const useCartStore = create<CartStoreState>((set) => ({
       );
       console.error("removeFromCart action error:", error);
     } finally {
-      set((state) => ({ deleting: state.deleting.filter((d) => d !== id) }));
+      set((state) => ({ removing: state.removing.filter((d) => d !== id) }));
     }
   },
   updateQuantity: async (id, quantity) => {
