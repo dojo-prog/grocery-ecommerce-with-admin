@@ -23,12 +23,19 @@ const CartPage = () => {
 };
 
 const CartTable = () => {
-  const { cartItems, removeFromCart, removing } = useCartStore();
+  const { cartItems, removeFromCart, removing, updateQuantity, updatingQty } =
+    useCartStore();
   const [updating, setUpdating] = useState<string | null>(null);
   const [quantity, setQuantity] = useState<number>(0);
 
+  const handleUpdateQty = async (id: string) => {
+    await updateQuantity(id, quantity);
+    setUpdating(null);
+    setQuantity(0);
+  };
+
   return (
-    <div className="flex-1 border border-gray-300 rounded-lg overflow-hidden mr-8">
+    <div className="flex-1 h-max border border-gray-300 rounded-lg overflow-hidden mr-8">
       <table className="w-full">
         <thead className="border-b border-gray-300">
           <tr>
@@ -59,19 +66,32 @@ const CartTable = () => {
                           type="number"
                           value={quantity == 0 ? "" : quantity}
                           onChange={(e) => setQuantity(Number(e.target.value))}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter") handleUpdateQty(ci._id);
+                          }}
                           className="w-15 border rounded-sm text-center "
+                          required
                         />
                       ) : (
                         <p>Qty: {ci.quantity}</p>
                       )}
                       {updating === ci._id ? (
                         <>
-                          <button className="text-sm text-primary hover:text-primary-dull cursor-pointer">
-                            Save
+                          <button
+                            className="text-sm text-primary hover:text-primary-dull cursor-pointer"
+                            onClick={() => handleUpdateQty(ci._id)}
+                            disabled={quantity == 0}
+                          >
+                            {updatingQty.includes(ci._id) ? (
+                              <Loader2Icon size={15} className="animate-spin" />
+                            ) : (
+                              "Save"
+                            )}
                           </button>
                           <button
                             className="text-sm text-primary hover:text-primary-dull cursor-pointer"
                             onClick={() => setUpdating("")}
+                            disabled={updatingQty.includes(ci._id)}
                           >
                             Cancel
                           </button>
@@ -92,10 +112,10 @@ const CartTable = () => {
                 </div>
               </td>
               <td className="px-6 py-4 text-left whitespace-nowrap">
-                <p>{formatMoney(ci.price)}</p>
+                <p>{formatMoney(ci.price || 0)}</p>
               </td>
               <td className="px-6 py-4 text-left whitespace-nowrap">
-                <p>{formatMoney(ci.price * ci.quantity)}</p>
+                <p>{formatMoney(ci.price * ci.quantity || 0)}</p>
               </td>
               <div className="absolute top-0 right-0 bottom-0 w-20 flex items-center justify-center">
                 <button
