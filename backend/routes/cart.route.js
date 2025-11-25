@@ -11,9 +11,9 @@ import {
 const router = express.Router();
 
 router.get("/", protectRoute, getUserCartItems);
-router.post("/:id", protectRoute, addToCart);
-router.patch("/:id", protectRoute, removeFromCart);
-router.patch("/:id", protectRoute, updateQuantity);
 router.put("/clear", protectRoute, clearCart);
+router.post("/:id", protectRoute, addToCart);
+router.patch("/:id", protectRoute, updateQuantity);
+router.delete("/:id", protectRoute, removeFromCart);
 
 export default router;
