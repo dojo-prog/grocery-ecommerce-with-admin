@@ -1,10 +1,15 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import useCartStore from "../stores/cart.store";
 import formatMoney from "../utils/formatMoney";
 import { Loader2Icon, TrashIcon } from "lucide-react";
 import CouponSelectionModal from "../components/CouponSelectionModal";
 
 const CartPage = () => {
+  const { fetchUserCartItems } = useCartStore();
+
+  useEffect(() => {
+    fetchUserCartItems();
+  }, []);
   return (
     <div className="mt-4">
       <div className="relative mb-6">
