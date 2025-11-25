@@ -70,7 +70,7 @@ const useCartStore = create<CartStoreState>((set) => ({
       } else {
         set((state) => ({
           cartItems: state.cartItems.map((ci) =>
-            ci._id === id ? res.data.cartItem : ci
+            ci._id === id ? { ...ci, quantity: quantity } : ci
           ),
         }));
         toast.success(res.data.message);
