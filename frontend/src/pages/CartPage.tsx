@@ -119,7 +119,8 @@ const CartTable = () => {
 
 const OrderSummary = () => {
   const { cartItems } = useCartStore();
-  const [couponSelectionOpen, setCouponSelectionOpen] = useState<boolean>(true);
+  const [couponSelectionOpen, setCouponSelectionOpen] =
+    useState<boolean>(false);
 
   const subtotal = cartItems.reduce(
     (sum, ci) => sum + ci.price * ci.quantity,
