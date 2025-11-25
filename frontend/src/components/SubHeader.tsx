@@ -1,6 +1,7 @@
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { contactNo, subNavItems } from "../constants";
 import { LayoutGridIcon, PhoneIcon } from "lucide-react";
+import HeaderItem from "./HeaderItem";
 
 const SubHeader = () => {
   const location = useLocation();
@@ -21,18 +22,20 @@ const SubHeader = () => {
         {/* Nav Items */}
         <div className="flex items-center justify-between space-x-5 sm:space-x-10 md:space-x-12">
           {subNavItems.map((sn) => (
-            <Link key={sn.title} to={sn.path}>
-              <div
-                className={`flex items-center ${
-                  location.pathname == sn.path
-                    ? "text-primary"
-                    : "text-gray-500"
-                }`}
-              >
-                <sn.icon size={20} className="mr-1" />
-                <p className="hidden sm:block text-sm">{sn.title}</p>
-              </div>
-            </Link>
+            <HeaderItem
+              key={sn.title}
+              title={sn.title}
+              Icon={sn.icon}
+              path={sn.path}
+              showBadge={false}
+              iconSize={20}
+              iconStyles={
+                location.pathname == sn.path ? "text-primary" : "text-gray-500"
+              }
+              textStyles={`text-sm ${
+                location.pathname == sn.path ? "text-primary" : "text-gray-500"
+              }`}
+            />
           ))}
         </div>
 
