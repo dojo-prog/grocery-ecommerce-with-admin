@@ -7,13 +7,21 @@ import { useEffect } from "react";
 import ProductsPage from "./pages/ProductsPage";
 import CategoryPage from "./pages/CategoryPage";
 import ProductDetailsPage from "./pages/ProductDetailsPage";
+import useCartStore from "./stores/cart.store";
 
 const App = () => {
-  const { verifyUser, verifyingUser } = useAuthStore();
+  const { verifyUser, verifyingUser, user } = useAuthStore();
+  const { fetchUserCartItems, cartItems } = useCartStore();
 
   useEffect(() => {
     verifyUser();
   }, []);
+
+  useEffect(() => {
+    if (user) fetchUserCartItems();
+  }, [user]);
+
+  console.log(cartItems);
 
   if (verifyingUser) return <p>Loading...</p>;
 
