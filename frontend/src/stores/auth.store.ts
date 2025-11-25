@@ -9,12 +9,13 @@ const useAuthStore = create<AuthState>((set) => ({
   loading: false,
 
   verifyUser: async () => {
-    set({ verifyingUser: false });
     try {
       const res = await axios.post("/auth/profile");
       set({ user: res.data.user || null });
     } catch (error: any) {
       console.error("verifyUser action error:", error);
+    } finally {
+      set({ verifyingUser: false });
     }
   },
 
@@ -101,6 +102,11 @@ axios.interceptors.response.use(
 
     const status = error?.response?.status;
 
+    const isRefreshEndpoint = originalRequest.url.includes("/auth/refresh");
+    const isLogoutEndPoint = originalRequest.url.includes("/auth/logout");
+
+    if (isRefreshEndpoint || isLogoutEndPoint) return Promise.reject(error);
+
     if ((status === 401 || status === 403) && !originalRequest._retry) {
       originalRequest._retry = true;
 
@@ -109,8 +115,7 @@ axios.interceptors.response.use(
 
         return axios(originalRequest);
       } catch (error) {
-        const { user } = useAuthStore.getState();
-        if (user) useAuthStore.getState().logout();
+        useAuthStore.getState().logout();
         return Promise.reject(error);
       }
     }
