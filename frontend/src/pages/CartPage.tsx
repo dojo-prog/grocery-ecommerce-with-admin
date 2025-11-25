@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import useCartStore from "../stores/cart.store";
 import formatMoney from "../utils/formatMoney";
-import { Loader2Icon, TrashIcon } from "lucide-react";
+import { Loader2Icon, TicketPercentIcon, TrashIcon } from "lucide-react";
 import CouponSelectionModal from "../components/CouponSelectionModal";
+import useCouponStore from "../stores/coupon.store";
 
 const CartPage = () => {
   const { fetchUserCartItems } = useCartStore();
@@ -144,6 +145,7 @@ const CartTable = () => {
 
 const OrderSummary = () => {
   const { cartItems } = useCartStore();
+  const { selectedCoupon, removeCoupon } = useCouponStore();
   const [couponSelectionOpen, setCouponSelectionOpen] =
     useState<boolean>(false);
 
@@ -151,26 +153,34 @@ const OrderSummary = () => {
     (sum, ci) => sum + ci.price * ci.quantity,
     0
   );
-  const vatValue = subtotal * 0.12;
-  const total = subtotal + vatValue;
+  const couponValue = selectedCoupon
+    ? subtotal * (selectedCoupon.discountPercentage / 100)
+    : 0;
+  const subtotalMinusCoupon = subtotal - couponValue;
+  const vatValue = subtotalMinusCoupon * 0.12;
+  const total = subtotalMinusCoupon + vatValue;
 
   const summaryLineItems = [
     { key: "subtotal", value: formatMoney(subtotal) },
     { key: "shipping", value: "Free" },
-    { key: "VAT (12%)", value: `+${formatMoney(vatValue)}` },
+    selectedCoupon && { key: "coupon", value: `- ${formatMoney(couponValue)}` },
+    { key: "VAT (12%)", value: `+ ${formatMoney(vatValue)}` },
   ];
 
   return (
     <div className="flex flex-row lg:flex-col gap-4">
+      {/* Cart Total Section */}
       <div className="w-80 h-max px-4 py-6 border border-gray-300 rounded-lg">
         <h2 className="text-lg font-medium mb-4">Cart Total</h2>
         <div className="space-y-4">
-          {summaryLineItems.map((li) => (
-            <div key={li.key} className="flex items-center justify-between">
-              <p className="text-sm text-gray-500 capitalize">{li.key}</p>
-              <p className="text-sm">{li.value}</p>
-            </div>
-          ))}
+          {summaryLineItems
+            .filter((li) => li)
+            .map((li) => (
+              <div key={li!.key} className="flex items-center justify-between">
+                <p className="text-sm text-gray-500 capitalize">{li!.key}</p>
+                <p className="text-sm">{li!.value}</p>
+              </div>
+            ))}
           <div className="flex items-center justify-between">
             <p className=" text-gray-500 capitalize">Total</p>
             <p>{formatMoney(total)}</p>
@@ -180,15 +190,45 @@ const OrderSummary = () => {
           Proceed to Checkout
         </button>
       </div>
+
+      {/* Coupon Section */}
       <div className="w-80 h-max px-4 py-6 border border-gray-300 rounded-lg">
         <h2 className="text-lg font-medium mb-2">Coupon</h2>
-        <p className="text-primary">No coupon applied.</p>
-        <button
-          className="w-full h-10 bg-neutral-700 text-white font-medium rounded-full transition-colors duration-200 hover:bg-neutral-800 mt-6 cursor-pointer"
-          onClick={() => setCouponSelectionOpen(true)}
-        >
-          Select Coupon
-        </button>
+        {selectedCoupon ? (
+          <div
+            key={selectedCoupon.code}
+            className=" h-30 border-2 border-primary rounded-lg flex cursor-pointer"
+          >
+            <div className="flex-1 bg-primary p-4">
+              <h2 className="text-4xl font-semibold text-white mb-1 whitespace-nowrap">
+                {selectedCoupon.discountPercentage}% OFF
+              </h2>
+              <p className="text-white mb-2 whitespace-nowrap">
+                {selectedCoupon.code}
+              </p>
+            </div>
+            <div className="w-30 flex items-center justify-center">
+              <TicketPercentIcon size={100} className="text-primary" />
+            </div>
+          </div>
+        ) : (
+          <p className="text-primary">No coupon applied.</p>
+        )}
+        {selectedCoupon ? (
+          <button
+            className="w-full h-10 bg-neutral-700 text-white font-medium rounded-full transition-colors duration-200 hover:bg-neutral-800 mt-6 cursor-pointer"
+            onClick={removeCoupon}
+          >
+            Remove Coupon
+          </button>
+        ) : (
+          <button
+            className="w-full h-10 bg-neutral-700 text-white font-medium rounded-full transition-colors duration-200 hover:bg-neutral-800 mt-6 cursor-pointer"
+            onClick={() => setCouponSelectionOpen(true)}
+          >
+            Select Coupon
+          </button>
+        )}
       </div>
 
       {couponSelectionOpen && (
