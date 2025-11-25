@@ -2,22 +2,15 @@ import {
   ClockCheckIcon,
   FlameIcon,
   HeadsetIcon,
-  HeartIcon,
   HouseIcon,
   MailIcon,
   MapPinHouseIcon,
   MegaphoneIcon,
   PhoneIcon,
   ShieldCheckIcon,
-  ShoppingCartIcon,
   TagsIcon,
   TruckIcon,
 } from "lucide-react";
-
-export const navItems = [
-  { title: "Wishlist", icon: HeartIcon, path: "/" },
-  { title: "My Cart", icon: ShoppingCartIcon, path: "/" },
-];
 
 export const subNavItems = [
   { title: "Home", icon: HouseIcon, path: "/" },
