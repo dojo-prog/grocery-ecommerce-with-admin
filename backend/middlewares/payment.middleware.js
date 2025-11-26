@@ -8,10 +8,10 @@ export const validateCart = async (req, res, next) => {
 
   try {
     for (const ci of cartItems) {
-      if (!ci.productId || !ci.quantity)
+      if (!ci._id || !ci.quantity)
         return res.status(400).json({ message: "Invalid cart item" });
 
-      const product = await Product.findById(ci.productId);
+      const product = await Product.findById(ci._id);
       if (!product)
         return res.status(404).json({
           message: "Product not found. Please refresh the page and try again.",
