@@ -1,8 +1,33 @@
 import { ArrowRight, CheckCircle, HandHeart } from "lucide-react";
 import Confetti from "react-confetti";
 import { Link } from "react-router-dom";
+import usePaymentStore from "../stores/payment.store";
+import { useEffect, useRef } from "react";
 
 const PurchaseSuccessPage = () => {
+  const { checkoutSuccess, processing } = usePaymentStore();
+  const sessionId = new URLSearchParams(window.location.search).get(
+    "session_id"
+  );
+  const invokedRef = useRef(false);
+
+  useEffect(() => {
+    if (!sessionId) return;
+    const alreadyProcessed = localStorage.getItem(`checkout-${sessionId}`);
+
+    if (!alreadyProcessed && !invokedRef.current) {
+      checkoutSuccess(sessionId);
+      localStorage.setItem(`checkout-${sessionId}`, "true");
+      invokedRef.current = true;
+
+      setTimeout(() => {
+        localStorage.removeItem(`checkout-${sessionId}`);
+      }, 24 * 60 * 60 * 1000);
+    }
+  }, [sessionId]);
+
+  if (processing) return <p>Loading...</p>;
+
   return (
     <div className="h-[calc(100vh-15rem)] flex items-center justify-center overflow-x-hidden">
       <Confetti
@@ -29,10 +54,10 @@ const PurchaseSuccessPage = () => {
             Check your email for order details and updates.
           </p>
           <div className=" rounded-lg p-4 mb-6">
-            <div className="flex items-center justify-between mb-2">
+            {/* <div className="flex items-center justify-between mb-2">
               <span className="text-sm text-gray-400">Order number</span>
               <span className="text-sm font-semibold text-primary">#12345</span>
-            </div>
+            </div> */}
             <div className="flex items-center justify-between">
               <span className="text-sm text-gray-400">Estimated delivery</span>
               <span className="text-sm font-semibold text-primary">
