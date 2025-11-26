@@ -1,9 +1,10 @@
 import { create } from "zustand";
 import axios from "../lib/axios";
 import { toast, type Id } from "react-toastify";
+import type { Product } from "../global";
 
 interface WishlistStoreState {
-  wishlistItems: string[];
+  wishlistItems: Product[];
   fetchingWishlistItems: boolean;
   adding: string[];
   removing: string[];
@@ -34,11 +35,13 @@ const useWishlistStore = create<WishlistStoreState>((set) => ({
 
     try {
       const wishlistItems = useWishlistStore.getState().wishlistItems;
-      const existing = wishlistItems.find((wi) => wi === productId);
+      const existing = wishlistItems.find((wi) => wi._id === productId);
       if (existing) return toast.info("Product is already in your wishlist");
 
       const res = await axios.post(`/wishlist/${productId}`);
-      set((state) => ({ wishlistItems: [...state.wishlistItems, productId] }));
+      set((state) => ({
+        wishlistItems: [...state.wishlistItems, res.data.product],
+      }));
       toast.success(res.data.message || "Product added to wishlist");
     } catch (error: any) {
       toast.error(
@@ -56,6 +59,9 @@ const useWishlistStore = create<WishlistStoreState>((set) => ({
     set((state) => ({ removing: [...state.removing, productId] }));
     try {
       const res = await axios.delete(`/wishlist/${productId}`);
+      set((state) => ({
+        wishlistItems: state.wishlistItems.filter((wi) => wi._id !== productId),
+      }));
       toast.success(res.data.message || "Product removed from wishlist");
     } catch (error: any) {
       toast.error(
