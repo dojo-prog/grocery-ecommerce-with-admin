@@ -80,15 +80,15 @@ const CartTable = () => {
                     <div className="flex items-center">
                       <div className="hidden md:block w-20 h-20 bg-primary/10 border border-primary rounded-lg mr-6">
                         <img
-                          src={ci.imageUrl}
-                          alt={ci.name}
+                          src={ci?.imageUrl}
+                          alt={ci?.name}
                           className="w-full object-contain"
                         />
                       </div>
                       <div>
-                        <h2 className="font-medium">{ci.name}</h2>
+                        <h2 className="font-medium">{ci?.name}</h2>
                         <div className="flex space-x-3">
-                          {updating === ci._id ? (
+                          {updating === ci?._id ? (
                             <input
                               type="number"
                               value={quantity == 0 ? "" : quantity}
@@ -96,22 +96,22 @@ const CartTable = () => {
                                 setQuantity(Number(e.target.value))
                               }
                               onKeyDown={(e) => {
-                                if (e.key === "Enter") handleUpdateQty(ci._id);
+                                if (e.key === "Enter") handleUpdateQty(ci?._id);
                               }}
                               className="w-15 border rounded-sm text-center "
                               required
                             />
                           ) : (
-                            <p>Qty: {ci.quantity}</p>
+                            <p>Qty: {ci?.quantity}</p>
                           )}
-                          {updating === ci._id ? (
+                          {updating === ci?._id ? (
                             <>
                               <button
                                 className="text-sm text-primary hover:text-primary-dull cursor-pointer"
-                                onClick={() => handleUpdateQty(ci._id)}
+                                onClick={() => handleUpdateQty(ci?._id)}
                                 disabled={quantity == 0}
                               >
-                                {updatingQty.includes(ci._id) ? (
+                                {updatingQty.includes(ci?._id) ? (
                                   <Loader2Icon
                                     size={15}
                                     className="animate-spin"
@@ -123,7 +123,7 @@ const CartTable = () => {
                               <button
                                 className="text-sm text-primary hover:text-primary-dull cursor-pointer"
                                 onClick={() => setUpdating("")}
-                                disabled={updatingQty.includes(ci._id)}
+                                disabled={updatingQty.includes(ci?._id)}
                               >
                                 Cancel
                               </button>
@@ -132,8 +132,8 @@ const CartTable = () => {
                             <button
                               className="text-sm text-primary hover:text-primary-dull cursor-pointer"
                               onClick={() => {
-                                setQuantity(ci.quantity);
-                                setUpdating(ci._id);
+                                setQuantity(ci?.quantity);
+                                setUpdating(ci?._id);
                               }}
                             >
                               Update
@@ -144,17 +144,17 @@ const CartTable = () => {
                     </div>
                   </td>
                   <td className="px-6 py-4 text-left whitespace-nowrap">
-                    <p>{formatMoney(ci.price || 0)}</p>
+                    <p>{formatMoney(ci?.price || 0)}</p>
                   </td>
                   <td className="px-6 py-4 text-left whitespace-nowrap">
-                    <p>{formatMoney(ci.price * ci.quantity || 0)}</p>
+                    <p>{formatMoney(ci?.price * ci?.quantity || 0)}</p>
                   </td>
                   <td className="px-2 py-4 text-left whitespace-nowrap">
                     <button
                       className=" text-red-500 hover:text-red-700 cursor-pointer"
-                      onClick={() => removeFromCart(ci._id)}
+                      onClick={() => removeFromCart(ci?._id)}
                     >
-                      {removing.includes(ci._id) ? (
+                      {removing.includes(ci?._id) ? (
                         <Loader2Icon size={20} className="animate-spin" />
                       ) : (
                         <TrashIcon size={20} />
@@ -189,7 +189,7 @@ const OrderSummary = () => {
     useState<boolean>(false);
 
   const subtotal = cartItems.reduce(
-    (sum, ci) => sum + ci.price * ci.quantity,
+    (sum, ci) => sum + ci?.price * ci?.quantity,
     0
   );
   const couponValue = selectedCoupon
