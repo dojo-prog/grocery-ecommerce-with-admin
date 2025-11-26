@@ -1,6 +1,7 @@
 import stripe from "../lib/stripe.js";
 import Coupon from "../models/coupon.model.js";
 import Order from "../models/order.model.js";
+import Product from "../models/product.model.js";
 
 export const createCheckoutSession = async (req, res) => {
   const user = req.user;
@@ -65,7 +66,6 @@ export const createCheckoutSession = async (req, res) => {
           cartItems.map((ci) => ({
             productId: ci.productId,
             name: ci.name,
-            imageUrl: ci.imageUrl,
             price: ci.price,
             quantity: ci.quantity,
           }))
@@ -78,9 +78,11 @@ export const createCheckoutSession = async (req, res) => {
       await generateNewCoupon(user.id, 5);
     if (totalAmount >= 1000) await generateNewCoupon(user.id, 10);
 
-    res
-      .status(200)
-      .json({ sessionId: session.id, totalAmount: totalAmount / 100 });
+    res.status(200).json({
+      url: session.url,
+      sessionId: session.id,
+      totalAmount: totalAmount / 100,
+    });
   } catch (error) {
     res.status(500).json({ message: "Server Error" });
     console.error("createCheckoutSession controller error:", error);
@@ -112,7 +114,13 @@ export const checkoutSuccess = async (req, res) => {
       );
     }
 
-    const items = JSON.parse(session.metadata.items);
+    let items = JSON.parse(session.metadata.items);
+
+    for (const ci of items) {
+      const product = await Product.findById(ci._id, "imageUrl");
+      ci.imageUrl = product?.imageUrl || "";
+    }
+
     const newOrder = await Order.create({
       userId: user.id,
       products: items,
