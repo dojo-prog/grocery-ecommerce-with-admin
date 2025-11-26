@@ -6,11 +6,14 @@ import CouponSelectionModal from "../components/CouponSelectionModal";
 import useCouponStore from "../stores/coupon.store";
 
 const CartPage = () => {
-  const { fetchUserCartItems } = useCartStore();
+  const { fetchUserCartItems, fetchingUserCartItems } = useCartStore();
 
   useEffect(() => {
     fetchUserCartItems();
   }, []);
+
+  if (fetchingUserCartItems) return <p>Loading...</p>;
+
   return (
     <div className="mt-4">
       <div className="relative mb-6">
