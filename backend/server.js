@@ -10,6 +10,7 @@ import wishlistRouter from "./routes/wishlist.route.js";
 import cartRouter from "./routes/cart.route.js";
 import paymentRoute from "./routes/payment.route.js";
 import analyticRoute from "./routes/analytic.route.js";
+import orderRoute from "./routes/order.route.js";
 
 dotenv.config();
 
@@ -28,6 +29,7 @@ app.use("/api/wishlist", wishlistRouter);
 app.use("/api/cart", cartRouter);
 app.use("/api/payment", paymentRoute);
 app.use("/api/analytic", analyticRoute);
+app.use("/api/order", orderRoute);
 
 app.listen(PORT, () => {
   console.log(`Server running on :${PORT}`);
