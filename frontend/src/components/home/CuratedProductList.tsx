@@ -29,7 +29,7 @@ const CuratedProductList = ({
             Currently no products available.
           </p>
         ) : (
-          products.map((p) => <ProductCardSmall key={p._id} product={p} />)
+          products.map((p) => <ProductCardSmall key={p?._id} product={p} />)
         )}
       </div>
     </div>

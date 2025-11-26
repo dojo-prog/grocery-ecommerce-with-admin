@@ -7,25 +7,25 @@ const ProductCardSmall = ({ product: p }: { product: Record<string, any> }) => {
   return (
     <div
       className="w-full flex items-center border border-gray-100 shadow-sm rounded-lg p-2 transition-transform duration-200 hover:scale-105 cursor-pointer"
-      onClick={() => navigate(`/products/${p._id}`)}
+      onClick={() => navigate(`/products/${p?._id}`)}
     >
       <div className="w-max bg-gray-100 rounded-lg mr-3">
         <img
-          src={p.imageUrl}
-          alt={p.name}
+          src={p?.imageUrl}
+          alt={p?.name}
           className="w-20 max-full object-contain cursor-pointer"
         />
       </div>
 
       <div className="flex-1">
-        <p className="text-sm cursor-pointer">{p.name}</p>
+        <p className="text-sm cursor-pointer">{p?.name}</p>
 
         <div className="flex items-center">
           <div className="flex mr-2">
             {Array.from({ length: 5 }).map((_, i) => {
-              const filled = i + 1 <= p.rating;
+              const filled = i + 1 <= p?.rating;
               const partial =
-                p.rating > i && p.rating < i + 1 ? p.rating - i : 0;
+                p?.rating > i && p?.rating < i + 1 ? p.rating - i : 0;
 
               return (
                 <div key={i} className="relative w-4 h-4">
@@ -48,11 +48,11 @@ const ProductCardSmall = ({ product: p }: { product: Record<string, any> }) => {
               );
             })}
           </div>
-          <p className="text-gray-400 text-sm">{`(${p.rating})`}</p>
+          <p className="text-gray-400 text-sm">{`(${p?.rating})`}</p>
         </div>
 
         <div className="flex items-center">
-          <h3 className="text-primary mr-1">₱{p.price}</h3>
+          <h3 className="text-primary mr-1">₱{p?.price}</h3>
         </div>
       </div>
     </div>
