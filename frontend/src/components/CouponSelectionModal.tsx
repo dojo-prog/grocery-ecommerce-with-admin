@@ -12,7 +12,7 @@ const CouponSelectionModal = ({ onClose }: { onClose: () => void }) => {
   }, []);
 
   return (
-    <Modal title="Select Coupon" onClose={onClose}>
+    <Modal title="Select Coupon" onClose={onClose} modalStyles="max-h-[80%]">
       <div className="w-full px-4 space-y-2 mt-6">
         {coupons.length === 0 ? (
           <p className="text-primary">No available coupons.</p>
