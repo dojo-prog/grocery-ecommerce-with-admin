@@ -19,6 +19,8 @@ const useCartStore = create<CartStoreState>((set) => ({
       set({ cartItems: res.data.cartItems });
     } catch (error) {
       console.error("fetchUserCartItems error:", error);
+    } finally {
+      set({ fetchingUserCartItems: false });
     }
   },
   addToCart: async (id) => {
