@@ -64,7 +64,7 @@ export const createCheckoutSession = async (req, res) => {
         couponCode: couponCode ?? "",
         items: JSON.stringify(
           cartItems.map((ci) => ({
-            productId: ci.productId,
+            productId: ci._id,
             name: ci.name,
             price: ci.price,
             quantity: ci.quantity,
@@ -117,7 +117,11 @@ export const checkoutSuccess = async (req, res) => {
     let items = JSON.parse(session.metadata.items);
 
     for (const ci of items) {
-      const product = await Product.findById(ci._id);
+      const product = await Product.findById(ci.productId);
+      await Product.findByIdAndUpdate(ci.productId, {
+        stockLevel: product?.stockLevel - ci.quantity,
+        soldCount: product?.soldCount + ci.quantity,
+      });
       ci.imageUrl = product?.imageUrl || "";
     }
 
