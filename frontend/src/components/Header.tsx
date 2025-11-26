@@ -7,7 +7,7 @@ import {
   ShoppingCartIcon,
   UserIcon,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import ProfileItem from "./ProfileItems";
 import { useState } from "react";
 import AuthModal from "./AuthModal";
@@ -22,6 +22,7 @@ const Header = () => {
   const { cartItems } = useCartStore();
   const [showProfileItems, setShowProfileItems] = useState<boolean>(false);
   const [authModalVisible, setAuthModalVisible] = useState<boolean>(false);
+  const navigate = useNavigate();
 
   return (
     <nav className="h-16 w-screen px-6 md:px-16 lg:px-20 border-b border-gray-300">
@@ -96,7 +97,9 @@ const Header = () => {
                 <ProfileItem
                   title="My Orders"
                   Icon={PackageIcon}
-                  onClick={() => {}}
+                  onClick={() => {
+                    navigate("/orders");
+                  }}
                 />
               </div>
             </div>
