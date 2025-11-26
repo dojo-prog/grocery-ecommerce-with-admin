@@ -31,6 +31,15 @@ const OrderSchema = new mongoose.Schema(
         },
       },
     ],
+    baseTotal: {
+      type: Number,
+      required: true,
+      min: 0,
+    },
+    couponDiscountPct: {
+      type: Number,
+      min: 1,
+    },
     totalAmount: {
       type: Number,
       required: true,

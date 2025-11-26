@@ -104,8 +104,10 @@ export const checkoutSuccess = async (req, res) => {
     if (session.payment_status !== "paid")
       return res.status(400).json({ message: "Checkout session is unpaid" });
 
+    let coupon = null;
+
     if (session.metadata.couponCode) {
-      await Coupon.findOneAndUpdate(
+      coupon = await Coupon.findOneAndUpdate(
         {
           code: session.metadata.couponCode,
           userId: session.metadata.userId,
@@ -125,9 +127,13 @@ export const checkoutSuccess = async (req, res) => {
       ci.imageUrl = product?.imageUrl || "";
     }
 
+    const baseTotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
+
     const newOrder = await Order.create({
       userId: user._id,
       products: items,
+      baseTotal: baseTotal,
+      couponDiscountPct: coupon ? coupon.discountPercentage : null,
       totalAmount: session.amount_total / 100,
       stripeSessionId: sessionId,
     });
