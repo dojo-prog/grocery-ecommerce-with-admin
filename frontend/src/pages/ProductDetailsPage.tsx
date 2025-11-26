@@ -3,11 +3,18 @@ import useProductStore from "../stores/product.store";
 import ProductRating from "../components/shared/ProductRating";
 import formatMoney from "../utils/formatMoney";
 import useCategoryStore from "../stores/category.store";
-import { HeartIcon, Loader2Icon, ShieldIcon, TagsIcon } from "lucide-react";
+import {
+  CheckIcon,
+  HeartIcon,
+  Loader2Icon,
+  ShieldIcon,
+  TagsIcon,
+} from "lucide-react";
 import { assets } from "../assets/assets";
 import { useEffect } from "react";
 import ProductCardSmall from "../components/shared/ProductCardSmall";
 import useCartStore from "../stores/cart.store";
+import useWishlistStore from "../stores/wishlist.store";
 
 const ProductDetailsPage = () => {
   const {
@@ -16,6 +23,11 @@ const ProductDetailsPage = () => {
     fetchProduct,
     fetchProductsByCategory,
   } = useProductStore();
+  const {
+    wishlistItems,
+    addToWishlist,
+    adding: addingToWishlist,
+  } = useWishlistStore();
   const { addToCart, adding } = useCartStore();
   const { categories } = useCategoryStore();
   const { id } = useParams();
@@ -88,9 +100,20 @@ const ProductDetailsPage = () => {
                   "ADD TO CART"
                 )}
               </button>
-              <button className="text-sm text-gray-600 font-medium flex items-center hover:text-black cursor-pointer mb-3">
-                <HeartIcon size={15} className="mr-2" />
-                Add to Wishlist
+              <button
+                className="text-sm text-gray-600 font-medium flex items-center hover:text-black cursor-pointer mb-3"
+                onClick={() => addToWishlist(p!._id)}
+              >
+                {p && addingToWishlist.includes(p._id) ? (
+                  <Loader2Icon size={15} className="mr-2 animate-spin" />
+                ) : p && wishlistItems.includes(p._id) ? (
+                  <CheckIcon size={15} className="mr-2" />
+                ) : (
+                  <HeartIcon size={15} className="mr-2" />
+                )}
+                {p && wishlistItems.includes(p._id)
+                  ? "Added to Wishlist"
+                  : "Add to Wishlist"}
               </button>
 
               <div className="mb-1 flex items-center">

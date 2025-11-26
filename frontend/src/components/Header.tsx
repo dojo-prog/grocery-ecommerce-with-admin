@@ -14,9 +14,11 @@ import AuthModal from "./AuthModal";
 import useAuthStore from "../stores/auth.store";
 import useCartStore from "../stores/cart.store";
 import HeaderItem from "./HeaderItem";
+import useWishlistStore from "../stores/wishlist.store";
 
 const Header = () => {
   const { user, logout } = useAuthStore();
+  const { wishlistItems } = useWishlistStore();
   const { cartItems } = useCartStore();
   const [showProfileItems, setShowProfileItems] = useState<boolean>(false);
   const [authModalVisible, setAuthModalVisible] = useState<boolean>(false);
@@ -56,7 +58,7 @@ const Header = () => {
             title={"Wishlist"}
             Icon={HeartIcon}
             path="/wishlist"
-            badgeValue={0}
+            badgeValue={wishlistItems.length || 0}
             textStyles="text-sm"
           />
           <HeaderItem
