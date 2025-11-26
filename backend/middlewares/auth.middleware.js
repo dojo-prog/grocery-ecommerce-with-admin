@@ -36,6 +36,7 @@ export const protectRoute = async (req, res, next) => {
       lname: user.lname,
       email: user.email,
       role: user.role,
+      wishlistItems: user.wishlistItems,
       cartItems: user.cartItems,
     };
 

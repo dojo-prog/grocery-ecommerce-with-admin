@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+import mongoose, { mongo } from "mongoose";
 import bcrypt from "bcryptjs";
 
 const UserSchema = new mongoose.Schema(
@@ -32,6 +32,12 @@ const UserSchema = new mongoose.Schema(
           min: 1,
           default: 1,
         },
+      },
+    ],
+    wishlistItems: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Products",
       },
     ],
     role: {
