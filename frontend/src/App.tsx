@@ -12,7 +12,7 @@ import CartPage from "./pages/CartPage";
 
 const App = () => {
   const { verifyUser, verifyingUser, user } = useAuthStore();
-  const { fetchUserCartItems, cartItems } = useCartStore();
+  const { fetchUserCartItems } = useCartStore();
 
   useEffect(() => {
     verifyUser();
@@ -21,8 +21,6 @@ const App = () => {
   useEffect(() => {
     if (user) fetchUserCartItems();
   }, [user]);
-
-  console.log(cartItems);
 
   if (verifyingUser) return <p>Loading...</p>;
 
