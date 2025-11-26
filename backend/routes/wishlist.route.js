@@ -4,7 +4,7 @@ import {
   addToWishlist,
   getUserWishlistItems,
   removeFromWishlist,
-} from "../controllers/wishlist.controller";
+} from "../controllers/wishlist.controller.js";
 
 const router = express.Router();
 
