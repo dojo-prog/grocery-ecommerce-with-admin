@@ -1,12 +1,14 @@
 import { create } from "zustand";
 import axios from "../lib/axios";
 import type { CartItem } from "../global";
+import { toast, type Id } from "react-toastify";
+import useCouponStore from "./coupon.store";
 
 interface PaymentStoreState {
   creatingCheckoutSession: boolean;
   processing: boolean;
   createCheckoutSession: (cartItems: CartItem[]) => Promise<void>;
-  checkoutSuccess: () => Promise<void>;
+  checkoutSuccess: (sessionId: string) => Promise<Id | void>;
 }
 
 const usePaymentStore = create<PaymentStoreState>((set) => ({
@@ -14,12 +16,15 @@ const usePaymentStore = create<PaymentStoreState>((set) => ({
   processing: false,
 
   createCheckoutSession: async (cartItems) => {
-    console.log(cartItems);
-    if (cartItems.length === 0) return console.error("No cartitems");
+    if (cartItems.length === 0) return console.error("Empty cart");
+    const coupon = useCouponStore.getState().selectedCoupon;
 
     set({ creatingCheckoutSession: true });
     try {
-      const res = await axios.post("payment/checkout-session", { cartItems });
+      const res = await axios.post("payment/checkout-session", {
+        cartItems,
+        couponCode: coupon?.code,
+      });
       const checkoutUrl = res.data.url;
 
       if (checkoutUrl) {
@@ -31,7 +36,17 @@ const usePaymentStore = create<PaymentStoreState>((set) => ({
       set({ creatingCheckoutSession: false });
     }
   },
-  checkoutSuccess: async () => {},
+  checkoutSuccess: async (sessionId) => {
+    set({ processing: true });
+    try {
+      await axios.post("/payment/checkout-success", { sessionId });
+      toast.success("Purchase successful");
+    } catch (error) {
+      console.error("checkoutSuccess error:", error);
+    } finally {
+      set({ processing: false });
+    }
+  },
 }));
 
 export default usePaymentStore;
