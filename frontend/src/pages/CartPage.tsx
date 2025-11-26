@@ -4,6 +4,7 @@ import formatMoney from "../utils/formatMoney";
 import { Loader2Icon, TicketPercentIcon, TrashIcon } from "lucide-react";
 import CouponSelectionModal from "../components/CouponSelectionModal";
 import useCouponStore from "../stores/coupon.store";
+import usePaymentStore from "../stores/payment.store";
 
 const CartPage = () => {
   const { fetchUserCartItems, fetchingUserCartItems } = useCartStore();
@@ -149,6 +150,7 @@ const CartTable = () => {
 const OrderSummary = () => {
   const { cartItems } = useCartStore();
   const { selectedCoupon, removeCoupon } = useCouponStore();
+  const { createCheckoutSession } = usePaymentStore();
   const [couponSelectionOpen, setCouponSelectionOpen] =
     useState<boolean>(false);
 
@@ -189,7 +191,13 @@ const OrderSummary = () => {
             <p>{formatMoney(total)}</p>
           </div>
         </div>
-        <button className="w-full h-10 bg-primary text-white font-medium rounded-full transition-colors duration-200 hover:bg-primary-dull mt-6 cursor-pointer">
+        <button
+          className="w-full h-10 bg-primary text-white font-medium rounded-full transition-colors duration-200 hover:bg-primary-dull mt-6 cursor-pointer"
+          onClick={() => {
+            console.log(cartItems);
+            createCheckoutSession(cartItems);
+          }}
+        >
           Proceed to Checkout
         </button>
       </div>
