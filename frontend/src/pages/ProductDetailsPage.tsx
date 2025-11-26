@@ -82,7 +82,7 @@ const ProductDetailsPage = () => {
                 className="min-w-70 max-w-70 w-full h-12 bg-primary text-white font-semibold inline-flex items-center justify-center transition-colors duration-200 hover:bg-primary-dull cursor-pointer mb-3"
                 onClick={() => addToCart(p!._id)}
               >
-                {adding.includes(p!._id) ? (
+                {p && adding.includes(p?._id) ? (
                   <Loader2Icon className="w-full animate-spin" />
                 ) : (
                   "ADD TO CART"
