@@ -36,7 +36,7 @@ export const addToWishlist = async (req, res) => {
 
     return res
       .status(200)
-      .json({ success: true, message: "Product added to wishlist" });
+      .json({ success: true, message: "Product added to wishlist", product });
   } catch (error) {
     res.status(500).json({ message: "Server Error" });
     console.error("addToWishlist controller error:", error);
@@ -51,7 +51,9 @@ export const removeFromWishlist = async (req, res) => {
     return res.status(400).json({ message: "No product ID provided" });
 
   try {
-    user.wishlistItems = user.wishlistItems.filter((wi) => wi !== productId);
+    user.wishlistItems = user.wishlistItems.filter(
+      (wi) => wi.toString() !== productId
+    );
     await user.save();
 
     return res
