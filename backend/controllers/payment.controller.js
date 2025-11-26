@@ -38,7 +38,7 @@ export const createCheckoutSession = async (req, res) => {
     if (couponCode) {
       coupon = await Coupon.findOne({
         code: couponCode,
-        userId: user.id,
+        userId: user._id,
         isActive: true,
       });
 
@@ -60,7 +60,7 @@ export const createCheckoutSession = async (req, res) => {
         ? [{ coupon: await createStripeCoupon(coupon.discountPercentage) }]
         : [],
       metadata: {
-        userId: user.id.toString(),
+        userId: user._id.toString(),
         couponCode: couponCode ?? "",
         items: JSON.stringify(
           cartItems.map((ci) => ({
@@ -117,14 +117,14 @@ export const checkoutSuccess = async (req, res) => {
     let items = JSON.parse(session.metadata.items);
 
     for (const ci of items) {
-      const product = await Product.findById(ci._id, "imageUrl");
+      const product = await Product.findById(ci._id);
       ci.imageUrl = product?.imageUrl || "";
     }
 
     const newOrder = await Order.create({
-      userId: user.id,
+      userId: user._id,
       products: items,
-      totalAmount: session.amount_total,
+      totalAmount: session.amount_total / 100,
       stripeSessionId: sessionId,
     });
 
