@@ -26,10 +26,13 @@ export const addToWishlist = async (req, res) => {
     const product = await Product.findById(productId);
     if (!product) return res.status(404).json({ message: "Product not found" });
 
-    let wishlistItems = user.wishlistItems;
+    if (user.wishlistItems.includes(productId))
+      return res
+        .status(400)
+        .json({ message: "Product is already in your wishlist" });
 
-    wishlistItems = [...wishlistItems, productId];
-    user.save();
+    user.wishlistItems.push(productId);
+    await user.save();
 
     return res
       .status(200)
@@ -48,9 +51,8 @@ export const removeFromWishlist = async (req, res) => {
     return res.status(400).json({ message: "No product ID provided" });
 
   try {
-    let wishlistItems = user.wishlistItems;
-    wishlistItems = wishlistItems.filter((wi) => wi !== productId);
-    user.save();
+    user.wishlistItems = user.wishlistItems.filter((wi) => wi !== productId);
+    await user.save();
 
     return res
       .status(200)
