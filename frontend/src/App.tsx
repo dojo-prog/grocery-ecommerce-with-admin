@@ -11,9 +11,11 @@ import useCartStore from "./stores/cart.store";
 import CartPage from "./pages/CartPage";
 import PurchaseSuccessPage from "./pages/PurchaseSuccessPage";
 import PurchaseCancelPage from "./pages/PurchaseCancelPage";
+import useWishlistStore from "./stores/wishlist.store";
 
 const App = () => {
   const { verifyUser, verifyingUser, user } = useAuthStore();
+  const { fetchUserWishlistItems } = useWishlistStore();
   const { fetchUserCartItems } = useCartStore();
 
   useEffect(() => {
@@ -21,7 +23,10 @@ const App = () => {
   }, []);
 
   useEffect(() => {
-    if (user) fetchUserCartItems();
+    if (user) {
+      fetchUserWishlistItems();
+      fetchUserCartItems();
+    }
   }, [user]);
 
   if (verifyingUser) return <p>Loading...</p>;
