@@ -12,6 +12,7 @@ import CartPage from "./pages/CartPage";
 import PurchaseSuccessPage from "./pages/PurchaseSuccessPage";
 import PurchaseCancelPage from "./pages/PurchaseCancelPage";
 import useWishlistStore from "./stores/wishlist.store";
+import WishlistPage from "./pages/WishlistPage";
 
 const App = () => {
   const { verifyUser, verifyingUser, user } = useAuthStore();
@@ -39,6 +40,10 @@ const App = () => {
           <Route path="/products" element={<ProductsPage />} />
           <Route path="/products/:id" element={<ProductDetailsPage />} />
           <Route path="/category/:id" element={<CategoryPage />} />
+          <Route
+            path="/wishlist"
+            element={user ? <WishlistPage /> : <Navigate to={"/"} />}
+          />
           <Route
             path="/cart"
             element={user ? <CartPage /> : <Navigate to={"/"} />}
