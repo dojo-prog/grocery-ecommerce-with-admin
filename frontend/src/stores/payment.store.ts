@@ -3,11 +3,12 @@ import axios from "../lib/axios";
 import type { CartItem } from "../global";
 import { toast, type Id } from "react-toastify";
 import useCouponStore from "./coupon.store";
+import useCartStore from "./cart.store";
 
 interface PaymentStoreState {
   creatingCheckoutSession: boolean;
   processing: boolean;
-  createCheckoutSession: (cartItems: CartItem[]) => Promise<void>;
+  createCheckoutSession: (cartItems: CartItem[]) => Promise<Id | void>;
   checkoutSuccess: (sessionId: string) => Promise<Id | void>;
 }
 
@@ -16,7 +17,8 @@ const usePaymentStore = create<PaymentStoreState>((set) => ({
   processing: false,
 
   createCheckoutSession: async (cartItems) => {
-    if (cartItems.length === 0) return console.error("Empty cart");
+    if (cartItems.length === 0)
+      return toast.error("Empty cart. Cannot proceed to checkout.");
     const coupon = useCouponStore.getState().selectedCoupon;
 
     set({ creatingCheckoutSession: true });
@@ -40,6 +42,7 @@ const usePaymentStore = create<PaymentStoreState>((set) => ({
     set({ processing: true });
     try {
       await axios.post("/payment/checkout-success", { sessionId });
+      useCartStore.getState().clearCart();
       toast.success("Purchase successful");
     } catch (error) {
       console.error("checkoutSuccess error:", error);
