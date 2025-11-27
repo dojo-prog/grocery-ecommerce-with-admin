@@ -6,32 +6,42 @@ import {
 } from "lucide-react";
 import AnalyticTotalCard from "../../components/admin/AnalyticTotalCard";
 import formatMoney from "../../utils/formatMoney";
+import useAnalyticStore from "../../stores/analytic.store";
+import { useEffect } from "react";
 
 const DashboardPage = () => {
+  const { totalsData, fetchAnalytics, fetchingAnalytics } = useAnalyticStore();
+
+  useEffect(() => {
+    fetchAnalytics();
+  }, []);
+
+  if (fetchingAnalytics) return <p>Loading...</p>;
+
   const totals = [
     {
       title: "Total Revenue",
-      value: formatMoney(1231231),
+      value: formatMoney(totalsData?.totalRevenue || 0),
       Icon: PhilippinePesoIcon,
-      color: "#277FFF",
+      color: "#FACC15",
     },
     {
       title: "Total Orders",
-      value: 123,
+      value: totalsData?.totalOrders || 0,
       Icon: PackagePlusIcon,
-      color: "#277FFF",
+      color: "#38B2AC",
     },
     {
       title: "Products",
-      value: 32,
+      value: totalsData?.totalProducts || 0,
       Icon: AppleIcon,
-      color: "#277FFF",
+      color: "#F56565",
     },
     {
       title: "Customers",
-      value: 15,
+      value: totalsData?.totalUsers || 0,
       Icon: UserIcon,
-      color: "#277FFF",
+      color: "#9F7AEA",
     },
   ];
 
