@@ -1,8 +1,11 @@
 import {
+  BoxesIcon,
   ClockCheckIcon,
   FlameIcon,
   HeadsetIcon,
   HouseIcon,
+  LayoutDashboardIcon,
+  LayoutListIcon,
   MailIcon,
   MapPinHouseIcon,
   MegaphoneIcon,
@@ -82,6 +85,12 @@ export const footerLinks = [
       { text: "YouTube", url: "#" },
     ],
   },
+];
+
+export const adminSidebarTabs = [
+  { title: "Dashboard", icon: LayoutDashboardIcon, path: "/seller" },
+  { title: "Product List", icon: LayoutListIcon, path: "/seller/product-list" },
+  { title: "Orders", icon: BoxesIcon, path: "/seller/orders" },
 ];
 
 export const contactNo = "5421-8888";
