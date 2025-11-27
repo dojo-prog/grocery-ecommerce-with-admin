@@ -54,6 +54,7 @@ export interface CuratedProductListType {
     | "fetchTrending"
     | "fetchRecentlyAdded"
   >;
+  fetchingProducts: boolean;
 }
 
 // Model
