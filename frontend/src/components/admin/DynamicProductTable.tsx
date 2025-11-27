@@ -15,13 +15,14 @@ type ProductTableColumn =
 
 interface ProductTableProps {
   columns: ProductTableColumn[];
+  products: Product[];
 }
 
 const renderBody = (key: string, p: Product) => {
   switch (key) {
     case "product":
       return (
-        <td className="px-8 py-2 text-left text-sm whitespace-nowrap">
+        <td className="px-4 py-2 text-left text-sm whitespace-nowrap">
           <div className="flex items-center">
             <div className="hidden md:block w-15 h-15 bg-primary/10 border border-primary rounded-lg mr-6">
               <img
@@ -39,35 +40,35 @@ const renderBody = (key: string, p: Product) => {
 
     case "category":
       return (
-        <td className="px-8 py-2 text-left text-sm whitespace-nowrap">
+        <td className="px-4 py-2 text-left text-sm whitespace-nowrap">
           {p.categoryId}
         </td>
       );
 
     case "price":
       return (
-        <td className="px-8 py-2 text-left text-sm whitespace-nowrap">
+        <td className="px-4 py-2 text-left text-sm whitespace-nowrap">
           {formatMoney(p.price)}
         </td>
       );
 
     case "stock level":
       return (
-        <td className="px-8 py-2 text-left text-sm whitespace-nowrap">
+        <td className="px-4 py-2 text-left text-sm whitespace-nowrap">
           {p.stockLevel}
         </td>
       );
 
     case "sales":
       return (
-        <td className="px-8 py-2 text-left text-sm whitespace-nowrap">
+        <td className="px-4 py-2 text-left text-sm whitespace-nowrap">
           {p.soldCount}
         </td>
       );
 
     case "featured":
       return (
-        <td className="px-8 py-2 text-left text-sm whitespace-nowrap">
+        <td className="px-4 py-2 text-left text-sm whitespace-nowrap">
           <button
             className={`w-8 h-8 ${
               p.isFeatured
@@ -82,7 +83,7 @@ const renderBody = (key: string, p: Product) => {
 
     case "offered":
       return (
-        <td className="px-8 py-2 text-left text-sm whitespace-nowrap">
+        <td className="px-4 py-2 text-left text-sm whitespace-nowrap">
           <button
             className={`w-8 h-8 ${
               p.isOffered
@@ -99,20 +100,17 @@ const renderBody = (key: string, p: Product) => {
   }
 };
 
-const DynamicProductTable = ({ columns }: ProductTableProps) => {
-  const { products, fetchProducts } = useProductStore();
-
-  useEffect(() => {
-    fetchProducts();
-  }, []);
-
+const DynamicProductTable = ({ columns, products }: ProductTableProps) => {
   return (
     <div className="w-full border border-gray-300 rounded-lg overflow-hidden">
       <table className="w-full">
-        <thead className="divide-y divide-gray-300">
+        <thead className="border-b border-gray-300">
           <tr>
             {columns.map((th) => (
-              <td key={th} className="px-8 py-4 uppercase text-left text-xs">
+              <td
+                key={th}
+                className="px-4 py-4 uppercase text-left text-xs whitespace-nowrap"
+              >
                 {th}
               </td>
             ))}
