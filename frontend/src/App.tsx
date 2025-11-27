@@ -16,6 +16,10 @@ import WishlistPage from "./pages/WishlistPage";
 import OrdersPage from "./pages/OrdersPage";
 import NewProductsPage from "./pages/NewProductsPage";
 import HotDeals from "./pages/HotDeals";
+import AdminLayout from "./layouts/AdminLayout";
+import DashboardPage from "./pages/admin/DashboardPage";
+import ProductListPage from "./pages/admin/ProductListPage";
+import AdminOrdersPage from "./pages/admin/OrdersPage";
 
 const App = () => {
   const { verifyUser, verifyingUser, user } = useAuthStore();
@@ -65,6 +69,12 @@ const App = () => {
             path="/orders"
             element={user ? <OrdersPage /> : <Navigate to={"/"} />}
           />
+        </Route>
+
+        <Route path={"/seller"} element={<AdminLayout />}>
+          <Route index element={<DashboardPage />} />
+          <Route path="/seller/product-list" element={<ProductListPage />} />
+          <Route path="/seller/orders" element={<AdminOrdersPage />} />
         </Route>
       </Routes>
 
