@@ -14,6 +14,7 @@ import PurchaseCancelPage from "./pages/PurchaseCancelPage";
 import useWishlistStore from "./stores/wishlist.store";
 import WishlistPage from "./pages/WishlistPage";
 import OrdersPage from "./pages/OrdersPage";
+import NewProductsPage from "./pages/NewProductsPage";
 
 const App = () => {
   const { verifyUser, verifyingUser, user } = useAuthStore();
@@ -41,6 +42,7 @@ const App = () => {
           <Route path="/products" element={<ProductsPage />} />
           <Route path="/products/:id" element={<ProductDetailsPage />} />
           <Route path="/category/:id" element={<CategoryPage />} />
+          <Route path="/new-products" element={<NewProductsPage />} />
           <Route
             path="/wishlist"
             element={user ? <WishlistPage /> : <Navigate to={"/"} />}
