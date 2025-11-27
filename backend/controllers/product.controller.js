@@ -117,7 +117,7 @@ export const getTrending = async (req, res) => {
 
     const products = await Product.find({ _id: { $in: ids } });
     const orderedProducts = ids.map((i) =>
-      products.find((p) => p._id.toString() === i.id.toString())
+      products.find((p) => p._id.toString() === i.toString())
     );
 
     res.status(200).json({ success: true, products: orderedProducts });
