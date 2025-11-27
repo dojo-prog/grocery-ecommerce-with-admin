@@ -1,5 +1,3 @@
-import { useEffect } from "react";
-import useProductStore from "../../stores/product.store";
 import type { Product } from "../../global";
 import formatMoney from "../../utils/formatMoney";
 import { CircleCheckBigIcon, StarIcon } from "lucide-react";
@@ -117,9 +115,19 @@ const DynamicProductTable = ({ columns, products }: ProductTableProps) => {
           </tr>
         </thead>
         <tbody className="divide-y divide-gray-300">
-          {products.map((p) => (
-            <tr key={p._id}>{columns.map((c) => renderBody(c, p))}</tr>
-          ))}
+          {products.length === 0 ? (
+            <tr>
+              <td colSpan={4} className="px-6 py-4">
+                <div className="w-full h-10 bg-primary/10 border border-primary rounded-md flex items-center px-5">
+                  <p className="text-primary font-medium">No products found.</p>
+                </div>
+              </td>
+            </tr>
+          ) : (
+            products.map((p) => (
+              <tr key={p._id}>{columns.map((c) => renderBody(c, p))}</tr>
+            ))
+          )}
         </tbody>
       </table>
     </div>
