@@ -7,6 +7,7 @@ const CuratedProductList = ({
   title,
   productsState,
   fetchFunction,
+  fetchingProducts,
 }: CuratedProductListType) => {
   const productStore = useProductStore();
   const products = productStore[productsState] as Product[];
@@ -15,6 +16,8 @@ const CuratedProductList = ({
   useEffect(() => {
     fetchProducts();
   }, []);
+
+  if (fetchingProducts) return <p>Loading...</p>;
 
   return (
     <div className="w-full">
@@ -29,7 +32,9 @@ const CuratedProductList = ({
             Currently no products available.
           </p>
         ) : (
-          products.map((p) => <ProductCardSmall key={p?._id} product={p} />)
+          products.map((p, i) => (
+            <ProductCardSmall key={p?._id || i} product={p} />
+          ))
         )}
       </div>
     </div>
