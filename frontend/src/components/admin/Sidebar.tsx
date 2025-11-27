@@ -7,7 +7,7 @@ const Sidebar = () => {
   const navigate = useNavigate();
 
   return (
-    <aside className="w-60 min-h-[calc(100vh-4rem)] py-5 border-r border-gray-300">
+    <aside className="hidden md:block w-60 min-h-[calc(100vh-4rem)] py-5 border-r border-gray-300">
       <div className="w-full">
         {adminSidebarTabs.map((t) => (
           <button
