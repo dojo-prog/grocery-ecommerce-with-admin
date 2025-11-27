@@ -1,6 +1,6 @@
 const Header = () => {
   return (
-    <div className="sticky top-0 left-0 right-0 h-16 shadow px-6 md:px-16 lg:px-20">
+    <div className="sticky top-0 left-0 right-0 h-16 bg-white shadow px-6 md:px-16 lg:px-20 z-100">
       <div className="w-full h-full flex items-center justify-between">
         <div>
           <h2 className="text-2xl font-semibold text-primary">
