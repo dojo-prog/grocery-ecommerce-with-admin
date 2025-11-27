@@ -8,7 +8,7 @@ const AdminLayout = () => {
       <Header />
       <div className="flex">
         <Sidebar />
-        <div className="flex-1 py-5 px-10">
+        <div className="ml-60 flex-1 py-5 px-10">
           <Outlet />
         </div>
       </div>
