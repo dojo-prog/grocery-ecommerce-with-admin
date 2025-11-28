@@ -119,7 +119,7 @@ const DynamicProductTable = ({ columns, products }: ProductTableProps) => {
         <tbody className="divide-y divide-gray-300">
           {products.length === 0 ? (
             <tr>
-              <td colSpan={4} className="px-6 py-4">
+              <td colSpan={20} className="px-6 py-4">
                 <div className="w-full h-10 bg-primary/10 border border-primary rounded-md flex items-center px-5">
                   <p className="text-primary font-medium">No products found.</p>
                 </div>
