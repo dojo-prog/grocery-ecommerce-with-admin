@@ -1,10 +1,11 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import DynamicProductTable from "../../components/admin/DynamicProductTable";
 import useProductStore from "../../stores/product.store";
 import useCategoryStore from "../../stores/category.store";
 import CustomInput from "../../components/CustomInput";
 import useSearch from "../../hooks/useSearch";
 import { PencilIcon, SquarePlus, TrashIcon } from "lucide-react";
+import CategoryModal from "../../components/admin/CategoryModal";
 
 const CategoryList = () => {
   const { categories, fetchCategories } = useCategoryStore();
@@ -12,6 +13,7 @@ const CategoryList = () => {
     categories,
     "title"
   );
+  const [modalVisible, setModalVisible] = useState<boolean>(false);
 
   useEffect(() => {
     fetchCategories();
@@ -31,7 +33,10 @@ const CategoryList = () => {
           value={searchQuery}
           onChange={handleChange}
         />
-        <button className="px-5 py-2 bg-primary text-white text-sm font-medium rounded-sm flex items-center hover:bg-primary-dull duration-200 cursor-pointer">
+        <button
+          className="px-5 py-2 bg-primary text-white text-sm font-medium rounded-sm flex items-center hover:bg-primary-dull duration-200 cursor-pointer"
+          onClick={() => setModalVisible(true)}
+        >
           <SquarePlus size={16} className="mr-1" />
           Add Category
         </button>
@@ -41,7 +46,7 @@ const CategoryList = () => {
         <table className="w-full">
           <thead className="border-b border-gray-300">
             <tr>
-              {["image", "id", "color", "actions"].map((th) => (
+              {["category", "id", "name", "color", "actions"].map((th) => (
                 <td className="px-15 py-4 uppercase text-xs text-left">{th}</td>
               ))}
             </tr>
@@ -78,6 +83,9 @@ const CategoryList = () => {
                     <p className="text-xs text-gray-500">{c._id}</p>
                   </td>
                   <td className="px-15 py-2">
+                    <p className="text-xs text-gray-500">{c.name}</p>
+                  </td>
+                  <td className="px-15 py-2">
                     <div
                       className="w-10 h-10 border-2 border-gray-300  rounded-2xl"
                       style={{ backgroundColor: c.color }}
@@ -99,6 +107,8 @@ const CategoryList = () => {
           </tbody>
         </table>
       </div>
+
+      {modalVisible && <CategoryModal onClose={() => setModalVisible(false)} />}
     </div>
   );
 };
@@ -161,10 +171,10 @@ const ProductList = () => {
 
 const ProductsPage = () => {
   return (
-    <>
+    <div className="space-y-10">
       <CategoryList />
       <ProductList />
-    </>
+    </div>
   );
 };
 
