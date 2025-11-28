@@ -18,7 +18,7 @@ import NewProductsPage from "./pages/NewProductsPage";
 import HotDeals from "./pages/HotDeals";
 import AdminLayout from "./layouts/AdminLayout";
 import DashboardPage from "./pages/admin/DashboardPage";
-import ProductListPage from "./pages/admin/ProductListPage";
+import ProductListPage from "./pages/admin/ProductsPage";
 import AdminOrdersPage from "./pages/admin/OrdersPage";
 
 const App = () => {
