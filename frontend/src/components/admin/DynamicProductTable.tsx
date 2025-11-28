@@ -1,4 +1,5 @@
 import type { Product } from "../../global";
+import useCategoryStore from "../../stores/category.store";
 import formatMoney from "../../utils/formatMoney";
 import { CircleCheckBigIcon, StarIcon } from "lucide-react";
 
@@ -17,6 +18,10 @@ interface ProductTableProps {
 }
 
 const renderBody = (key: string, p: Product) => {
+  const { categories } = useCategoryStore();
+  const categoryName =
+    categories.find((c) => c._id === p.categoryId)?.title || "Uncategoriezed";
+
   switch (key) {
     case "product":
       return (
@@ -35,7 +40,7 @@ const renderBody = (key: string, p: Product) => {
       );
 
     case "category":
-      return <div>{p.categoryId}</div>;
+      return <div>{categoryName}</div>;
 
     case "price":
       return <div>{formatMoney(p.price)}</div>;
