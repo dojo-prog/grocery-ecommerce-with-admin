@@ -11,6 +11,7 @@ const Sidebar = () => {
       <div className="w-full">
         {adminSidebarTabs.map((t) => (
           <button
+            key={t.path}
             onClick={() => navigate(t.path)}
             className={`w-full ${
               path === t.path
