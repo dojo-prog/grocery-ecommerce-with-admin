@@ -20,78 +20,54 @@ const renderBody = (key: string, p: Product) => {
   switch (key) {
     case "product":
       return (
-        <td className="px-4 py-2 text-left text-sm whitespace-nowrap">
-          <div className="flex items-center">
-            <div className="hidden md:block w-15 h-15 bg-primary/10 border border-primary rounded-lg mr-6">
-              <img
-                src={p.imageUrl}
-                alt={p.name}
-                className="w-full object-contain"
-              />
-            </div>
-            <div>
-              <h2 className="text-sm font-medium">{p.name}</h2>
-            </div>
+        <div className="flex items-center">
+          <div className="hidden md:block w-15 h-15 bg-primary/10 border border-primary rounded-lg mr-6">
+            <img
+              src={p.imageUrl}
+              alt={p.name}
+              className="w-full object-contain"
+            />
           </div>
-        </td>
+          <div>
+            <h2 className="text-sm font-medium">{p.name}</h2>
+          </div>
+        </div>
       );
 
     case "category":
-      return (
-        <td className="px-4 py-2 text-left text-sm whitespace-nowrap">
-          {p.categoryId}
-        </td>
-      );
+      return <div>{p.categoryId}</div>;
 
     case "price":
-      return (
-        <td className="px-4 py-2 text-left text-sm whitespace-nowrap">
-          {formatMoney(p.price)}
-        </td>
-      );
+      return <div>{formatMoney(p.price)}</div>;
 
     case "stock level":
-      return (
-        <td className="px-4 py-2 text-left text-sm whitespace-nowrap">
-          {p.stockLevel}
-        </td>
-      );
+      return <div>{p.stockLevel}</div>;
 
     case "sales":
-      return (
-        <td className="px-4 py-2 text-left text-sm whitespace-nowrap">
-          {p.soldCount}
-        </td>
-      );
+      return <div>{p.soldCount}</div>;
 
     case "featured":
       return (
-        <td className="px-4 py-2 text-left text-sm whitespace-nowrap">
-          <button
-            className={`w-8 h-8 ${
-              p.isFeatured
-                ? "bg-[#FACC15] text-white"
-                : "bg-gray-300 text-gray-600"
-            } rounded-full flex items-center justify-center p-1.5 cursor-pointer`}
-          >
-            <StarIcon />
-          </button>
-        </td>
+        <button
+          className={`w-8 h-8 ${
+            p.isFeatured
+              ? "bg-[#FACC15] text-white"
+              : "bg-gray-300 text-gray-600"
+          } rounded-full flex items-center justify-center p-1.5 cursor-pointer`}
+        >
+          <StarIcon />
+        </button>
       );
 
     case "offered":
       return (
-        <td className="px-4 py-2 text-left text-sm whitespace-nowrap">
-          <button
-            className={`w-8 h-8 ${
-              p.isOffered
-                ? "bg-primary text-white"
-                : "bg-gray-300 text-gray-600"
-            } rounded-full flex items-center justify-center p-1.5 cursor-pointer`}
-          >
-            <CircleCheckBigIcon />
-          </button>
-        </td>
+        <button
+          className={`w-8 h-8 ${
+            p.isOffered ? "bg-primary text-white" : "bg-gray-300 text-gray-600"
+          } rounded-full flex items-center justify-center p-1.5 cursor-pointer`}
+        >
+          <CircleCheckBigIcon />
+        </button>
       );
 
     default:
@@ -125,7 +101,16 @@ const DynamicProductTable = ({ columns, products }: ProductTableProps) => {
             </tr>
           ) : (
             products.map((p) => (
-              <tr key={p._id}>{columns.map((c) => renderBody(c, p))}</tr>
+              <tr key={p._id}>
+                {columns.map((c) => (
+                  <td
+                    key={c}
+                    className="px-4 py-2 text-left text-sm whitespace-nowrap"
+                  >
+                    {renderBody(c, p)}
+                  </td>
+                ))}
+              </tr>
             ))
           )}
         </tbody>
