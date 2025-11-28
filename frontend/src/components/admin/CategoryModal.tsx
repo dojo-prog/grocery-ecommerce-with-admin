@@ -1,9 +1,12 @@
-import { UploadIcon } from "lucide-react";
+import { Loader2Icon, UploadIcon } from "lucide-react";
 import useForm from "../../hooks/useForm";
 import CustomInput from "../CustomInput";
 import Modal from "../shared/Modal";
+import useCategoryStore from "../../stores/category.store";
+import type { FormEvent } from "react";
 
 const CategoryModal = ({ onClose }: { onClose: () => void }) => {
+  const { addCategory, loading } = useCategoryStore();
   const { formData, handleChange, handleFileChange } = useForm({
     title: "",
     name: "",
@@ -11,9 +14,14 @@ const CategoryModal = ({ onClose }: { onClose: () => void }) => {
     image: "",
   });
 
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    addCategory(formData, onClose);
+  };
+
   return (
     <Modal title="Add Category" onClose={onClose}>
-      <form action="" className="space-y-2">
+      <form onSubmit={handleSubmit} className="space-y-2">
         <div className="flex space-x-2">
           <CustomInput
             label="Title"
@@ -79,13 +87,16 @@ const CategoryModal = ({ onClose }: { onClose: () => void }) => {
         <div className="flex items-center justify-end space-x-2 mt-8">
           <button
             type="submit"
-            className="w-20 h-8 bg-primary text-sm text-white rounded-sm cursor-pointer"
+            className="w-20 h-8 bg-primary text-sm text-white rounded-sm flex items-center justify-center cursor-pointer"
+            disabled={loading}
           >
-            Add
+            {!loading ? "Add" : <Loader2Icon className="h-full animate-spin" />}
           </button>
           <button
+            type="button"
             className="w-20 h-8 bg-neutral-500 text-sm text-white rounded-sm cursor-pointer"
             onClick={onClose}
+            disabled={loading}
           >
             Cancel
           </button>
