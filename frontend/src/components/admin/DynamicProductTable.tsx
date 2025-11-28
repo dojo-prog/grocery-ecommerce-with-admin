@@ -10,6 +10,7 @@ import {
 
 type ProductTableColumn =
   | "product"
+  | "id"
   | "category"
   | "price"
   | "stock level"
@@ -42,10 +43,13 @@ const DynamicProductTable = ({ columns, products }: ProductTableProps) => {
               />
             </div>
             <div>
-              <h2 className="text-sm font-medium">{p.name}</h2>
+              <h2 className="text-sm font-medium text-black">{p.name}</h2>
             </div>
           </div>
         );
+
+      case "id":
+        return <div>{p._id}</div>;
 
       case "category":
         return <div>{categoryName}</div>;
@@ -131,7 +135,7 @@ const DynamicProductTable = ({ columns, products }: ProductTableProps) => {
                 {columns.map((c) => (
                   <td
                     key={c}
-                    className="px-4 py-2 text-left text-sm whitespace-nowrap"
+                    className="px-4 py-2 text-left text-xs text-gray-500 whitespace-nowrap"
                   >
                     {renderBody(c, p)}
                   </td>

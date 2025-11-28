@@ -143,6 +143,7 @@ const ProductList = () => {
         <DynamicProductTable
           columns={[
             "product",
+            "id",
             "category",
             "price",
             "stock level",
