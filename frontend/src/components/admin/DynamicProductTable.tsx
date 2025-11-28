@@ -23,81 +23,84 @@ interface ProductTableProps {
   products: Product[];
 }
 
-const renderBody = (key: string, p: Product) => {
-  const { categories } = useCategoryStore();
-  const categoryName =
-    categories.find((c) => c._id === p.categoryId)?.title || "Uncategoriezed";
-
-  switch (key) {
-    case "product":
-      return (
-        <div className="flex items-center">
-          <div className="hidden md:block w-15 h-15 bg-primary/10 border border-primary rounded-lg mr-6">
-            <img
-              src={p.imageUrl}
-              alt={p.name}
-              className="w-full object-contain"
-            />
-          </div>
-          <div>
-            <h2 className="text-sm font-medium">{p.name}</h2>
-          </div>
-        </div>
-      );
-
-    case "category":
-      return <div>{categoryName}</div>;
-
-    case "price":
-      return <div>{formatMoney(p.price)}</div>;
-
-    case "stock level":
-      return <div>{p.stockLevel}</div>;
-
-    case "sales":
-      return <div>{p.soldCount}</div>;
-
-    case "featured":
-      return (
-        <button
-          className={`w-8 h-8 ${
-            p.isFeatured
-              ? "bg-[#FACC15] text-white"
-              : "bg-gray-300 text-gray-600"
-          } rounded-full flex items-center justify-center p-1.5 cursor-pointer`}
-        >
-          <StarIcon />
-        </button>
-      );
-
-    case "offered":
-      return (
-        <button
-          className={`w-8 h-8 ${
-            p.isOffered ? "bg-primary text-white" : "bg-gray-300 text-gray-600"
-          } rounded-full flex items-center justify-center p-1.5 cursor-pointer`}
-        >
-          <CircleCheckBigIcon />
-        </button>
-      );
-
-    case "actions":
-      return (
-        <div className="flex items-center space-x-4">
-          <button className="text-blue-500 hover:opacity-60 cursor-pointer">
-            <PencilIcon size={15} />
-          </button>
-          <button className="text-red-500 hover:opacity-60 cursor-pointer">
-            <TrashIcon size={15} />
-          </button>
-        </div>
-      );
-
-    default:
-  }
-};
-
 const DynamicProductTable = ({ columns, products }: ProductTableProps) => {
+  const { categories } = useCategoryStore();
+
+  const renderBody = (key: string, p: Product) => {
+    const categoryName =
+      categories.find((c) => c._id === p.categoryId)?.title || "Uncategoriezed";
+
+    switch (key) {
+      case "product":
+        return (
+          <div className="flex items-center">
+            <div className="hidden md:block w-15 h-15 bg-primary/10 border border-primary rounded-lg mr-6">
+              <img
+                src={p.imageUrl}
+                alt={p.name}
+                className="w-full object-contain"
+              />
+            </div>
+            <div>
+              <h2 className="text-sm font-medium">{p.name}</h2>
+            </div>
+          </div>
+        );
+
+      case "category":
+        return <div>{categoryName}</div>;
+
+      case "price":
+        return <div>{formatMoney(p.price)}</div>;
+
+      case "stock level":
+        return <div>{p.stockLevel}</div>;
+
+      case "sales":
+        return <div>{p.soldCount}</div>;
+
+      case "featured":
+        return (
+          <button
+            className={`w-8 h-8 ${
+              p.isFeatured
+                ? "bg-[#FACC15] text-white"
+                : "bg-gray-300 text-gray-600"
+            } rounded-full flex items-center justify-center p-1.5 cursor-pointer`}
+          >
+            <StarIcon />
+          </button>
+        );
+
+      case "offered":
+        return (
+          <button
+            className={`w-8 h-8 ${
+              p.isOffered
+                ? "bg-primary text-white"
+                : "bg-gray-300 text-gray-600"
+            } rounded-full flex items-center justify-center p-1.5 cursor-pointer`}
+          >
+            <CircleCheckBigIcon />
+          </button>
+        );
+
+      case "actions":
+        return (
+          <div className="flex items-center space-x-4">
+            <button className="text-blue-500 hover:opacity-60 cursor-pointer">
+              <PencilIcon size={15} />
+            </button>
+            <button className="text-red-500 hover:opacity-60 cursor-pointer">
+              <TrashIcon size={15} />
+            </button>
+          </div>
+        );
+
+      default:
+    }
+  };
+
   return (
     <div className="w-full border border-gray-300 rounded-lg overflow-hidden">
       <table className="w-full">
