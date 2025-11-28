@@ -1,7 +1,12 @@
 import type { Product } from "../../global";
 import useCategoryStore from "../../stores/category.store";
 import formatMoney from "../../utils/formatMoney";
-import { CircleCheckBigIcon, StarIcon } from "lucide-react";
+import {
+  CircleCheckBigIcon,
+  PencilIcon,
+  StarIcon,
+  TrashIcon,
+} from "lucide-react";
 
 type ProductTableColumn =
   | "product"
@@ -10,7 +15,8 @@ type ProductTableColumn =
   | "stock level"
   | "sales"
   | "featured"
-  | "offered";
+  | "offered"
+  | "actions";
 
 interface ProductTableProps {
   columns: ProductTableColumn[];
@@ -73,6 +79,18 @@ const renderBody = (key: string, p: Product) => {
         >
           <CircleCheckBigIcon />
         </button>
+      );
+
+    case "actions":
+      return (
+        <div className="flex items-center space-x-4">
+          <button className="text-blue-500 hover:opacity-60 cursor-pointer">
+            <PencilIcon size={15} />
+          </button>
+          <button className="text-red-500 hover:opacity-60 cursor-pointer">
+            <TrashIcon size={15} />
+          </button>
+        </div>
       );
 
     default:
