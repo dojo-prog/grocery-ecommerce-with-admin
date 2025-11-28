@@ -8,11 +8,24 @@ const useForm = (initialValues: Record<any, any>) => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const { name } = e.target;
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      setFormData((prev) => ({ ...prev, [name]: reader.result as string }));
+    };
+    reader.readAsDataURL(file);
+  };
+
   const resetForm = () => setFormData(initialValues);
 
   return {
     formData,
     handleChange,
+    handleFileChange,
     resetForm,
   };
 };
