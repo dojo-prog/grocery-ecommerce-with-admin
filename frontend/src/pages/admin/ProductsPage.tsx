@@ -6,14 +6,17 @@ import CustomInput from "../../components/CustomInput";
 import useSearch from "../../hooks/useSearch";
 import { PencilIcon, SquarePlus, TrashIcon } from "lucide-react";
 import CategoryModal from "../../components/admin/CategoryModal";
+import ConfirmationModal from "../../components/admin/shared/ConfirmationModal";
 
 const CategoryList = () => {
-  const { categories, fetchCategories } = useCategoryStore();
+  const { categories, fetchCategories, loading } = useCategoryStore();
   const { searchQuery, queriedItems, handleChange } = useSearch(
     categories,
     "title"
   );
   const [modalVisible, setModalVisible] = useState<boolean>(false);
+  const [deletionModalVisible, setDeletionModalVisible] =
+    useState<boolean>(false);
   const [focused, setFocused] = useState<Category | null>(null);
 
   useEffect(() => {
@@ -103,7 +106,13 @@ const CategoryList = () => {
                       >
                         <PencilIcon size={15} />
                       </button>
-                      <button className="text-red-500 hover:opacity-60 cursor-pointer">
+                      <button
+                        className="text-red-500 hover:opacity-60 cursor-pointer"
+                        onClick={() => {
+                          setFocused(c);
+                          setDeletionModalVisible(true);
+                        }}
+                      >
                         <TrashIcon size={15} />
                       </button>
                     </div>
@@ -122,6 +131,18 @@ const CategoryList = () => {
             setModalVisible(false);
           }}
           focused={focused}
+        />
+      )}
+      {deletionModalVisible && (
+        <ConfirmationModal
+          onClose={() => {
+            setFocused(null);
+            setDeletionModalVisible(false);
+          }}
+          item={focused!}
+          itemType="category"
+          operationType="delete"
+          isLoading={loading}
         />
       )}
     </div>
