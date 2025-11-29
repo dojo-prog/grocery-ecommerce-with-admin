@@ -102,6 +102,8 @@ const useCategoryStore = create<CategoryStoreState>((set) => ({
           "Error in deleting category. Please try again."
       );
       console.error("Error in deleting category:", error);
+    } finally {
+      set({ loading: false });
     }
   },
 }));
