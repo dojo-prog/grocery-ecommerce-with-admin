@@ -2,21 +2,40 @@ import { Loader2Icon, UploadIcon } from "lucide-react";
 import useForm from "../../hooks/useForm";
 import CustomInput from "../CustomInput";
 import Modal from "../shared/Modal";
-import useCategoryStore from "../../stores/category.store";
-import type { FormEvent } from "react";
+import useCategoryStore, { type Category } from "../../stores/category.store";
+import { type FormEvent } from "react";
 
-const CategoryModal = ({ onClose }: { onClose: () => void }) => {
-  const { addCategory, loading } = useCategoryStore();
-  const { formData, handleChange, handleFileChange } = useForm({
-    title: "",
-    name: "",
-    color: "#98eca6",
-    image: "",
-  });
+const CategoryModal = ({
+  onClose,
+  focused,
+}: {
+  onClose: () => void;
+  focused: Category | null;
+}) => {
+  const { addCategory, updateCategory, loading } = useCategoryStore();
+  const { formData, handleChange, handleFileChange } = useForm(
+    focused
+      ? {
+          title: focused.title,
+          name: focused.name,
+          color: focused.color,
+          image: focused.imageUrl,
+        }
+      : {
+          title: "",
+          name: "",
+          color: "#98eca6",
+          image: "",
+        }
+  );
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    addCategory(formData, onClose);
+    if (focused) {
+      updateCategory(formData, focused, onClose);
+    } else {
+      addCategory(formData, onClose);
+    }
   };
 
   return (
