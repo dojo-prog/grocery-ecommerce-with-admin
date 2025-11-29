@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import DynamicProductTable from "../../components/admin/DynamicProductTable";
 import useProductStore from "../../stores/product.store";
-import useCategoryStore from "../../stores/category.store";
+import useCategoryStore, { type Category } from "../../stores/category.store";
 import CustomInput from "../../components/CustomInput";
 import useSearch from "../../hooks/useSearch";
 import { PencilIcon, SquarePlus, TrashIcon } from "lucide-react";
@@ -14,6 +14,7 @@ const CategoryList = () => {
     "title"
   );
   const [modalVisible, setModalVisible] = useState<boolean>(false);
+  const [focused, setFocused] = useState<Category | null>(null);
 
   useEffect(() => {
     fetchCategories();
@@ -93,7 +94,13 @@ const CategoryList = () => {
                   </td>
                   <td className="px-15 py-2">
                     <div className="flex items-center space-x-4">
-                      <button className="text-blue-500 hover:opacity-60 cursor-pointer">
+                      <button
+                        className="text-blue-500 hover:opacity-60 cursor-pointer"
+                        onClick={() => {
+                          setFocused(c);
+                          setModalVisible(true);
+                        }}
+                      >
                         <PencilIcon size={15} />
                       </button>
                       <button className="text-red-500 hover:opacity-60 cursor-pointer">
@@ -108,7 +115,15 @@ const CategoryList = () => {
         </table>
       </div>
 
-      {modalVisible && <CategoryModal onClose={() => setModalVisible(false)} />}
+      {modalVisible && (
+        <CategoryModal
+          onClose={() => {
+            setFocused(null);
+            setModalVisible(false);
+          }}
+          focused={focused}
+        />
+      )}
     </div>
   );
 };
