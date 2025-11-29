@@ -5,6 +5,7 @@ import { toast } from "react-toastify";
 export interface Category {
   _id: string;
   title: string;
+  name: string;
   color: string;
   imageUrl: string;
   imagePublicId: string;
@@ -22,8 +23,8 @@ export interface CategoryStoreState {
     closeModal: () => void
   ) => Promise<void>;
   updateCategory: (
-    modified: Category,
-    original: Category,
+    modified: Record<any, any>,
+    original: Record<any, any>,
     closeModal: () => void
   ) => Promise<void>;
   deleteCategory: (id: string) => Promise<void>;
