@@ -52,14 +52,14 @@ export const modifyCategory = async (req, res) => {
 
   const changes = {};
 
-  for (const key of Object.keys(original)) {
+  ["title", "name", "color"].forEach((key) => {
     if (original[key] !== modified[key]) {
-      changes.key = modified[key];
+      changes[key] = modified[key];
     }
-  }
+  });
 
   try {
-    if (modified.image && modified.image !== original.imageUrl) {
+    if (modified.image !== "" && modified.image !== original.imageUrl) {
       const cloudinaryResponse = await cloudinary.uploader.upload(
         modified.image,
         { folder: "grocery-website/categories" }
@@ -69,20 +69,19 @@ export const modifyCategory = async (req, res) => {
       changes.imagePublicId = cloudinaryResponse.public_id;
 
       await cloudinary.uploader.destroy(original.imagePublicId);
-
-      if (Object.keys(changes) === 0)
-        return res.status(400).json({ messages: "No changes has been made" });
-
-      const category = await Category.findByIdAndUpdate(id, changes, {
-        new: true,
-      });
-
-      res.status(200).json({
-        success: true,
-        message: `Category (${id}) modified`,
-        category,
-      });
     }
+    if (Object.keys(changes).length === 0)
+      return res.status(400).json({ message: "No changes has been made" });
+
+    const updated = await Category.findByIdAndUpdate(id, changes, {
+      new: true,
+    });
+
+    res.status(200).json({
+      success: true,
+      message: `Category (${id}) modified`,
+      category: updated,
+    });
   } catch (error) {
     res.status(500).json({ message: "Server Error" });
     console.error("modifyCategory controller error:", error);
