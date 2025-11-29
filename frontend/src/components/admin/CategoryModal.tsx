@@ -39,7 +39,7 @@ const CategoryModal = ({
   };
 
   return (
-    <Modal title="Add Category" onClose={onClose}>
+    <Modal title={focused ? "Edit Category" : "Add Category"} onClose={onClose}>
       <form onSubmit={handleSubmit} className="space-y-2">
         <div className="flex space-x-2">
           <CustomInput
@@ -109,7 +109,13 @@ const CategoryModal = ({
             className="w-20 h-8 bg-primary text-sm text-white rounded-sm flex items-center justify-center cursor-pointer"
             disabled={loading}
           >
-            {!loading ? "Add" : <Loader2Icon className="h-full animate-spin" />}
+            {loading ? (
+              <Loader2Icon className="h-full animate-spin" />
+            ) : focused ? (
+              "Save"
+            ) : (
+              "Add"
+            )}
           </button>
           <button
             type="button"
