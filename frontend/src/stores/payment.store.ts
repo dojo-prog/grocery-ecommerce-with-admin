@@ -4,6 +4,7 @@ import type { CartItem } from "../global";
 import { toast, type Id } from "react-toastify";
 import useCouponStore from "./coupon.store";
 import useCartStore from "./cart.store";
+import useAddressStore from "./address.store";
 
 interface PaymentStoreState {
   creatingCheckoutSession: boolean;
@@ -20,12 +21,17 @@ const usePaymentStore = create<PaymentStoreState>((set) => ({
     if (cartItems.length === 0)
       return toast.error("Empty cart. Cannot proceed to checkout.");
     const coupon = useCouponStore.getState().selectedCoupon;
+    const selectedAddress = useAddressStore.getState().selectedAddress;
+
+    if (!selectedAddress)
+      return toast.info("Please select an address for delivery");
 
     set({ creatingCheckoutSession: true });
     try {
       const res = await axios.post("payment/checkout-session", {
         cartItems,
         couponCode: coupon?.code,
+        addressId: selectedAddress?._id,
       });
       const checkoutUrl = res.data.url;
 
