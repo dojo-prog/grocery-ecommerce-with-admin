@@ -5,7 +5,7 @@ import Product from "../models/product.model.js";
 
 export const createCheckoutSession = async (req, res) => {
   const user = req.user;
-  const { cartItems, couponCode } = req.body;
+  const { addressId, cartItems, couponCode } = req.body;
 
   try {
     // Calculate Total
@@ -70,6 +70,7 @@ export const createCheckoutSession = async (req, res) => {
             quantity: ci.quantity,
           }))
         ),
+        addressId,
       },
     });
 
@@ -128,9 +129,15 @@ export const checkoutSuccess = async (req, res) => {
     }
 
     const baseTotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
+    const address = user.addresses.find(
+      (a) => a._id.toString() === session.metadata.addressId
+    );
+    const deliveryAddress = `${address.streetAdd}, ${address.barangay}, ${address.city}, ${address.province}, ${address.region}`;
 
     const newOrder = await Order.create({
       userId: user._id,
+      customerName: `${user.fname} ${user.lname}`,
+      deliveryAddress,
       products: items,
       baseTotal: baseTotal,
       couponDiscountPct: coupon ? coupon.discountPercentage : null,
