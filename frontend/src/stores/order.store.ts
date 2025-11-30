@@ -19,13 +19,18 @@ interface Order {
 
 interface OrderStoreState {
   orders: Order[];
+  allOrders: Order[];
   fetchingUserOrders: boolean;
+  fetchingAllOrders: boolean;
   fetchUserOrders: () => Promise<void>;
+  fetchAllOrders: () => Promise<void>;
 }
 
 const useOrderStore = create<OrderStoreState>((set) => ({
   orders: [],
+  allOrders: [],
   fetchingUserOrders: false,
+  fetchingAllOrders: false,
 
   fetchUserOrders: async () => {
     set({ fetchingUserOrders: true });
@@ -36,6 +41,17 @@ const useOrderStore = create<OrderStoreState>((set) => ({
       console.error("fethUserOrders error:", error);
     } finally {
       set({ fetchingUserOrders: false });
+    }
+  },
+  fetchAllOrders: async () => {
+    set({ fetchingAllOrders: true });
+    try {
+      const res = await axios.get("/order/all-orders");
+      set({ allOrders: res.data.orders || [] });
+    } catch (error) {
+      console.error("Error fetching all orders:", error);
+    } finally {
+      set({ fetchingAllOrders: false });
     }
   },
 }));
