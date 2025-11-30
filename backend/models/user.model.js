@@ -34,6 +34,34 @@ const UserSchema = new mongoose.Schema(
         },
       },
     ],
+    addresses: [
+      {
+        region: {
+          type: String,
+          required: true,
+        },
+        province: {
+          type: String,
+          required: true,
+        },
+        city: {
+          type: String,
+          required: true,
+        },
+        barangay: {
+          type: String,
+          required: true,
+        },
+        streetAdd: {
+          type: String,
+          required: true,
+        },
+        zipCode: {
+          type: String,
+          required: true,
+        },
+      },
+    ],
     wishlistItems: [
       {
         type: mongoose.Schema.Types.ObjectId,
