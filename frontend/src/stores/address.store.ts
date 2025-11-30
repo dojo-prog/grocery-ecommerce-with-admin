@@ -3,6 +3,7 @@ import axios from "../lib/axios";
 import { toast } from "react-toastify";
 
 interface Address {
+  _id: string;
   region: string;
   province: string;
   city: string;
@@ -13,15 +14,21 @@ interface Address {
 
 interface AddressStoreState {
   addresses: Address[];
+  selectedAddress: Address | null;
   fetchingUserAddresses: boolean;
   loading: boolean;
   fetchUserAddressses: () => Promise<void>;
-  addAddress: (address: Address) => Promise<void>;
+  addAddress: (
+    address: Record<any, any>,
+    closeModal: () => void
+  ) => Promise<void>;
   removeAddress: (id: string) => Promise<void>;
+  setSelectedAddress: (address: Address | null) => void;
 }
 
 const useAddressStore = create<AddressStoreState>((set) => ({
   addresses: [],
+  selectedAddress: null,
   fetchingUserAddresses: false,
   loading: false,
   fetchUserAddressses: async () => {
@@ -35,12 +42,13 @@ const useAddressStore = create<AddressStoreState>((set) => ({
       set({ fetchingUserAddresses: false });
     }
   },
-  addAddress: async (address) => {
+  addAddress: async (address, closeModal) => {
     set({ loading: true });
     try {
-      const res = await axios.post("/address", address);
+      const res = await axios.post("/address", { address });
       set({ addresses: res.data.addresses });
       toast.success(res.data.message || "Address added");
+      closeModal();
     } catch (error: any) {
       toast.error(
         error.response.data.message ||
@@ -54,8 +62,10 @@ const useAddressStore = create<AddressStoreState>((set) => ({
   removeAddress: async (id) => {
     set({ loading: true });
     try {
-      const res = await axios.post(`/address/${id}`);
-      set({ addresses: res.data.addresses });
+      const res = await axios.delete(`/address/${id}`);
+      set((state) => ({
+        addresses: state.addresses.filter((a) => a._id !== id),
+      }));
       toast.success(res.data.message || "Address removed");
     } catch (error: any) {
       toast.error(
@@ -67,6 +77,7 @@ const useAddressStore = create<AddressStoreState>((set) => ({
       set({ loading: false });
     }
   },
+  setSelectedAddress: (address) => set({ selectedAddress: address }),
 }));
 
 export default useAddressStore;
