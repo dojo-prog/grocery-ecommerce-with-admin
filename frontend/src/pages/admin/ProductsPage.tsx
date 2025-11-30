@@ -7,6 +7,7 @@ import useSearch from "../../hooks/useSearch";
 import { PencilIcon, SquarePlus, TrashIcon } from "lucide-react";
 import CategoryModal from "../../components/admin/CategoryModal";
 import ConfirmationModal from "../../components/admin/shared/ConfirmationModal";
+import ProductModal from "../../components/admin/ProductModal";
 
 const CategoryList = () => {
   const { categories, fetchCategories, loading } = useCategoryStore();
@@ -150,13 +151,17 @@ const CategoryList = () => {
 };
 
 const ProductList = () => {
-  const { products, fetchProducts } = useProductStore();
+  const { products, focused, setFocused, fetchProducts, loading } =
+    useProductStore();
   const { fetchCategories } = useCategoryStore();
   const {
     searchQuery: productQuery,
     handleChange,
     queriedItems: queriedProducts,
   } = useSearch(products, "name");
+  const [modalVisible, setModalVisible] = useState<boolean>(false);
+  const [deletionModalVisible, setDeletionModalVisible] =
+    useState<boolean>(false);
 
   useEffect(() => {
     fetchProducts();
@@ -178,7 +183,10 @@ const ProductList = () => {
             value={productQuery}
             onChange={handleChange}
           />
-          <button className="px-5 py-2 bg-primary text-white text-sm font-medium rounded-sm flex items-center hover:bg-primary-dull duration-200 cursor-pointer">
+          <button
+            className="px-5 py-2 bg-primary text-white text-sm font-medium rounded-sm flex items-center hover:bg-primary-dull duration-200 cursor-pointer"
+            onClick={() => setModalVisible(true)}
+          >
             <SquarePlus size={16} className="mr-1" />
             Add Product
           </button>
@@ -199,8 +207,29 @@ const ProductList = () => {
             "actions",
           ]}
           products={queriedProducts}
+          setModalVisible={setModalVisible}
+          setDeletionModalVisible={setDeletionModalVisible}
         />
       </div>
+
+      {modalVisible && (
+        <ProductModal
+          onClose={() => {
+            setFocused(null);
+            setModalVisible(false);
+          }}
+          focused={focused}
+        />
+      )}
+      {deletionModalVisible && (
+        <ConfirmationModal
+          item={focused!}
+          itemType="product"
+          isLoading={loading}
+          operationType="delete"
+          onClose={() => setDeletionModalVisible(false)}
+        />
+      )}
     </div>
   );
 };

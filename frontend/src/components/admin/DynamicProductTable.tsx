@@ -1,8 +1,11 @@
+import type { Dispatch, SetStateAction } from "react";
 import type { Product } from "../../global";
 import useCategoryStore from "../../stores/category.store";
+import useProductStore from "../../stores/product.store";
 import formatMoney from "../../utils/formatMoney";
 import {
   CircleCheckBigIcon,
+  Loader2,
   PencilIcon,
   StarIcon,
   TrashIcon,
@@ -22,10 +25,24 @@ type ProductTableColumn =
 interface ProductTableProps {
   columns: ProductTableColumn[];
   products: Product[];
+  setModalVisible: Dispatch<SetStateAction<boolean>>;
+  setDeletionModalVisible: Dispatch<SetStateAction<boolean>>;
 }
 
-const DynamicProductTable = ({ columns, products }: ProductTableProps) => {
+const DynamicProductTable = ({
+  columns,
+  products,
+  setModalVisible,
+  setDeletionModalVisible,
+}: ProductTableProps) => {
   const { categories } = useCategoryStore();
+  const {
+    setFocused,
+    toggleFeatured,
+    toggleOffered,
+    togglingFeatured,
+    togglingOffered,
+  } = useProductStore();
 
   const renderBody = (key: string, p: Product) => {
     const categoryName =
@@ -71,8 +88,13 @@ const DynamicProductTable = ({ columns, products }: ProductTableProps) => {
                 ? "bg-[#FACC15] text-white"
                 : "bg-gray-300 text-gray-600"
             } rounded-full flex items-center justify-center p-1.5 cursor-pointer`}
+            onClick={() => toggleFeatured(p._id)}
           >
-            <StarIcon />
+            {togglingFeatured.includes(p._id) ? (
+              <Loader2 className="animate-spin" />
+            ) : (
+              <StarIcon />
+            )}
           </button>
         );
 
@@ -84,18 +106,35 @@ const DynamicProductTable = ({ columns, products }: ProductTableProps) => {
                 ? "bg-primary text-white"
                 : "bg-gray-300 text-gray-600"
             } rounded-full flex items-center justify-center p-1.5 cursor-pointer`}
+            onClick={() => toggleOffered(p._id)}
           >
-            <CircleCheckBigIcon />
+            {togglingOffered.includes(p._id) ? (
+              <Loader2 className="animate-spin" />
+            ) : (
+              <CircleCheckBigIcon />
+            )}
           </button>
         );
 
       case "actions":
         return (
           <div className="flex items-center space-x-4">
-            <button className="text-blue-500 hover:opacity-60 cursor-pointer">
+            <button
+              className="text-blue-500 hover:opacity-60 cursor-pointer"
+              onClick={() => {
+                setFocused(p);
+                setModalVisible(true);
+              }}
+            >
               <PencilIcon size={15} />
             </button>
-            <button className="text-red-500 hover:opacity-60 cursor-pointer">
+            <button
+              className="text-red-500 hover:opacity-60 cursor-pointer"
+              onClick={() => {
+                setFocused(p);
+                setDeletionModalVisible(true);
+              }}
+            >
               <TrashIcon size={15} />
             </button>
           </div>

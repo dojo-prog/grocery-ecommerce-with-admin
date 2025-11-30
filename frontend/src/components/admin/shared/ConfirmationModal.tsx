@@ -1,6 +1,7 @@
 import { FileExclamationPointIcon, Loader2Icon } from "lucide-react";
 import Modal from "../../shared/Modal";
 import useCategoryStore from "../../../stores/category.store";
+import useProductStore from "../../../stores/product.store";
 
 const ConfirmationModal = ({
   onClose,
@@ -16,12 +17,22 @@ const ConfirmationModal = ({
   isLoading: boolean;
 }) => {
   const { deleteCategory } = useCategoryStore();
+  const { deleteProduct } = useProductStore();
   const handleConfirmation = async () => {
     if (itemType === "category") {
       switch (operationType) {
         case "delete":
           await deleteCategory(item._id);
+          break;
 
+        default:
+          break;
+      }
+    }
+    if (itemType === "product") {
+      switch (operationType) {
+        case "delete":
+          await deleteProduct(item._id);
           break;
 
         default:
