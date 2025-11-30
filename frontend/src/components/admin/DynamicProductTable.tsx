@@ -25,8 +25,8 @@ type ProductTableColumn =
 interface ProductTableProps {
   columns: ProductTableColumn[];
   products: Product[];
-  setModalVisible: Dispatch<SetStateAction<boolean>>;
-  setDeletionModalVisible: Dispatch<SetStateAction<boolean>>;
+  setModalVisible?: Dispatch<SetStateAction<boolean>>;
+  setDeletionModalVisible?: Dispatch<SetStateAction<boolean>>;
 }
 
 const DynamicProductTable = ({
@@ -123,7 +123,7 @@ const DynamicProductTable = ({
               className="text-blue-500 hover:opacity-60 cursor-pointer"
               onClick={() => {
                 setFocused(p);
-                setModalVisible(true);
+                setModalVisible!(true);
               }}
             >
               <PencilIcon size={15} />
@@ -132,7 +132,7 @@ const DynamicProductTable = ({
               className="text-red-500 hover:opacity-60 cursor-pointer"
               onClick={() => {
                 setFocused(p);
-                setDeletionModalVisible(true);
+                setDeletionModalVisible!(true);
               }}
             >
               <TrashIcon size={15} />
