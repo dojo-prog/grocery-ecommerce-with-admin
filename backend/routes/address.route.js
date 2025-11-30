@@ -1,10 +1,10 @@
 import express from "express";
-import { protectRoute } from "../middlewares/auth.middleware";
+import { protectRoute } from "../middlewares/auth.middleware.js";
 import {
   createAddress,
   deleteAddress,
   getUserAddresses,
-} from "../controllers/address.controller";
+} from "../controllers/address.controller.js";
 
 const router = express.Router();
 
