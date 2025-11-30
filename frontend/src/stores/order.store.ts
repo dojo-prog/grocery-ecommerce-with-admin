@@ -2,7 +2,7 @@ import { create } from "zustand";
 import type { CartItem } from "../global";
 import axios from "../lib/axios";
 
-interface Order {
+export interface Order {
   _id: string;
   userId: string;
   customerName: string;
