@@ -1,15 +1,17 @@
-import { useEffect } from "react";
-import useOrderStore from "../../stores/order.store";
+import { useEffect, useState } from "react";
+import useOrderStore, { type Order } from "../../stores/order.store";
 import { orderStatus } from "../../constants";
+import OrderDetailsModal from "../../components/admin/shared/OrderDetailsModal";
 
 const AdminOrdersPage = () => {
   const { allOrders, fetchAllOrders } = useOrderStore();
+  const [detailsModalVisible, setDetailsModalVisible] =
+    useState<boolean>(false);
+  const [focused, setFocused] = useState<Order | null>(null);
 
   useEffect(() => {
     fetchAllOrders();
   }, []);
-
-  console.log(allOrders);
 
   return (
     <div className="w-full">
@@ -93,7 +95,13 @@ const AdminOrdersPage = () => {
                       </div>
                     </td>
                     <td className="px-6 py-3 whitespace-nowrap text-left text-sm">
-                      <button className="w-max bg-primary text-white text-xs px-2 py-1 hover:bg-primary-dull rounded-sm cursor-pointer">
+                      <button
+                        className="w-max bg-primary text-white text-xs px-2 py-1 hover:bg-primary-dull rounded-sm cursor-pointer"
+                        onClick={() => {
+                          setFocused(o);
+                          setDetailsModalVisible(true);
+                        }}
+                      >
                         View
                       </button>
                     </td>
@@ -104,6 +112,16 @@ const AdminOrdersPage = () => {
           </tbody>
         </table>
       </div>
+
+      {detailsModalVisible && (
+        <OrderDetailsModal
+          onClose={() => {
+            setFocused(null);
+            setDetailsModalVisible(false);
+          }}
+          order={focused}
+        />
+      )}
     </div>
   );
 };
