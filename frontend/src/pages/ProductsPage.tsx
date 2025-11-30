@@ -9,6 +9,8 @@ const ProductsPage = () => {
     fetchProducts();
   }, []);
 
+  const filtered = products.filter((p) => p.isOffered);
+
   return (
     <div className="mt-4">
       <div className="relative mb-6">
@@ -24,7 +26,7 @@ const ProductsPage = () => {
             No products currently available
           </p>
         ) : (
-          products.map((p) => <ProductCard key={p._id} product={p} />)
+          filtered.map((p) => <ProductCard key={p._id} product={p} />)
         )}
       </div>
     </div>
