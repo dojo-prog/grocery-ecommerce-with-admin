@@ -8,7 +8,6 @@ import AnalyticTotalCard from "../../components/admin/AnalyticTotalCard";
 import formatMoney from "../../utils/formatMoney";
 import useAnalyticStore from "../../stores/analytic.store";
 import { useEffect } from "react";
-import ProductTable from "../../components/admin/DynamicProductTable";
 import useProductStore from "../../stores/product.store";
 import {
   CartesianGrid,
@@ -20,6 +19,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import DynamicProductTable from "../../components/admin/DynamicProductTable";
 
 const DashboardPage = () => {
   const { totalsData, fetchAnalytics, fetchingAnalytics } = useAnalyticStore();
@@ -87,7 +87,7 @@ const DashboardPage = () => {
       <div className="flex space-x-6 mb-4">
         <div className="w-full">
           <h2 className="text-xl font-medium mb-2">Top 5 Best Sellers</h2>
-          <ProductTable
+          <DynamicProductTable
             columns={["product", "price", "sales"]}
             products={topSellers}
           />
@@ -95,7 +95,7 @@ const DashboardPage = () => {
 
         <div className="w-full">
           <h2 className="text-xl font-medium mb-2">Slow Moving Products</h2>
-          <ProductTable
+          <DynamicProductTable
             columns={["product", "price", "sales"]}
             products={slowMoving}
           />
