@@ -9,7 +9,7 @@ import {
 const router = express.Router();
 
 router.get("/", protectRoute, getUserAddresses);
-router.post("/:id", protectRoute, createAddress);
+router.post("/", protectRoute, createAddress);
 router.delete("/:id", protectRoute, deleteAddress);
 
 export default router;
