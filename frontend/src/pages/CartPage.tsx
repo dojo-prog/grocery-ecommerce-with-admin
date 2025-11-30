@@ -11,6 +11,8 @@ import CouponSelectionModal from "../components/CouponSelectionModal";
 import useCouponStore from "../stores/coupon.store";
 import usePaymentStore from "../stores/payment.store";
 import { useNavigate } from "react-router-dom";
+import AddressModal from "../components/AddressModal";
+import useAddressStore from "../stores/address.store";
 
 const CartPage = () => {
   const { fetchUserCartItems, fetchingUserCartItems } = useCartStore();
@@ -184,8 +186,11 @@ const CartTable = () => {
 const OrderSummary = () => {
   const { cartItems } = useCartStore();
   const { selectedCoupon, removeCoupon } = useCouponStore();
+  const { selectedAddress } = useAddressStore();
   const { createCheckoutSession } = usePaymentStore();
   const [couponSelectionOpen, setCouponSelectionOpen] =
+    useState<boolean>(false);
+  const [addressSelectionOpen, setAddressSelectionOpen] =
     useState<boolean>(false);
 
   const subtotal = cartItems.reduce(
@@ -208,6 +213,29 @@ const OrderSummary = () => {
 
   return (
     <div className="flex flex-row lg:flex-col gap-4">
+      {/* Address Section */}
+      <div className="w-80 h-max px-4 py-6 border border-gray-300 rounded-lg">
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg font-medium">Address Selection</h2>
+          <button
+            className="w-max h-8 text-primary text-sm rounded-full transition-colors duration-200 hover:text-primary-dull cursor-pointer"
+            onClick={() => setAddressSelectionOpen(true)}
+          >
+            Select Address
+          </button>
+        </div>
+        {selectedAddress && (
+          <div className=" w-full p-4 border border-gray-200 shadow-sm shadow-primary  rounded-sm cursor-pointer mt-1">
+            <p className="text-xs">
+              {selectedAddress.streetAdd}, {selectedAddress.barangay},
+            </p>
+            <p className="text-xs">{selectedAddress.city},</p>
+            <p className="text-xs">{selectedAddress.province},</p>
+            <p className="text-xs">{selectedAddress.region}</p>
+          </div>
+        )}
+      </div>
+
       {/* Cart Total Section */}
       <div className="w-80 h-max px-4 py-6 border border-gray-300 rounded-lg">
         <h2 className="text-lg font-medium mb-4">Cart Total</h2>
@@ -278,6 +306,10 @@ const OrderSummary = () => {
 
       {couponSelectionOpen && (
         <CouponSelectionModal onClose={() => setCouponSelectionOpen(false)} />
+      )}
+
+      {addressSelectionOpen && (
+        <AddressModal onClose={() => setAddressSelectionOpen(false)} />
       )}
     </div>
   );
