@@ -17,7 +17,7 @@ export const createAddress = async (req, res) => {
     return res.status(400).json({ message: "Incomplete field passed." });
 
   try {
-    user.addresses = [...user.addresses, { address }];
+    user.addresses.push(address);
     await user.save();
 
     res.status(200).json({
@@ -33,16 +33,15 @@ export const createAddress = async (req, res) => {
 
 export const deleteAddress = async (req, res) => {
   const user = req.user;
-  const { addressId } = req.params;
+  const { id } = req.params;
 
-  if (!addressId)
-    return res.status(400).json({ message: "No address ID provided" });
+  if (!id) return res.status(400).json({ message: "No address ID provided" });
 
   try {
-    user.addresses = user.addresses.filter((a) => a._id !== addressId);
+    user.addresses = user.addresses.filter((a) => a._id.toString() !== id);
     await user.save();
 
-    res.status(400).json({ success: true, message: "Address removed" });
+    res.status(200).json({ success: true, message: "Address removed" });
   } catch (error) {
     res.status(500).json({ message: "Server Error" });
     console.error("deleteAddress controller error:", error);
