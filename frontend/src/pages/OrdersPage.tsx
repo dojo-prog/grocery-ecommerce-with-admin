@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import useOrderStore from "../stores/order.store";
 import formatMoney from "../utils/formatMoney";
+import { orderStatus } from "../constants";
 
 const OrdersPage = () => {
   const { orders, fetchUserOrders, fetchingUserOrders } = useOrderStore();
@@ -10,33 +11,6 @@ const OrdersPage = () => {
   }, []);
 
   if (fetchingUserOrders) return <p>Loading...</p>;
-
-  const orderStatus = [
-    {
-      key: "processing",
-      description: "Your order is being reviewed and confirmed",
-      color: "#FACC15",
-      color10: "#FACC151A",
-    },
-    {
-      key: "packing",
-      description: "Your items are being carefully packed",
-      color: "#38B2AC",
-      color10: "#38B2AC1A",
-    },
-    {
-      key: "shipped",
-      description: "Your order is on its way to you",
-      color: "#F56565",
-      color10: "#F565651A",
-    },
-    {
-      key: "delivered",
-      description: "Your order has arrived successfully",
-      color: "#9F7AEA",
-      color10: "#9F7AEA1A",
-    },
-  ];
 
   return (
     <div className="mt-4">
