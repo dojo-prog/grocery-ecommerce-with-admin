@@ -39,7 +39,7 @@ export const getProductsByCategory = async (req, res) => {
   if (!id) return res.status(400).json({ message: "No category ID provided" });
 
   try {
-    const products = await Product.find({ categoryId: id });
+    const products = await Product.find({ categoryId: id, isOffered: true });
 
     res.status(200).json({ success: true, products });
   } catch (error) {
@@ -50,7 +50,7 @@ export const getProductsByCategory = async (req, res) => {
 
 export const getFeatured = async (req, res) => {
   try {
-    const products = await Product.find({ isFeatured: true });
+    const products = await Product.find({ isOffered: true, isFeatured: true });
 
     res.status(200).json({ success: true, products });
   } catch (error) {
@@ -62,6 +62,7 @@ export const getFeatured = async (req, res) => {
 export const getTopSellers = async (req, res) => {
   try {
     const products = await Product.aggregate([
+      { $match: { isOffered: true } },
       { $sort: { soldCount: -1 } },
       { $limit: 3 },
     ]);
@@ -76,6 +77,7 @@ export const getTopSellers = async (req, res) => {
 export const getTopRated = async (req, res) => {
   try {
     const products = await Product.aggregate([
+      { $match: { isOffered: true } },
       { $sort: { rating: -1 } },
       { $limit: 3 },
     ]);
@@ -93,19 +95,27 @@ export const getTrending = async (req, res) => {
       { $sort: { createdAt: -1 } },
       { $limit: 10 },
     ]);
+    const allProducts = await Product.find({});
 
     let tally = [];
 
     for (const ro of recentOrders) {
       for (const p of ro.products) {
-        const existing = tally.find(
-          (t) => t.id.toString() === p.productId.toString()
+        const existingp = allProducts.find(
+          (ap) => ap._id.toString() === p.productId.toString()
         );
+        const isOffered = existingp.isOffered;
 
-        if (existing) {
-          existing.quantity += p.quantity;
-        } else {
-          tally.push({ id: p.productId, quantity: p.quantity });
+        if (isOffered) {
+          const existing = tally.find(
+            (t) => t.id.toString() === p.productId.toString()
+          );
+
+          if (existing) {
+            existing.quantity += p.quantity;
+          } else {
+            tally.push({ id: p.productId, quantity: p.quantity });
+          }
         }
       }
     }
@@ -130,6 +140,7 @@ export const getTrending = async (req, res) => {
 export const getRecentlyAdded = async (req, res) => {
   try {
     const products = await Product.aggregate([
+      { $match: { isOffered: true } },
       { $sort: { createdAt: -1 } },
       { $limit: 3 },
     ]);
@@ -187,14 +198,16 @@ export const modifyProduct = async (req, res) => {
 
   const changes = {};
 
-  for (const key of Object.keys(original)) {
-    if (original[key] !== modified[key]) {
-      changes.key = modified[key];
+  ["name", "description", "categoryId", "price", "stockLevel"].forEach(
+    (key) => {
+      if (original[key] !== modified[key]) {
+        changes[key] = modified[key];
+      }
     }
-  }
+  );
 
   try {
-    if (modified.image && modified.image !== original.imageUrl) {
+    if (modified.image !== "" && modified.image !== original.imageUrl) {
       const cloudinaryResponse = await cloudinary.uploader.upload(
         modified.image,
         { folder: "grocery-website/products" }
@@ -206,7 +219,7 @@ export const modifyProduct = async (req, res) => {
       await cloudinary.uploader.destroy(original.imagePublicId);
     }
 
-    if (Object.keys(changes) === 0)
+    if (Object.keys(changes).length === 0)
       return res.status(400).json({ message: "No changes has been made" });
 
     const product = await Product.findByIdAndUpdate(id, changes, { new: true });
@@ -245,15 +258,14 @@ export const toggleIsFeatured = async (req, res) => {
   if (!id) return res.status(400).json({ message: "No product ID provided" });
 
   try {
-    const product = await Product.findByIdAndUpdate(
-      id,
-      { isFeatured: !isFeatured },
-      { new: true }
-    );
+    const product = await Product.findById(id);
     if (!product)
       return res
         .status(404)
         .json({ message: "No product found with the provided ID" });
+
+    product.isFeatured = !product.isFeatured;
+    await product.save();
 
     res.status(200).json({
       success: true,
@@ -273,15 +285,14 @@ export const toggleIsOffered = async (req, res) => {
   if (!id) return res.status(400).json({ message: "No product ID provided" });
 
   try {
-    const product = await Product.findByIdAndUpdate(
-      id,
-      { isOffered: !isOffered },
-      { new: true }
-    );
+    const product = await Product.findById(id);
     if (!product)
       return res
         .status(404)
         .json({ message: "No product found with the provided ID" });
+
+    product.isOffered = !product.isOffered;
+    await product.save();
 
     res.status(200).json({
       success: true,
