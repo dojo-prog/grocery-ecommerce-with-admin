@@ -5,6 +5,9 @@ import axios from "../lib/axios";
 interface Order {
   _id: string;
   userId: string;
+  customerName: string;
+  deliveryAddress: string;
+  status: string;
   products: CartItem[];
   baseTotal: number;
   couponDiscountPct: number;
