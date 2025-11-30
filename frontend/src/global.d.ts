@@ -124,6 +124,9 @@ export interface ProductStoreState {
   trending: Product[] | [];
   recentlyAdded: Product[] | [];
   product: Product | null;
+  focused: Product | null;
+  togglingFeatured: string[];
+  togglingOffered: string[];
 
   fetchingProducts: boolean;
   fetchingCategorized: boolean;
@@ -133,6 +136,7 @@ export interface ProductStoreState {
   fetchingTrending: boolean;
   fetchingRecentlyAdded: boolean;
   fetchingProduct: boolean;
+  loading: boolean;
 
   fetchProducts: () => Promise<void>;
   fetchFeatured: () => Promise<void>;
@@ -142,6 +146,19 @@ export interface ProductStoreState {
   fetchRecentlyAdded: () => Promise<void>;
   fetchProductsByCategory: (categoryId: string) => Promise<void>;
   fetchProduct: (productId: string) => Promise<void>;
+  setFocused: (product: Product | null) => void;
+  addProduct: (
+    formData: Record<string, string>,
+    closeModal: () => void
+  ) => Promise<Id | void>;
+  updateProduct: (
+    modified: Record<string, any>,
+    original: Record<string, any>,
+    closeModal: () => void
+  ) => Promise<Id | void>;
+  deleteProduct: (id: string) => Promise<void>;
+  toggleFeatured: (id: string) => Promise<void>;
+  toggleOffered: (id: string) => Promise<void>;
 }
 
 export interface CartStoreState {
