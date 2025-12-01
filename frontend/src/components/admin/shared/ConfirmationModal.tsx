@@ -2,6 +2,7 @@ import { FileExclamationPointIcon, Loader2Icon } from "lucide-react";
 import Modal from "../../shared/Modal";
 import useCategoryStore from "../../../stores/category.store";
 import useProductStore from "../../../stores/product.store";
+import useOrderStore from "../../../stores/order.store";
 
 const ConfirmationModal = ({
   onClose,
@@ -12,12 +13,13 @@ const ConfirmationModal = ({
 }: {
   onClose: () => void;
   item: Record<string, any>;
-  itemType: "product" | "category";
-  operationType: "delete";
+  itemType: "product" | "category" | "order";
+  operationType: "delete" | "update";
   isLoading: boolean;
 }) => {
   const { deleteCategory } = useCategoryStore();
   const { deleteProduct } = useProductStore();
+  const { elevateOrderStatus } = useOrderStore();
   const handleConfirmation = async () => {
     if (itemType === "category") {
       switch (operationType) {
@@ -39,17 +41,49 @@ const ConfirmationModal = ({
           break;
       }
     }
+    if (itemType === "order") {
+      switch (operationType) {
+        case "update":
+          await elevateOrderStatus(item);
+          break;
+
+        default:
+          break;
+      }
+    }
     onClose();
   };
 
+  const titles = {
+    delete: "Deletion",
+    update: "Update",
+  };
+
   return (
-    <Modal title="Confirm Deletion" onClose={onClose} modalStyles="max-w-xs">
-      <div className="bg-red-500/20 flex items-start justify-start p-4 rounded-md">
+    <Modal
+      title={`Confirm ${titles[operationType]}`}
+      onClose={onClose}
+      modalStyles="max-w-xs"
+    >
+      <div
+        className={`bg-primary/20 ${
+          operationType == "delete" && "bg-red-500/20"
+        } flex items-start justify-start p-4 rounded-md`}
+      >
         <div className="mr-2">
-          <FileExclamationPointIcon size={18} className="text-red-500" />
+          <FileExclamationPointIcon
+            size={18}
+            className={`text-primary ${
+              operationType == "delete" && "text-red-500"
+            }`}
+          />
         </div>
         <div className="flex-1">
-          <p className="w-full text-sm text-red-500">
+          <p
+            className={`w-full text-sm text-primary ${
+              operationType == "delete" && "text-red-500"
+            }`}
+          >
             Warning: You are about to{" "}
             <span className="uppercase text-black font-medium">
               {operationType}

@@ -2,10 +2,13 @@ import { useEffect, useState } from "react";
 import useOrderStore, { type Order } from "../../stores/order.store";
 import { orderStatus } from "../../constants";
 import OrderDetailsModal from "../../components/admin/shared/OrderDetailsModal";
+import ConfirmationModal from "../../components/admin/shared/ConfirmationModal";
 
 const AdminOrdersPage = () => {
-  const { allOrders, fetchAllOrders } = useOrderStore();
+  const { allOrders, fetchAllOrders, loading } = useOrderStore();
   const [detailsModalVisible, setDetailsModalVisible] =
+    useState<boolean>(false);
+  const [confirmationModalVisible, setConfirmationModalVisible] =
     useState<boolean>(false);
   const [focused, setFocused] = useState<Order | null>(null);
 
@@ -61,7 +64,7 @@ const AdminOrdersPage = () => {
                 const status = orderStatus.find((os) => os.key == o.status);
 
                 return (
-                  <tr>
+                  <tr key={o._id}>
                     <td className="px-6 py-3 whitespace-nowrap text-left">
                       <div className="relative w-15  h-15 bg-gray-200 rounded-md">
                         <div className="absolute -top-1 -left-1 w-15 h-15 bg-primary/50 border border-primary rounded">
@@ -83,16 +86,20 @@ const AdminOrdersPage = () => {
                       {date}
                     </td>
                     <td className="px-6 py-3 whitespace-nowrap text-left text-sm">
-                      <div
-                        className={`w-max px-5 py-1  border rounded-full text-xs mr-2 capitalize`}
+                      <button
+                        className={`w-max px-5 py-1  border rounded-full text-xs mr-2 capitalize cursor-pointer   `}
                         style={{
                           backgroundColor: status?.color10,
                           color: status?.color,
                           borderColor: status?.color,
                         }}
+                        onClick={() => {
+                          setFocused(o);
+                          setConfirmationModalVisible(true);
+                        }}
                       >
                         {status?.key}
-                      </div>
+                      </button>
                     </td>
                     <td className="px-6 py-3 whitespace-nowrap text-left text-sm">
                       <button
@@ -120,6 +127,19 @@ const AdminOrdersPage = () => {
             setDetailsModalVisible(false);
           }}
           order={focused}
+        />
+      )}
+
+      {confirmationModalVisible && focused && (
+        <ConfirmationModal
+          item={focused}
+          itemType="order"
+          operationType="update"
+          isLoading={loading}
+          onClose={() => {
+            setFocused(null);
+            setConfirmationModalVisible(false);
+          }}
         />
       )}
     </div>
