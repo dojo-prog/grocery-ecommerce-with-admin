@@ -4,6 +4,7 @@ import formatMoney from "../utils/formatMoney";
 import { MoveRightIcon, XIcon } from "lucide-react";
 import useCartStore from "../stores/cart.store";
 import { useNavigate } from "react-router-dom";
+import LoadingSpinner from "../components/admin/shared/LoadingSpinner";
 
 const WishlistPage = () => {
   const {
@@ -26,7 +27,7 @@ const WishlistPage = () => {
     ]);
   };
 
-  if (fetchingWishlistItems) return <p>Loading...</p>;
+  if (fetchingWishlistItems) return <LoadingSpinner />;
 
   return (
     <div className="mt-4">

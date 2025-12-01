@@ -20,6 +20,7 @@ import {
   YAxis,
 } from "recharts";
 import DynamicProductTable from "../../components/admin/DynamicProductTable";
+import LoadingSpinner from "../../components/admin/shared/LoadingSpinner";
 
 const DashboardPage = () => {
   const { totalsData, fetchAnalytics, fetchingAnalytics } = useAnalyticStore();
@@ -29,7 +30,7 @@ const DashboardPage = () => {
     fetchAnalytics();
   }, []);
 
-  if (fetchingAnalytics) return <p>Loading...</p>;
+  if (fetchingAnalytics) return <LoadingSpinner />;
 
   const totals = [
     {

@@ -3,6 +3,7 @@ import Confetti from "react-confetti";
 import { Link } from "react-router-dom";
 import usePaymentStore from "../stores/payment.store";
 import { useEffect, useRef } from "react";
+import LoadingSpinner from "../components/admin/shared/LoadingSpinner";
 
 const PurchaseSuccessPage = () => {
   const { checkoutSuccess, processing } = usePaymentStore();
@@ -26,7 +27,7 @@ const PurchaseSuccessPage = () => {
     }
   }, [sessionId]);
 
-  if (processing) return <p>Loading...</p>;
+  if (processing) return <LoadingSpinner />;
 
   return (
     <div className="h-[calc(100vh-15rem)] flex items-center justify-center overflow-x-hidden">

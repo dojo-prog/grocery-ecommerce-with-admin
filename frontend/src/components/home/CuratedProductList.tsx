@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import useProductStore from "../../stores/product.store";
 import ProductCardSmall from "../shared/ProductCardSmall";
 import type { CuratedProductListType, Product } from "../../global";
+import LoadingSpinner from "../admin/shared/LoadingSpinner";
 
 const CuratedProductList = ({
   title,
@@ -17,7 +18,7 @@ const CuratedProductList = ({
     fetchProducts();
   }, []);
 
-  if (fetchingProducts) return <p>Loading...</p>;
+  if (fetchingProducts) return <LoadingSpinner />;
 
   return (
     <div className="w-full">

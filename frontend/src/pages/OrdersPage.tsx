@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import useOrderStore from "../stores/order.store";
 import formatMoney from "../utils/formatMoney";
 import { orderStatus } from "../constants";
+import LoadingSpinner from "../components/admin/shared/LoadingSpinner";
 
 const OrdersPage = () => {
   const { orders, fetchUserOrders, fetchingUserOrders } = useOrderStore();
@@ -10,7 +11,7 @@ const OrdersPage = () => {
     fetchUserOrders();
   }, []);
 
-  if (fetchingUserOrders) return <p>Loading...</p>;
+  if (fetchingUserOrders) return <LoadingSpinner />;
 
   return (
     <div className="mt-4">

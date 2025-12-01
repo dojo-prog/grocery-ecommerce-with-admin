@@ -21,6 +21,7 @@ import DashboardPage from "./pages/admin/DashboardPage";
 import ProductListPage from "./pages/admin/ProductsPage";
 import AdminOrdersPage from "./pages/admin/OrdersPage";
 import LoginPage from "./pages/admin/LoginPage";
+import LoadingSpinner from "./components/admin/shared/LoadingSpinner";
 
 const App = () => {
   const { verifyUser, verifyingUser, user } = useAuthStore();
@@ -38,7 +39,7 @@ const App = () => {
     }
   }, [user]);
 
-  if (verifyingUser) return <p>Loading...</p>;
+  if (verifyingUser) return <LoadingSpinner />;
 
   return (
     <>

@@ -13,6 +13,7 @@ import usePaymentStore from "../stores/payment.store";
 import { useNavigate } from "react-router-dom";
 import AddressModal from "../components/AddressModal";
 import useAddressStore from "../stores/address.store";
+import LoadingSpinner from "../components/admin/shared/LoadingSpinner";
 
 const CartPage = () => {
   const { fetchUserCartItems, fetchingUserCartItems } = useCartStore();
@@ -21,7 +22,7 @@ const CartPage = () => {
     fetchUserCartItems();
   }, []);
 
-  if (fetchingUserCartItems) return <p>Loading...</p>;
+  if (fetchingUserCartItems) return <LoadingSpinner />;
 
   return (
     <div className="mt-4">
