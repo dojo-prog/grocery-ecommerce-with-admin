@@ -33,6 +33,7 @@ const useProductStore = create<ProductStoreState>((set) => ({
   focused: null,
   togglingFeatured: [],
   togglingOffered: [],
+  search: "",
 
   fetchingProducts: false,
   fetchingFeatured: false,
@@ -225,6 +226,7 @@ const useProductStore = create<ProductStoreState>((set) => ({
       }));
     }
   },
+  setSearch: (query) => set({ search: query }),
 }));
 
 export default useProductStore;
