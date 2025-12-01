@@ -1,15 +1,25 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import ProductCard from "../components/shared/ProductCard";
 import useProductStore from "../stores/product.store";
 
 const ProductsPage = () => {
-  const { products, fetchProducts } = useProductStore();
+  const { products, fetchProducts, search } = useProductStore();
 
   useEffect(() => {
     fetchProducts();
   }, []);
 
-  const filtered = products.filter((p) => p.isOffered);
+  const filtered = useMemo(() => {
+    let items = products.filter((p) => p.isOffered);
+
+    if (search !== "") {
+      items = items.filter((p) =>
+        p.name.toLowerCase().includes(search.toLowerCase())
+      );
+    }
+
+    return items;
+  }, [products, search]);
 
   return (
     <div className="mt-4">

@@ -9,20 +9,37 @@ import {
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import ProfileItem from "./ProfileItems";
-import { useState } from "react";
+import { useState, type ChangeEvent } from "react";
 import AuthModal from "./AuthModal";
 import useAuthStore from "../stores/auth.store";
 import useCartStore from "../stores/cart.store";
 import HeaderItem from "./HeaderItem";
 import useWishlistStore from "../stores/wishlist.store";
+import useCategoryStore from "../stores/category.store";
+import useProductStore from "../stores/product.store";
 
 const Header = () => {
   const { user, logout } = useAuthStore();
   const { wishlistItems } = useWishlistStore();
   const { cartItems } = useCartStore();
+  const { categories } = useCategoryStore();
+  const { search, setSearch } = useProductStore();
   const [showProfileItems, setShowProfileItems] = useState<boolean>(false);
   const [authModalVisible, setAuthModalVisible] = useState<boolean>(false);
   const navigate = useNavigate();
+
+  const handleCategorySelection = (e: ChangeEvent<HTMLSelectElement>) => {
+    const { value } = e.target;
+    if (value === "") {
+      navigate("/products");
+    } else {
+      navigate(`/category/${value}`);
+    }
+  };
+
+  const handleSearch = () => {
+    if (search !== "") navigate("/products");
+  };
 
   return (
     <nav className="h-16 w-screen px-6 md:px-16 lg:px-20 border-b border-gray-300">
@@ -38,8 +55,14 @@ const Header = () => {
               name="category"
               id="category"
               className="h-full px-1 text-sm focus:outline-none mr-2"
+              onChange={handleCategorySelection}
             >
               <option value={""}>All Categories</option>
+              {categories.map((c) => (
+                <option key={c._id} value={c._id}>
+                  {c.name}
+                </option>
+              ))}
             </select>
 
             <div className="w-1px h-[30%] border-l border-gray-400"></div>
@@ -47,9 +70,14 @@ const Header = () => {
             <input
               type="text"
               placeholder="Search for items"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
               className="w-60 flex-1 h-full px-2 text-sm text-gray-800 focus:outline-none"
             />
-            <button className="w-12 h-full bg-primary text-white flex items-center justify-center hover:bg-primary-dull transition-colors duration-150 cursor-pointer">
+            <button
+              className="w-12 h-full bg-primary text-white flex items-center justify-center hover:bg-primary-dull transition-colors duration-150 cursor-pointer"
+              onClick={handleSearch}
+            >
               <SearchIcon size={22} />
             </button>
           </div>
