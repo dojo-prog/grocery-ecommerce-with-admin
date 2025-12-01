@@ -127,6 +127,7 @@ export interface ProductStoreState {
   focused: Product | null;
   togglingFeatured: string[];
   togglingOffered: string[];
+  search: string;
 
   fetchingProducts: boolean;
   fetchingCategorized: boolean;
@@ -159,6 +160,7 @@ export interface ProductStoreState {
   deleteProduct: (id: string) => Promise<void>;
   toggleFeatured: (id: string) => Promise<void>;
   toggleOffered: (id: string) => Promise<void>;
+  setSearch: (query: string) => void;
 }
 
 export interface CartStoreState {
