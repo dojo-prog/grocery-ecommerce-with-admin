@@ -21,7 +21,7 @@ export const getAnalytics = async (req, res) => {
 // Helpers
 const getTotals = async () => {
   try {
-    const totalUsers = await User.countDocuments();
+    const totalUsers = await User.countDocuments({ role: "customer" });
     const totalProducts = await Product.countDocuments();
 
     const salesData = await Order.aggregate([
