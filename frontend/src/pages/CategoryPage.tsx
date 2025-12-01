@@ -14,7 +14,7 @@ const CategoryPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
     if (category) fetchProductsByCategory(category._id);
-  }, []);
+  }, [id]);
 
   return (
     <div className="mt-4">
