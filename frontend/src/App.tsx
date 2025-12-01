@@ -20,6 +20,7 @@ import AdminLayout from "./layouts/AdminLayout";
 import DashboardPage from "./pages/admin/DashboardPage";
 import ProductListPage from "./pages/admin/ProductsPage";
 import AdminOrdersPage from "./pages/admin/OrdersPage";
+import LoginPage from "./pages/admin/LoginPage";
 
 const App = () => {
   const { verifyUser, verifyingUser, user } = useAuthStore();
@@ -71,7 +72,18 @@ const App = () => {
           />
         </Route>
 
-        <Route path={"/seller"} element={<AdminLayout />}>
+        <Route path="/seller/login" element={<LoginPage />} />
+
+        <Route
+          path={"/seller"}
+          element={
+            user && user.role === "admin" ? (
+              <AdminLayout />
+            ) : (
+              <Navigate to={"/seller/login"} />
+            )
+          }
+        >
           <Route index element={<DashboardPage />} />
           <Route path="/seller/product-list" element={<ProductListPage />} />
           <Route path="/seller/orders" element={<AdminOrdersPage />} />
