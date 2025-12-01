@@ -1,5 +1,6 @@
 import express from "express";
 import {
+  adminLogin,
   getUser,
   login,
   logout,
@@ -13,6 +14,7 @@ const router = express.Router();
 router.post("/signup", signup);
 router.post("/logout", logout);
 router.post("/login", login);
+router.post("/admin/login", adminLogin);
 router.post("/profile", protectRoute, getUser);
 router.post("/refresh", refreshAccessToken);
 

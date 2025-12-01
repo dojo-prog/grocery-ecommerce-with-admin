@@ -172,6 +172,35 @@ export const refreshAccessToken = async (req, res) => {
   }
 };
 
+export const adminLogin = async (req, res) => {
+  const { email, password } = req.body;
+  if (!email || !password)
+    return res.status(400).json({ message: "All fields are required" });
+
+  try {
+    const user = await User.findOne({ email });
+    if (!user) return res.status(404).json({ message: "Admin user not found" });
+    if (user.role !== "admin")
+      res.status(400), json({ message: "Unauthorized - Admin access only" });
+    if (!(await user.comparePassword(password)))
+      res.status(400).json({ message: "Invalid email or password" });
+
+    await handleTokens(res, user._id);
+
+    res.status(200).json({
+      success: true,
+      message: "Login successful",
+      user: {
+        id: user._id,
+        fname: user.fname,
+        lname: user.lname,
+        email,
+        role: user.role,
+      },
+    });
+  } catch (error) {}
+};
+
 // Helpers
 const generateAuthTokens = async (userId) => {
   const accessToken = jwt.sign({ userId }, process.env.ACCESS_TOKEN_SECRET, {
