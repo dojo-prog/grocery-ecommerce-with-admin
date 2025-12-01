@@ -71,6 +71,24 @@ const useAuthStore = create<AuthState>((set) => ({
     }
   },
 
+  adminSignIn: async (formData) => {
+    const { email, password } = formData;
+    if (!email || !password) return toast.error("All fields are required");
+    set({ loading: true });
+    try {
+      const res = await axios.post("/auth/admin/login", { email, password });
+      set({ user: res.data.user });
+      toast.success(res.data.message || "Login successful");
+    } catch (error: any) {
+      toast.error(
+        error.response.data.message || "Error signing you in. Please try again."
+      );
+      console.error("Error admin signin:", error);
+    } finally {
+      set({ loading: false });
+    }
+  },
+
   logout: async () => {
     try {
       const res = await axios.post("/auth/logout");

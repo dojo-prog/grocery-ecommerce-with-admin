@@ -111,6 +111,7 @@ export interface AuthState {
     formData: SignInInputs,
     closeModal: () => void
   ) => Promise<Id | undefined>;
+  adminSignIn: (formData: SignInInputs) => void;
   logout: () => Promise<void>;
   refreshAccessToken: () => Promise<void>;
 }
